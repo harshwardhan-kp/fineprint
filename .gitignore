@@ -6,3 +6,4 @@ __pycache__/
 prompts/
 .pytest_cache/
 .DS_Store
+fineprint.egg-info/
