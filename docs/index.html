@@ -3,785 +3,535 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fine Print: commercial-terms specialists for your procurement agents</title>
-<meta name="description" content="Fine Print is a suite of MCP specialists for construction procurement. It reads the commercial terms in supplier quotes, prices each one into a P10/P50/P90 dollar range, and ranks bids by risk-adjusted cost, citing a verbatim quote and page for every term.">
+<title>Fine Print: the lowest bid on paper is often not the lowest bid</title>
+<meta name="description" content="MCP specialist agents for construction procurement. Fine Print reads the commercial terms in supplier quotes, prices each into a P10/P50/P90 dollar range, ranks bids by risk-adjusted cost and cites the page for everything.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #ffffff;
-    --bg-2: #fafafa;
-    --line: #ececec;
-    --line-2: #e2e2e2;
-    --ink: #0a0a0a;
-    --ink-2: #404040;
-    --muted: #737373;
-    --faint: #a3a3a3;
-    --orange: #ff4f00;
-    --orange-2: #e64600;
-    --orange-wash: #fff3ec;
-    --code-bg: #fbfbfb;
-    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    --frame: 1200px;
-    --cell: 56px;
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; font-feature-settings: "cv11", "ss01"; }
-  a { color: inherit; }
-  :focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
-  code, .mono { font-family: var(--mono); }
-  sup.fn { font-size: .6em; line-height: 0; margin-left: 2px; font-family: var(--mono); }
-  sup.fn a { color: var(--orange); text-decoration: none; }
+:root{
+  --bg:#eeeeee; --panel:#e4e4e4; --line:#cfcfcf; --ink:#0d0d0d; --ink2:#454545; --mute:#6a6a6a; --faint:#bababa;
+  --red:#e10909;
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --sans:"Schibsted Grotesk",-apple-system,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.mono{font-family:var(--mono)}
+.red{color:var(--red)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
 
-  /* Layout grid: full-width hairlines + rails around the content column */
-  .band { border-bottom: 1px solid var(--line); position: relative; }
-  .frame { max-width: var(--frame); margin: 0 auto; border-left: 1px solid var(--line); border-right: 1px solid var(--line); position: relative; }
-  .band > .frame::before, .band > .frame::after {
-    content: ""; position: absolute; bottom: -5px; width: 9px; height: 9px; z-index: 3;
-    background: linear-gradient(var(--faint), var(--faint)) center / 9px 1px no-repeat, linear-gradient(var(--faint), var(--faint)) center / 1px 9px no-repeat;
-  }
-  .band > .frame::before { left: -5px; }
-  .band > .frame::after { right: -5px; }
-  .pad { padding: 88px 64px; }
+/* top strip */
+.strip{background:var(--red);color:#fff;text-align:center;font:13px/1 var(--mono);padding:12px 16px}
+.strip a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 
-  /* Nav */
-  .nav { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.9); backdrop-filter: saturate(180%) blur(8px); -webkit-backdrop-filter: saturate(180%) blur(8px); }
-  .nav .frame { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 64px; padding: 0 24px; }
-  .logo { display: inline-flex; align-items: center; gap: 9px; font-weight: 600; font-size: 16px; letter-spacing: -.01em; text-decoration: none; }
-  .logo svg { display: block; }
-  .links { display: flex; gap: 30px; list-style: none; margin: 0; padding: 0; font-size: 14px; color: var(--ink-2); }
-  .links a { text-decoration: none; }
-  .links a:hover { color: var(--ink); }
-  .nav-right { display: flex; justify-content: flex-end; align-items: center; gap: 10px; font-size: 14px; }
-  .nav-right .gh { text-decoration: none; color: var(--ink-2); margin-right: 8px; }
-  .nav-right .gh:hover { color: var(--ink); }
-  .btn { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; text-decoration: none; border-radius: 8px; padding: 9px 15px; border: 1px solid transparent; line-height: 1.2; white-space: nowrap; }
-  .btn-primary { background: var(--orange); color: #fff; box-shadow: inset 0 -2px 0 rgba(0,0,0,.12); }
-  .btn-primary:hover { background: var(--orange-2); }
-  .btn-outline { border-color: var(--orange); color: var(--orange); background: #fff; }
-  .btn-outline:hover { background: var(--orange-wash); }
-  .btn-ghost { border-color: var(--line-2); color: var(--ink); background: #fff; }
-  .btn-ghost:hover { border-color: var(--faint); }
-  .btn-lg { font-size: 15px; padding: 12px 20px; }
+/* header */
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 32px;gap:16px}
+.brand{white-space:nowrap;display:flex;align-items:baseline;gap:8px;text-decoration:none}
+.brand b{font:500 18px/1 var(--sans);letter-spacing:-.01em}
+.brand span{font-size:13px;color:var(--mute)}
+nav.pill{display:flex;gap:4px;background:var(--panel);border-radius:8px;padding:6px 8px}
+nav.pill a{font:13px/1 var(--mono);text-decoration:none;padding:9px 14px;border-radius:6px;white-space:nowrap}
+nav.pill a:hover{background:#d9d9d9}
+nav.pill a.on{color:var(--red)}
 
-  /* Hero */
-  .hero .frame { overflow: hidden; }
-  .hero-grid {
-    position: absolute; inset: 0; pointer-events: none;
-    background-image: linear-gradient(to right, var(--line) 1px, transparent 1px), linear-gradient(to bottom, var(--line) 1px, transparent 1px);
-    background-size: var(--cell) var(--cell); background-position: -1px -1px;
-    -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 40%, #000 30%, transparent 85%);
-    mask-image: radial-gradient(ellipse 75% 70% at 50% 40%, #000 30%, transparent 85%);
-  }
-  .sq { position: absolute; width: var(--cell); height: var(--cell); background: #f4f4f4; }
-  .sq.dot { width: 6px; height: 6px; background: #d4d4d4; margin: -3px 0 0 -3px; }
-  .star { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; color: var(--orange); }
-  .tagl { position: absolute; font-family: var(--mono); font-size: 11.5px; color: var(--faint); letter-spacing: .02em; }
-  .hero-inner { position: relative; z-index: 2; text-align: center; padding: 96px 48px 40px; }
-  .pill { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-2); background: #fff; border: 1px solid var(--line-2); border-radius: 999px; padding: 5px 14px 5px 6px; text-decoration: none; }
-  .pill b { background: var(--orange-wash); color: var(--orange); font-weight: 600; font-size: 12px; border-radius: 999px; padding: 2px 9px; }
-  .pill:hover { border-color: var(--faint); }
-  h1 { font-size: 84px; line-height: .98; letter-spacing: -.045em; font-weight: 600; margin: 26px auto 24px; }
-  h1 em { font-style: normal; color: var(--orange); }
-  .sub { font-size: 19px; line-height: 1.5; color: var(--ink-2); max-width: 36em; margin: 0 auto 34px; }
-  .install { display: flex; align-items: stretch; max-width: 640px; margin: 0 auto; background: #fff; border: 1px solid var(--line-2); border-radius: 10px; box-shadow: 0 1px 2px rgba(0,0,0,.04); text-align: left; overflow: hidden; }
-  .install .sel { display: flex; align-items: center; gap: 6px; padding: 0 14px; border-right: 1px solid var(--line); font-family: var(--mono); font-size: 13px; color: var(--ink); background: var(--bg-2); white-space: nowrap; }
-  .install .sel svg { color: var(--muted); }
-  .install code { flex: 1; min-width: 0; padding: 15px 16px; font-size: 13.5px; color: var(--ink); white-space: nowrap; overflow-x: auto; scrollbar-width: none; }
-  .install code::-webkit-scrollbar { display: none; }
-  .install code .p { color: var(--faint); user-select: none; }
-  .icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 48px; border: 0; border-left: 1px solid var(--line); background: #fff; color: var(--muted); cursor: pointer; }
-  .icon-btn:hover { color: var(--ink); background: var(--bg-2); }
-  .icon-btn.done { color: var(--orange); }
-  .hosts { margin: 16px 0 0; font-size: 13px; color: var(--muted); display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
-  .host { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-2); }
-  .host i { font-style: normal; font-family: var(--mono); font-size: 10px; color: var(--muted); border: 1px solid var(--line-2); border-radius: 4px; padding: 1px 4px; background: #fff; }
-  .hero-actions { display: flex; justify-content: center; gap: 10px; margin-top: 28px; }
+/* hero */
+.hero{text-align:center;padding-top:120px;padding-bottom:40px}
+.kicker{font:13px/1.5 var(--mono);color:var(--mute)}
+h1{font:400 clamp(40px,6.2vw,80px)/1.02 var(--serif);letter-spacing:-.015em;margin:18px auto 0;max-width:15ch;color:#1b1b1b}
+h1 em,h2 em{font-style:italic}
+.figure{position:relative;max-width:1000px;margin:36px auto 0}
+.figure svg{display:block;width:100%;height:auto}
+.callouts-m{display:none}
+.product{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:22px}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--red);flex:none}
+.product b{font:400 clamp(32px,4vw,44px)/1 var(--sans);letter-spacing:-.02em;color:#2a2a2a}
+.sub{color:var(--ink2);margin-top:12px;font-size:16px}
+.tag{display:inline-block;margin-top:18px;border:1px solid #f0a0a0;color:var(--red);font:12px/1 var(--mono);padding:10px 16px;border-radius:999px}
+.ctas{display:flex;gap:8px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.btn{font:14px/1 var(--mono);text-decoration:none;padding:13px 16px;border-radius:6px;background:#dcdcdc;color:var(--ink);border:1px solid #d0d0d0}
+.btn.dark{background:#141414;color:#fff;border-color:#000;box-shadow:inset 0 0 0 1px #3a3a3a}
+.btn:hover{filter:brightness(.96)}
 
-  /* Product card */
-  .demo-wrap { position: relative; z-index: 2; padding: 32px 48px 72px; }
-  .caption { font-family: var(--mono); font-size: 11.5px; color: var(--muted); letter-spacing: .04em; display: flex; justify-content: space-between; margin: 0 4px 10px; }
-  .caption b { color: var(--orange); font-weight: 500; }
-  .card { background: #fff; border: 1px solid var(--line-2); border-radius: 12px; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 24px 60px -24px rgba(0,0,0,.18); overflow: hidden; text-align: left; }
-  .tabs { display: flex; gap: 2px; padding: 8px; border-bottom: 1px solid var(--line); background: var(--bg-2); overflow-x: auto; scrollbar-width: none; }
-  .tabs::-webkit-scrollbar { display: none; }
-  .tab { font-family: var(--mono); font-size: 12.5px; color: var(--muted); background: none; border: 1px solid transparent; border-radius: 7px; padding: 7px 12px; cursor: pointer; white-space: nowrap; }
-  .tab:hover { color: var(--ink); }
-  .tab[aria-selected="true"] { background: #fff; color: var(--ink); border-color: var(--line-2); box-shadow: 0 1px 2px rgba(0,0,0,.05); }
-  .tab .dotc { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--orange); margin-right: 7px; vertical-align: 1px; }
-  .card-body { display: grid; grid-template-columns: 1.55fr 1fr; min-height: 470px; }
-  .left { padding: 22px 26px 22px; min-width: 0; }
-  .right { border-left: 1px solid var(--line); padding: 26px 28px; background: #fff; display: flex; flex-direction: column; }
-  .panel[hidden] { display: none; }
-  .panel-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; gap: 12px; }
-  .panel-head h3 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
-  .panel-head span { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
-  .status { font-family: var(--mono); font-size: 11.5px; color: #16a34a; }
+/* sections */
+section{padding:120px 0 0}
+.sec-head{text-align:center;max-width:780px;margin:0 auto}
+h2{font:400 clamp(34px,4.6vw,58px)/1.05 var(--serif);letter-spacing:-.01em;color:#1b1b1b;margin-top:14px}
+.lede{color:var(--ink2);margin:16px auto 0;max-width:620px}
+.br{font-family:var(--mono);font-size:13px;color:var(--mute)}
+.br.red{color:var(--red)}
 
-  .rk { display: grid; grid-template-columns: 26px 1fr 2fr 96px; align-items: center; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); }
-  .rk.h { font-family: var(--mono); font-size: 11px; color: var(--faint); padding: 0 0 8px; border-top: 0; }
-  .rk.h .r { text-align: right; }
-  .rk .n { font-family: var(--mono); font-size: 13px; color: var(--muted); }
-  .rk .v { font-weight: 600; font-size: 14.5px; letter-spacing: -.01em; }
-  .rk .pp { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
-  .rk .pp s { color: var(--ink-2); text-decoration-color: var(--orange); text-decoration-thickness: 1.5px; }
-  .rk .val { text-align: right; font-weight: 600; font-size: 14.5px; font-variant-numeric: tabular-nums; }
-  .rk.win .n { color: var(--ink); }
-  .rk.lose .val { color: var(--orange); }
-  .badge { display: inline-block; font-size: 11px; font-weight: 500; border-radius: 5px; padding: 1px 6px; margin-left: 6px; vertical-align: 1px; }
-  .b-win { background: #ecfdf3; color: #15803d; }
-  .b-lose { background: var(--orange-wash); color: var(--orange); }
-  .trk { position: relative; height: 20px; }
-  .trk::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--line); }
-  .trk .g { position: absolute; top: 0; bottom: 0; border-left: 1px dashed var(--line); }
-  .trk .rg { position: absolute; top: 6px; height: 8px; border-radius: 4px; background: #d4d4d4; }
-  .win .trk .rg { background: var(--ink); }
-  .lose .trk .rg { background: var(--orange); opacity: .22; }
-  .trk .md { position: absolute; top: 1px; width: 2px; height: 18px; margin-left: -1px; background: var(--ink); border-radius: 1px; }
-  .lose .trk .md { background: var(--orange); }
-  .trk .bs { position: absolute; top: 5px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; border: 1.5px solid var(--ink); background: #fff; }
-  .axis { display: grid; grid-template-columns: 26px 1fr 2fr 96px; gap: 14px; border-top: 1px solid var(--line); padding-top: 6px; }
-  .axis .t { position: relative; height: 16px; font-family: var(--mono); font-size: 10.5px; color: var(--faint); }
-  .axis .t span { position: absolute; transform: translateX(-50%); }
-  .axis .t span:first-child { transform: none; }
-  .axis .t span:last-child { transform: translateX(-100%); }
-  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 14px; font-size: 12px; color: var(--muted); }
-  .legend i { display: inline-block; vertical-align: -1px; margin-right: 6px; }
-  .l-bs { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--ink); }
-  .l-rg { width: 20px; height: 7px; border-radius: 4px; background: #d4d4d4; }
-  .l-md { width: 2px; height: 12px; background: var(--ink); }
-  .verdict { margin-top: 18px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg-2); font-size: 13.5px; color: var(--ink-2); }
-  .verdict b { color: var(--ink); }
+/* ranking */
+.board{margin:56px auto 0;max-width:980px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:200px 1fr 130px;gap:20px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.row .who{font:500 17px/1.2 var(--sans)}
+.row .who small{display:block;font:12px/1.4 var(--mono);color:var(--mute);margin-top:4px;font-weight:400}
+.track{position:relative;height:28px}
+.track::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px dashed #c4c4c4}
+.paper{position:absolute;top:50%;width:9px;height:9px;margin:-5px 0 0 -5px;border:1.5px solid var(--ink);background:var(--bg)}
+.range{position:absolute;top:50%;height:2px;margin-top:-1px;background:var(--ink)}
+.range::before,.range::after{content:"";position:absolute;top:-5px;width:1.5px;height:12px;background:var(--ink)}
+.range::before{left:0}.range::after{right:0}
+.p50{position:absolute;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;background:var(--red)}
+.row .val{text-align:right;font:500 17px/1.2 var(--mono)}
+.row .val small{display:block;font-size:11px;color:var(--mute);font-weight:400;margin-top:4px}
+.row.last .who{color:var(--red)}
+.axis{display:grid;grid-template-columns:200px 1fr 130px;gap:20px;padding-top:10px}
+.axis div{display:flex;justify-content:space-between;font:11px/1 var(--mono);color:var(--mute)}
+.legend{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-top:26px;font:12px/1 var(--mono);color:var(--ink2)}
+.legend i{display:inline-block;vertical-align:-1px;margin-right:8px}
+.verdict{max-width:740px;margin:44px auto 0;text-align:center;font:400 clamp(22px,2.6vw,30px)/1.25 var(--serif);color:#222}
 
-  pre { margin: 0; font-family: var(--mono); font-size: 12.5px; line-height: 1.7; color: var(--ink-2); overflow-x: auto; white-space: pre; }
-  .json .k { color: var(--ink); } .json .s { color: #0f766e; } .json .n { color: var(--orange); } .json .c { color: var(--faint); } .json .b { color: #7c3aed; }
-  .json-box { border: 1px solid var(--line); border-radius: 8px; background: var(--code-bg); padding: 14px 16px; }
-  .call-line { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-bottom: 10px; }
-  .call-line b { color: var(--ink); font-weight: 500; }
+/* hidden cost */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;margin-top:64px}
+.big{font:400 clamp(72px,10vw,132px)/.9 var(--serif);letter-spacing:-.02em;color:var(--red)}
+.big-cap{font:13px/1.6 var(--mono);color:var(--ink2);margin-top:16px}
+.terms{list-style:none;border-top:1px solid var(--line)}
+.terms li{display:grid;grid-template-columns:14px 1fr auto auto;gap:14px;align-items:baseline;padding:15px 0;border-bottom:1px solid var(--line)}
+.terms li::before{content:"";width:8px;height:8px;background:var(--red);transform:translateY(-1px)}
+.terms .pg{font:12px/1 var(--mono);color:var(--mute)}
+.terms .usd{font:500 15px/1 var(--mono);text-align:right;min-width:86px}
+.quote{margin-top:28px;border-left:2px solid var(--red);padding:4px 0 4px 18px}
+.quote p{font:italic 400 22px/1.3 var(--serif);color:#222}
+.quote .src{font:12px/1.6 var(--mono);color:var(--mute);margin-top:10px}
 
-  .score-cap { font-family: var(--mono); font-size: 11.5px; color: var(--muted); letter-spacing: .03em; }
-  .score { font-size: 56px; font-weight: 600; letter-spacing: -.04em; color: var(--orange); line-height: 1; margin: 12px 0 8px; font-variant-numeric: tabular-nums; }
-  .score-lbl { font-size: 14px; color: var(--ink-2); }
-  .score-rng { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 6px; }
-  .looks { font-size: 20px; font-weight: 600; letter-spacing: -.02em; margin: 20px 0 16px; }
-  .sig { list-style: none; margin: 0 0 20px; padding: 0; font-size: 13px; }
-  .sig li { display: grid; grid-template-columns: 1fr 76px; gap: 10px; align-items: center; padding: 7px 0; border-top: 1px solid var(--line); }
-  .sig li span:first-child { color: var(--ink-2); }
-  .sig li span:first-child small { display: block; font-family: var(--mono); font-size: 10.5px; color: var(--faint); }
-  .sig li span:last-child { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .sig .bar { grid-column: 1 / -1; height: 3px; background: var(--line); border-radius: 2px; overflow: hidden; margin-top: -2px; }
-  .sig .bar i { display: block; height: 100%; background: var(--orange); }
-  .right .more { margin-top: auto; font-size: 14px; font-weight: 500; color: var(--orange); text-decoration: none; }
-  .right .more:hover { text-decoration: underline; text-underline-offset: 3px; }
+/* tools */
+.tools{margin-top:64px;display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.tool{padding:28px 28px 30px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);position:relative}
+.tool .n{font:12px/1 var(--mono);color:var(--mute)}
+.tool h3{font:500 20px/1.2 var(--mono);margin:14px 0 10px;letter-spacing:-.01em}
+.tool h3 .sq{display:inline-block;width:8px;height:8px;background:var(--red);margin-right:10px;vertical-align:3px}
+.tool p{color:var(--ink2);font-size:15px}
+.tool.new{background:#e8e8e8}
+.tool .flag{position:absolute;top:24px;right:24px;font:11px/1 var(--mono);color:var(--red);border:1px solid #f0a0a0;border-radius:999px;padding:6px 10px}
+.why{max-width:760px;margin:40px auto 0;text-align:center;color:var(--ink2)}
+.why .br{display:block;margin-bottom:10px}
 
-  /* Section headings */
-  .label { font-family: var(--mono); font-size: 12px; color: var(--muted); letter-spacing: .04em; display: inline-flex; gap: 8px; align-items: center; }
-  .label::before { content: ""; width: 6px; height: 6px; background: var(--orange); border-radius: 1px; }
-  h2 { font-size: 46px; line-height: 1.05; letter-spacing: -.035em; font-weight: 600; margin: 14px 0 16px; max-width: 20em; text-wrap: balance; }
-  .lead, .sub { text-wrap: pretty; }
-  .lead { font-size: 17.5px; color: var(--ink-2); max-width: 38em; margin: 0; }
-  .sec-head { margin-bottom: 48px; }
-  .split { display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; align-items: start; }
+/* attach */
+.code{background:#141414;color:#e6e6e6;border-radius:10px;padding:26px 28px;font:13.5px/1.7 var(--mono);overflow-x:auto;white-space:pre}
+.code .c{color:#8a8a8a}.code .k{color:#ff6b6b}
+.notes{list-style:none}
+.notes li{padding:16px 0;border-bottom:1px solid var(--line);color:var(--ink2);font-size:15px}
+.notes li:first-child{border-top:1px solid var(--line)}
+.notes b{color:var(--ink);font-weight:500}
 
-  /* Attach */
-  .codebox { border: 1px solid var(--line-2); border-radius: 10px; overflow: hidden; background: #fff; }
-  .codebox .tabs { background: var(--bg-2); }
-  .codebox pre { padding: 18px 20px; font-size: 13px; min-height: 236px; color: var(--ink-2); }
-  .codebox .bar2 { display: flex; justify-content: space-between; align-items: center; padding: 8px 8px 8px 14px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
-  .copy-s { font-family: var(--mono); font-size: 11.5px; color: var(--ink-2); border: 1px solid var(--line-2); background: #fff; border-radius: 6px; padding: 4px 10px; cursor: pointer; }
-  .copy-s:hover { border-color: var(--faint); }
-  .checks { list-style: none; margin: 28px 0 0; padding: 0; font-size: 15px; color: var(--ink-2); }
-  .checks li { padding: 12px 0 12px 28px; border-top: 1px solid var(--line); position: relative; }
-  .checks li::before { content: ""; position: absolute; left: 2px; top: 19px; width: 10px; height: 6px; border-left: 2px solid var(--orange); border-bottom: 2px solid var(--orange); transform: rotate(-45deg); }
-  .checks b { color: var(--ink); font-weight: 600; }
+/* scale */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:64px;border-top:1px solid var(--line)}
+.stat{padding:30px 24px 26px 0}
+.stat+.stat{padding-left:24px;border-left:1px solid var(--line)}
+.stat .v{font:400 clamp(44px,5vw,64px)/1 var(--serif);letter-spacing:-.01em}
+.stat .l{font:12px/1.55 var(--mono);color:var(--ink2);margin-top:12px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:40px;position:relative}
+.step{padding:0 20px 0 0;position:relative}
+.step .s{font:12px/1 var(--mono);color:var(--mute);display:flex;align-items:center;gap:10px}
+.step .s::after{content:"";flex:1;border-top:1px dashed #bdbdbd}
+.step .s i{width:8px;height:8px;background:var(--ink);flex:none}
+.step:first-child .s i{background:var(--red)}
+.step h4{font:500 16px/1.3 var(--sans);margin:14px 0 6px}
+.step p{font-size:14px;color:var(--ink2)}
 
-  /* Tools */
-  .tools { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
-  .tool { padding: 26px 26px 28px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); position: relative; background: #fff; }
-  .tool:hover { background: var(--bg-2); }
-  .tool .ix { font-family: var(--mono); font-size: 11.5px; color: var(--faint); }
-  .tool h3 { font-family: var(--mono); font-size: 16px; font-weight: 500; margin: 10px 0 14px; letter-spacing: -.01em; }
-  .tool dl { margin: 0; font-size: 14px; }
-  .tool dt { font-family: var(--mono); font-size: 11px; color: var(--faint); margin-top: 10px; }
-  .tool dd { margin: 2px 0 0; color: var(--ink-2); }
-  .tool.wide { background: var(--bg-2); }
-  .tool .arrow { position: absolute; right: -9px; top: 30px; z-index: 2; width: 17px; height: 17px; border-radius: 50%; background: #fff; border: 1px solid var(--line-2); font-family: var(--mono); font-size: 10px; display: flex; align-items: center; justify-content: center; color: var(--orange); }
-  .why { margin-top: 28px; display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: start; padding: 18px 20px; border: 1px solid var(--line); border-radius: 10px; font-size: 15px; color: var(--ink-2); }
-  .why .tagx { font-family: var(--mono); font-size: 11.5px; color: var(--orange); white-space: nowrap; padding-top: 2px; }
+/* trust */
+.rules{margin-top:64px;display:grid;grid-template-columns:repeat(2,1fr);gap:56px 64px}
+.rule .br{color:var(--red)}
+.rule h3{font:400 32px/1.1 var(--serif);margin:10px 0 12px}
+.rule p{color:var(--ink2);font-size:15px}
+.rule .ex{margin-top:14px;font:12px/1.6 var(--mono);color:var(--ink2);background:var(--panel);border-radius:6px;padding:12px 14px}
 
-  /* Scale */
-  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 1px solid var(--line-2); border-radius: 10px; overflow: hidden; margin-bottom: 28px; }
-  .flow > div { padding: 20px 20px 22px; border-left: 1px solid var(--line); }
-  .flow > div:first-child { border-left: 0; }
-  .flow .st { font-family: var(--mono); font-size: 11px; color: var(--faint); }
-  .flow b { display: block; font-size: 15px; font-weight: 600; margin: 8px 0 4px; letter-spacing: -.01em; }
-  .flow p { margin: 0; font-size: 13.5px; color: var(--ink-2); }
-  .flow .lanes { display: flex; flex-direction: column; gap: 4px; margin-top: 12px; }
-  .flow .lanes i { display: block; height: 6px; border-radius: 3px; background: var(--orange); opacity: .85; }
-  .flow .lanes i:nth-child(2) { width: 82%; opacity: .6; } .flow .lanes i:nth-child(3) { width: 92%; opacity: .45; } .flow .lanes i:nth-child(4) { width: 70%; opacity: .3; }
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .stat { border: 1px solid var(--line-2); border-radius: 10px; padding: 22px 22px 20px; }
-  .stat .big { font-size: 40px; font-weight: 600; letter-spacing: -.035em; line-height: 1.05; font-variant-numeric: tabular-nums; }
-  .stat .big small { font-size: 18px; color: var(--muted); font-weight: 500; letter-spacing: -.01em; }
-  .stat p { margin: 8px 0 0; font-size: 14px; color: var(--ink-2); }
-  .stat .m { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
-  .env { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .env .codebox pre { min-height: 0; }
-  .env-note { font-size: 14.5px; color: var(--ink-2); align-self: center; }
-  .env-note b { color: var(--ink); }
+/* eval */
+.evals{display:grid;grid-template-columns:repeat(4,1fr);margin-top:64px;border-top:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;margin-top:48px;font:13px/1.4 var(--mono)}
+th,td{text-align:left;padding:14px 12px 14px 0;border-bottom:1px solid var(--line)}
+th{font-weight:400;color:var(--mute);font-size:12px}
+td:first-child{font-family:var(--sans);font-size:15px}
+.tablewrap{overflow-x:auto}
+.fine{font:12px/1.7 var(--mono);color:var(--mute);margin-top:22px;max-width:760px}
 
-  /* Trust */
-  .rules { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-  .rule { border: 1px solid var(--line-2); border-radius: 10px; padding: 24px 24px 22px; }
-  .rule .ix { font-family: var(--mono); font-size: 11.5px; color: var(--orange); }
-  .rule h3 { font-size: 21px; letter-spacing: -.02em; font-weight: 600; margin: 8px 0 8px; }
-  .rule p { margin: 0; font-size: 14.5px; color: var(--ink-2); }
-  .rule .eg { margin-top: 14px; font-family: var(--mono); font-size: 12px; color: var(--ink-2); background: var(--bg-2); border: 1px solid var(--line); border-radius: 7px; padding: 10px 12px; line-height: 1.6; }
-  .rule .eg em { font-style: normal; color: var(--orange); }
+/* reports */
+.reports{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:64px}
+.report{display:block;text-decoration:none;background:#e6e6e6;border:1px solid #dadada;border-radius:10px;padding:30px 30px 26px;transition:background .2s}
+.report:hover{background:#e0e0e0}
+.report h3{font:400 34px/1.05 var(--serif);margin:12px 0 22px}
+.report dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;font-size:14px}
+.report dt{font:12px/1.7 var(--mono);color:var(--mute)}
+.report dd{text-align:right}
+.report .go{margin-top:24px;font:13px/1 var(--mono);color:var(--red)}
 
-  /* Results */
-  .nums { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: 32px; }
-  .num { padding: 26px 22px 24px; border-left: 1px solid var(--line); }
-  .num:first-child { border-left: 0; padding-left: 0; }
-  .num b { display: block; font-size: 48px; font-weight: 600; letter-spacing: -.045em; line-height: 1; font-variant-numeric: tabular-nums; }
-  .num span { display: block; font-size: 14px; color: var(--ink-2); margin-top: 10px; }
-  table.res { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--line-2); border-radius: 10px; overflow: hidden; font-size: 14.5px; font-variant-numeric: tabular-nums; }
-  .res th, .res td { padding: 12px 18px; text-align: right; border-bottom: 1px solid var(--line); }
-  .res th:first-child, .res td:first-child { text-align: left; }
-  .res thead th { background: var(--bg-2); font-family: var(--mono); font-size: 11.5px; font-weight: 400; color: var(--muted); }
-  .res tbody tr:last-child td { border-bottom: 0; }
-  .res td:first-child { color: var(--ink-2); }
-  .res td.k { font-weight: 600; }
-  .side { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 16px; }
-  .side > div { border: 1px solid var(--line-2); border-radius: 10px; padding: 18px 20px; font-size: 14px; color: var(--ink-2); }
-  .side b { display: block; color: var(--ink); font-size: 15px; margin-bottom: 4px; }
-  .caveat { margin-top: 18px; font-size: 13px; color: var(--muted); }
+/* close */
+.close{text-align:center;padding:140px 0 120px}
+footer{border-top:1px solid var(--line);padding:36px 0 48px}
+footer .cols{display:grid;grid-template-columns:2fr 1fr;gap:40px}
+footer p{font:12px/1.75 var(--mono);color:var(--mute)}
+footer a{color:var(--ink2)}
 
-  /* Reports */
-  .reports { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  a.rep { display: block; text-decoration: none; border: 1px solid var(--line-2); border-radius: 10px; padding: 22px 24px; background: #fff; }
-  a.rep:hover { border-color: var(--orange); }
-  .rep .meta { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
-  .rep h3 { font-size: 21px; letter-spacing: -.02em; margin: 8px 0 14px; font-weight: 600; }
-  .rep dl { margin: 0; font-size: 14px; }
-  .rep dl div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); }
-  .rep dt { color: var(--muted); }
-  .rep dd { margin: 0; text-align: right; font-weight: 500; font-variant-numeric: tabular-nums; }
-  .rep dd.o { color: var(--orange); }
-  .rep .go { display: inline-block; margin-top: 14px; color: var(--orange); font-weight: 500; font-size: 14px; }
-
-  /* CTA */
-  .cta .frame { overflow: hidden; }
-  .cta .hero-grid { -webkit-mask-image: radial-gradient(ellipse 60% 90% at 50% 50%, #000 20%, transparent 80%); mask-image: radial-gradient(ellipse 60% 90% at 50% 50%, #000 20%, transparent 80%); }
-  .cta-inner { position: relative; z-index: 2; text-align: center; padding: 104px 32px; }
-  .cta h2 { margin: 14px auto 14px; font-size: 54px; }
-  .cta .lead { margin: 0 auto 30px; max-width: 30em; }
-
-  /* Footnotes + footer */
-  .fns { padding: 40px 64px; }
-  .fns h4 { font-family: var(--mono); font-size: 12px; font-weight: 400; color: var(--muted); margin: 0 0 12px; letter-spacing: .04em; }
-  .fns ol { margin: 0; padding-left: 20px; font-size: 13px; color: var(--ink-2); columns: 2; column-gap: 48px; }
-  .fns li { margin-bottom: 6px; break-inside: avoid; }
-  .fns li::marker { color: var(--orange); font-family: var(--mono); }
-  .foot .frame { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 28px 64px 36px; font-size: 13px; color: var(--muted); }
-  .foot a { color: var(--ink-2); }
-
-  @media (max-width: 1100px) {
-    .links { display: none; }
-    .nav .frame { grid-template-columns: 1fr auto; }
-    h1 { font-size: 64px; }
-    .split { grid-template-columns: 1fr; gap: 36px; }
-    .tools { grid-template-columns: repeat(2, 1fr); }
-    .tool .arrow { display: none; }
-    .flow { grid-template-columns: repeat(2, 1fr); }
-    .flow > div:nth-child(3) { border-left: 0; }
-    .flow > div:nth-child(n+3) { border-top: 1px solid var(--line); }
-  }
-  @media (max-width: 760px) {
-    :root { --cell: 44px; }
-    .pad { padding: 64px 20px; }
-    .nav .frame { padding: 0 16px; }
-    .nav-right .gh, .nav-right .btn-outline { display: none; }
-    .hero-inner { padding: 64px 20px 24px; }
-    h1 { font-size: 44px; letter-spacing: -.04em; }
-    h1 br { display: none; }
-    .sub { font-size: 16.5px; }
-    .install .sel { padding: 0 10px; font-size: 12px; }
-    .install code { font-size: 12px; padding: 13px 12px; }
-    .icon-btn { width: 42px; }
-    .tagl.hide-m, .star.hide-m, .sq.hide-m { display: none; }
-    .caption span:last-child { display: none; }
-    .hero-actions { flex-direction: column; align-items: stretch; max-width: 320px; margin-left: auto; margin-right: auto; }
-    .hero-actions .btn { justify-content: center; }
-    .demo-wrap { padding: 20px 12px 48px; }
-    .card-body { grid-template-columns: 1fr; min-height: 0; }
-    .right { border-left: 0; border-top: 1px solid var(--line); padding: 22px 18px; }
-    .left { padding: 18px 16px; }
-    .rk, .axis { grid-template-columns: 20px 1fr 92px; gap: 10px; }
-    .rk .trk { grid-column: 2 / 4; grid-row: 2; }
-    .rk.h .bar-h, .axis .s1, .axis .s2 { display: none; }
-    .axis .t { grid-column: 2 / 4; }
-    .score { font-size: 46px; }
-    h2 { font-size: 32px; }
-    .cta h2 { font-size: 36px; }
-    .tools, .stats, .rules, .reports, .side, .env { grid-template-columns: 1fr; }
-    .flow { grid-template-columns: 1fr; }
-    .flow > div { border-left: 0 !important; }
-    .flow > div + div { border-top: 1px solid var(--line); }
-    .nums { grid-template-columns: 1fr 1fr; }
-    .num, .num:first-child { padding: 20px 12px 18px 0; border-left: 0; }
-    .num:nth-child(2n) { padding-left: 14px; border-left: 1px solid var(--line); }
-    .num:nth-child(n+3) { border-top: 1px solid var(--line); }
-    .num b { font-size: 36px; }
-    .res { font-size: 13px; }
-    .res th, .res td { padding: 10px 10px; }
-    .res th:nth-child(2), .res td:nth-child(2), .res th:nth-child(3), .res td:nth-child(3) { display: none; }
-    .fns { padding: 32px 20px; }
-    .fns ol { columns: 1; }
-    .foot .frame { padding: 24px 20px 32px; }
-    .codebox pre { font-size: 12px; min-height: 0; }
-    .why { grid-template-columns: 1fr; gap: 6px; }
-  }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (max-width:900px){
+  .split,.rules,.reports{grid-template-columns:1fr;gap:40px}
+  .stats,.evals{grid-template-columns:1fr 1fr}
+  .stat:nth-child(3){padding-left:0;border-left:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
+  .steps{grid-template-columns:1fr 1fr;gap:28px 0}
+  footer .cols{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .wrap{padding:0 20px}
+  header{padding:16px 20px}
+  nav.pill a:not(.keep){display:none}
+  .hero{padding-top:56px;padding-bottom:24px}
+  .brand span{display:none}
+  h1{font-size:46px}
+  .tag{font-size:11px;line-height:1.5;border-radius:14px}
+  .row .val small{white-space:nowrap}
+  .figure .callout{display:none}
+  .callouts-m{display:block;list-style:none;text-align:left;margin:18px auto 0;max-width:340px}
+  .callouts-m li{font:12px/1.55 var(--mono);color:var(--ink2);padding:8px 0 8px 20px;position:relative;border-bottom:1px dashed #c8c8c8}
+  .callouts-m li::before{content:"";position:absolute;left:0;top:13px;width:8px;height:8px;background:var(--red)}
+  section{padding-top:88px}
+  .row,.axis{grid-template-columns:1fr 120px;gap:8px 12px}
+  .row .val{font-size:15px}
+  .row .track,.axis div{grid-column:1/-1;grid-row:2}
+  .axis span{display:none}
+  .tools{grid-template-columns:1fr}
+  .terms li{grid-template-columns:14px 1fr auto;}
+  .terms .pg{grid-column:2;grid-row:2}
+  .terms .usd{grid-row:1/3;grid-column:3}
+  .steps{grid-template-columns:1fr}
+  .stat{padding-right:12px}.stat+.stat{padding-left:12px}
+  .code{font-size:12px;padding:20px}
+  .tool .flag{position:static;display:table;margin-bottom:12px}
+  .stat:nth-child(odd){padding-left:0!important;border-left:0!important}
+}
+@media (prefers-reduced-motion:no-preference){
+  .figure .lead{stroke-dashoffset:0;animation:dash 1.6s ease-out both}
+  @keyframes dash{from{stroke-dashoffset:120;opacity:0}to{stroke-dashoffset:0;opacity:1}}
+}
 </style>
 </head>
 <body>
 
-<header class="band nav">
-  <div class="frame">
-    <a class="logo" href="#top" aria-label="Fine Print home">
-      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect width="22" height="22" rx="6" fill="#ff4f00"/><rect x="5" y="6" width="12" height="2" rx="1" fill="#fff"/><rect x="5" y="10" width="9" height="2" rx="1" fill="#fff"/><rect x="5" y="14" width="5" height="2" rx="1" fill="#fff" opacity=".7"/></svg>
-      Fine Print
-    </a>
-    <ul class="links">
-      <li><a href="#product">Product</a></li>
-      <li><a href="#attach">How it works</a></li>
-      <li><a href="#tools">Tools</a></li>
-      <li><a href="#results">Results</a></li>
-      <li><a href="https://github.com/harshwardhan-kp/fineprint#readme">Docs</a></li>
-    </ul>
-    <div class="nav-right">
-      <a class="gh" href="https://github.com/harshwardhan-kp/fineprint">GitHub</a>
-      <a class="btn btn-outline" href="demo/switchgear.html">See a report</a>
-      <a class="btn btn-primary" href="#attach">Attach to your agent</a>
-    </div>
-  </div>
+<div class="strip">[<a href="demo/switchgear.html">see a real review: 480 V switchgear, 4 bids</a>]</div>
+
+<header>
+  <a class="brand" href="#top"><b>fine print</b><span>by team spark</span></a>
+  <nav class="pill" aria-label="Sections">
+    <a class="on keep" href="#top">[home]</a>
+    <a href="#suite">[suite]</a>
+    <a href="#attach">[attach]</a>
+    <a href="#measured">[measured]</a>
+    <a class="keep" href="https://github.com/harshwardhan-kp/fineprint">[github]</a>
+  </nav>
 </header>
 
-<section class="band hero" id="top">
-  <div class="frame">
-    <div class="hero-grid" aria-hidden="true"></div>
-    <div aria-hidden="true">
-      <i class="sq hide-m" style="left:calc(var(--cell)*1);top:calc(var(--cell)*2)"></i>
-      <i class="sq hide-m" style="left:calc(var(--cell)*2);top:calc(var(--cell)*3)"></i>
-      <i class="sq hide-m" style="left:calc(var(--cell)*19);top:calc(var(--cell)*6)"></i>
-      <i class="sq dot" style="left:calc(var(--cell)*5);top:calc(var(--cell)*1)"></i>
-      <i class="sq dot hide-m" style="left:calc(var(--cell)*17);top:calc(var(--cell)*2)"></i>
-      <i class="sq dot hide-m" style="left:calc(var(--cell)*1);top:calc(var(--cell)*6)"></i>
-      <svg class="star hide-m" style="left:calc(var(--cell)*3);top:calc(var(--cell)*6)" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z"/></svg>
-      <svg class="star hide-m" style="left:calc(var(--cell)*18);top:calc(var(--cell)*2)" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z"/></svg>
-      <span class="tagl" style="left:20px;top:18px">[ MCP ]</span>
-      <span class="tagl" style="right:20px;top:18px">[ .PDF ]</span>
-      <span class="tagl hide-m" style="left:20px;top:calc(var(--cell)*8 + 18px)">[ P90 ]</span>
-      <span class="tagl hide-m" style="right:20px;top:calc(var(--cell)*8 + 18px)">[ 200 OK ]</span>
+<main id="top">
+
+<!-- HERO -->
+<div class="wrap hero">
+  <p class="kicker">[commercial terms, priced before the award]</p>
+  <h1>the lowest bid on paper is <em>often not</em> the lowest bid</h1>
+
+  <div class="figure" aria-hidden="true">
+    <svg viewBox="0 0 1000 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- back page -->
+      <g stroke="#9a9a9a" stroke-width="1.2" transform="rotate(-6 470 230)">
+        <rect x="380" y="40" width="250" height="330" rx="3" fill="#ebebeb"/>
+        <g stroke="#cfcfcf"><path d="M405 80h160M405 96h190M405 112h120M405 140h190M405 156h170M405 172h185M405 188h90"/></g>
+      </g>
+      <!-- front page -->
+      <g stroke="#1b1b1b" stroke-width="1.3">
+        <path d="M410 30h220l40 40v350H410z" fill="#f4f4f4"/>
+        <path d="M630 30v40h40" />
+      </g>
+      <g stroke="#bdbdbd" stroke-width="1.1">
+        <path d="M436 66h120"/>
+        <path d="M436 96h200M436 110h190M436 124h160"/>
+        <path d="M436 152h200M436 166h120"/>
+        <path d="M436 222h200M436 236h170"/>
+        <path d="M436 292h200M436 306h185M436 320h140"/>
+        <path d="M436 366h120M436 380h170"/>
+      </g>
+      <text x="436" y="58" font-family="Geist Mono, monospace" font-size="9" fill="#6a6a6a">QUOTATION · TERMS</text>
+      <!-- highlighted clause lines -->
+      <g fill="#e10909">
+        <g opacity=".85">
+          <rect x="436" y="188" width="3" height="3"/><rect x="442" y="188" width="3" height="3"/><rect x="448" y="188" width="3" height="3"/><rect x="454" y="188" width="3" height="3"/><rect x="460" y="188" width="3" height="3"/><rect x="466" y="188" width="3" height="3"/><rect x="472" y="188" width="3" height="3"/><rect x="478" y="188" width="3" height="3"/><rect x="484" y="188" width="3" height="3"/><rect x="490" y="188" width="3" height="3"/><rect x="496" y="188" width="3" height="3"/><rect x="502" y="188" width="3" height="3"/><rect x="508" y="188" width="3" height="3"/><rect x="514" y="188" width="3" height="3"/><rect x="520" y="188" width="3" height="3"/><rect x="526" y="188" width="3" height="3"/><rect x="532" y="188" width="3" height="3"/><rect x="538" y="188" width="3" height="3"/><rect x="544" y="188" width="3" height="3"/><rect x="550" y="188" width="3" height="3"/><rect x="556" y="188" width="3" height="3"/><rect x="562" y="188" width="3" height="3"/><rect x="568" y="188" width="3" height="3"/><rect x="574" y="188" width="3" height="3"/><rect x="580" y="188" width="3" height="3"/><rect x="586" y="188" width="3" height="3"/><rect x="592" y="188" width="3" height="3"/><rect x="598" y="188" width="3" height="3"/><rect x="604" y="188" width="3" height="3"/><rect x="610" y="188" width="3" height="3"/><rect x="616" y="188" width="3" height="3"/><rect x="622" y="188" width="3" height="3"/>
+        </g>
+        <g opacity=".85">
+          <rect x="436" y="258" width="3" height="3"/><rect x="442" y="258" width="3" height="3"/><rect x="448" y="258" width="3" height="3"/><rect x="454" y="258" width="3" height="3"/><rect x="460" y="258" width="3" height="3"/><rect x="466" y="258" width="3" height="3"/><rect x="472" y="258" width="3" height="3"/><rect x="478" y="258" width="3" height="3"/><rect x="484" y="258" width="3" height="3"/><rect x="490" y="258" width="3" height="3"/><rect x="496" y="258" width="3" height="3"/><rect x="502" y="258" width="3" height="3"/><rect x="508" y="258" width="3" height="3"/><rect x="514" y="258" width="3" height="3"/><rect x="520" y="258" width="3" height="3"/><rect x="526" y="258" width="3" height="3"/><rect x="532" y="258" width="3" height="3"/><rect x="538" y="258" width="3" height="3"/><rect x="544" y="258" width="3" height="3"/><rect x="550" y="258" width="3" height="3"/><rect x="556" y="258" width="3" height="3"/><rect x="562" y="258" width="3" height="3"/><rect x="568" y="258" width="3" height="3"/>
+        </g>
+        <g opacity=".85">
+          <rect x="436" y="338" width="3" height="3"/><rect x="442" y="338" width="3" height="3"/><rect x="448" y="338" width="3" height="3"/><rect x="454" y="338" width="3" height="3"/><rect x="460" y="338" width="3" height="3"/><rect x="466" y="338" width="3" height="3"/><rect x="472" y="338" width="3" height="3"/><rect x="478" y="338" width="3" height="3"/><rect x="484" y="338" width="3" height="3"/><rect x="490" y="338" width="3" height="3"/><rect x="496" y="338" width="3" height="3"/><rect x="502" y="338" width="3" height="3"/><rect x="508" y="338" width="3" height="3"/><rect x="514" y="338" width="3" height="3"/><rect x="520" y="338" width="3" height="3"/><rect x="526" y="338" width="3" height="3"/><rect x="532" y="338" width="3" height="3"/><rect x="538" y="338" width="3" height="3"/><rect x="544" y="338" width="3" height="3"/><rect x="550" y="338" width="3" height="3"/><rect x="556" y="338" width="3" height="3"/><rect x="562" y="338" width="3" height="3"/><rect x="568" y="338" width="3" height="3"/><rect x="574" y="338" width="3" height="3"/><rect x="580" y="338" width="3" height="3"/><rect x="586" y="338" width="3" height="3"/><rect x="592" y="338" width="3" height="3"/>
+        </g>
+      </g>
+      <!-- leaders -->
+      <g stroke="#7a7a7a" stroke-width="1" stroke-dasharray="4 4" class="lead">
+        <path d="M430 190 L250 92"/>
+        <path d="M630 260 L770 150"/>
+        <path d="M430 340 L262 382"/>
+      </g>
+      <g fill="#e10909">
+        <rect x="425" y="185" width="10" height="10"/><rect x="244" y="86" width="10" height="10"/>
+        <rect x="625" y="255" width="10" height="10"/><rect x="766" y="144" width="10" height="10"/>
+        <rect x="425" y="335" width="10" height="10"/><rect x="256" y="377" width="10" height="10"/>
+      </g>
+      <g class="callout" font-family="Geist Mono, monospace" font-size="13" fill="#454545">
+        <text x="60" y="80">[liquidated damages</text><text x="60" y="98">excluded · p.4 L5]</text>
+        <text x="60" y="116" fill="#e10909">P50 $121,977</text>
+        <text x="790" y="140">[uncapped escalation</text><text x="790" y="158">to shipment · p.3 L11]</text>
+        <text x="790" y="176" fill="#e10909">P50 $27,454 · P90 $319,014</text>
+        <text x="60" y="370">[30-day price validity</text><text x="60" y="388">p.2 L11]</text>
+        <text x="60" y="406" fill="#e10909">P50 $65,744</text>
+      </g>
+    </svg>
+    <ul class="callouts-m">
+      <li>[liquidated damages excluded · p.4 L5] <span class="red">P50 $121,977</span></li>
+      <li>[uncapped escalation to shipment · p.3 L11] <span class="red">P50 $27,454 · P90 $319,014</span></li>
+      <li>[30-day price validity · p.2 L11] <span class="red">P50 $65,744</span></li>
+    </ul>
+  </div>
+
+  <div class="product"><span class="dot"></span><b>fine print</b></div>
+  <p class="sub">MCP specialist agents that read, price and rank the commercial terms in supplier quotes</p>
+  <span class="tag">[P10 / P50 / P90 · verbatim quote + page for every term]</span>
+  <div class="ctas">
+    <a class="btn" href="demo/switchgear.html">open a report</a>
+    <a class="btn dark" href="#attach">attach to your agent</a>
+  </div>
+</div>
+
+<!-- RESULT -->
+<section id="result">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="br">[real output · out/switchgear_480v/review.json]</span>
+      <h2>cheapest on the cover sheet, <em>last</em> once the terms are priced</h2>
+      <p class="lede">480 V switchgear, four bids. Each bid's risk-adjusted cost as a P10 to P90 range, with the P50 marked.</p>
     </div>
 
-    <div class="hero-inner">
-      <a class="pill" href="#attach"><b>MCP</b> Works with Amber, Claude Code, Cursor, Codex and any MCP client</a>
-      <h1>Read the <em>fine print</em><br> of every bid.</h1>
-      <p class="sub">Commercial-terms specialists your procurement agent calls before an award. They price every escalation clause, validity window and excluded LD into a P10/P50/P90 dollar range, and cite the page each term came from.</p>
-
-      <div class="install">
-        <span class="sel">MCP <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span>
-        <code id="cmd-hero"><span class="p">$ </span>claude mcp add fineprint -- python -m fineprint.server</code>
-        <button class="icon-btn" type="button" data-copy="cmd-hero" aria-label="Copy command">
-          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M11 3.5V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
-        </button>
+    <div class="board">
+      <div class="row">
+        <div class="who">Kestrel <small>rank 1 · <span class="red">award</span></small></div>
+        <div class="track"><span class="paper" style="left:10%"></span><span class="range" style="left:11.9%;width:4.3%"></span><span class="p50" style="left:12.2%"></span></div>
+        <div class="val">$1,697,304<small>paper $1,680,000</small></div>
       </div>
-      <p class="hosts">Or connect to
-        <span class="host"><i>&gt;_</i>Claude Code</span>
-        <span class="host"><i>{ }</i>Codex</span>
-        <span class="host"><i>[ ]</i>Cursor</span>
-        <span class="host"><i>A</i>Amber</span>
-      </p>
-    </div>
-
-    <div class="demo-wrap" id="product">
-      <div class="caption"><span><b>&#9679;</b> THIS IS REAL OUTPUT</span><span>out/switchgear_480v/review.json<sup class="fn"><a href="#fn-1">1</a></sup></span></div>
-      <div class="card">
-        <div class="tabs" role="tablist" aria-label="Fine Print tools">
-          <button class="tab" role="tab" aria-selected="true" aria-controls="p-review" id="t-review"><span class="dotc"></span>review_package</button>
-          <button class="tab" role="tab" aria-selected="false" aria-controls="p-extract" id="t-extract">extract_terms</button>
-          <button class="tab" role="tab" aria-selected="false" aria-controls="p-lead" id="t-lead">forecast_lead_time</button>
-          <button class="tab" role="tab" aria-selected="false" aria-controls="p-price" id="t-price">price_exposure</button>
-          <button class="tab" role="tab" aria-selected="false" aria-controls="p-level" id="t-level">level_commercial</button>
-        </div>
-        <div class="card-body">
-          <div class="left">
-            <div class="panel" role="tabpanel" id="p-review" aria-labelledby="t-review">
-              <div class="panel-head"><h3>480 V switchgear, 4 bids</h3><span class="status">200 OK</span></div>
-              <div class="rk h"><span></span><span>Bid</span><span class="bar-h">Risk-adjusted P10 to P90</span><span class="r">P50</span></div>
-              <div class="rk win"><span class="n">1</span><div><div class="v">Kestrel<span class="badge b-win">Award</span></div><div class="pp">paper $1,680,000</div></div>
-                <div class="trk"><i class="g" style="left:25%"></i><i class="g" style="left:50%"></i><i class="g" style="left:75%"></i><i class="rg" style="left:11.91%;width:4.3%"></i><i class="md" style="left:12.16%"></i><i class="bs" style="left:10%"></i></div><span class="val">$1,697,304</span></div>
-              <div class="rk"><span class="n">2</span><div><div class="v">Meridian</div><div class="pp">paper $1,785,000</div></div>
-                <div class="trk"><i class="g" style="left:25%"></i><i class="g" style="left:50%"></i><i class="g" style="left:75%"></i><i class="rg" style="left:26.98%;width:28.21%"></i><i class="md" style="left:36.27%"></i><i class="bs" style="left:23.13%"></i></div><span class="val">$1,890,127</span></div>
-              <div class="rk"><span class="n">3</span><div><div class="v">Solstice</div><div class="pp">paper $1,865,000</div></div>
-                <div class="trk"><i class="g" style="left:25%"></i><i class="g" style="left:50%"></i><i class="g" style="left:75%"></i><i class="rg" style="left:38.63%;width:14.21%"></i><i class="md" style="left:44.62%"></i><i class="bs" style="left:33.13%"></i></div><span class="val">$1,956,991</span></div>
-              <div class="rk lose"><span class="n">4</span><div><div class="v">Ironclad<span class="badge b-lose">Lowest on paper</span></div><div class="pp">paper <s>$1,642,000</s></div></div>
-                <div class="trk"><i class="g" style="left:25%"></i><i class="g" style="left:50%"></i><i class="g" style="left:75%"></i><i class="rg" style="left:44.59%;width:46.72%"></i><i class="md" style="left:57.69%"></i><i class="bs" style="left:5.25%"></i></div><span class="val">$2,061,550</span></div>
-              <div class="axis" aria-hidden="true"><span class="s1"></span><span class="s2"></span><div class="t"><span style="left:0">$1.6M</span><span style="left:25%">$1.8M</span><span style="left:50%">$2.0M</span><span style="left:75%">$2.2M</span><span style="left:100%">$2.4M</span></div><span></span></div>
-              <div class="legend"><span><i class="l-bs"></i>Cover-sheet price</span><span><i class="l-rg"></i>Risk-adjusted P10 to P90</span><span><i class="l-md"></i>P50</span></div>
-              <div class="verdict"><b>Recommend award to Kestrel.</b> Its P90 of $1,729,716 sits below the runner-up's P50 of $1,890,127. The ranking flipped against the cover sheet.</div>
-            </div>
-
-            <div class="panel" role="tabpanel" id="p-extract" aria-labelledby="t-extract" hidden>
-              <div class="panel-head"><h3>One quote in, 13 typed clauses out</h3><span class="status">200 OK</span></div>
-              <div class="call-line">extract_terms(<b>"data/switchgear_480v/vendor_c_ironclad_power.pdf"</b>) &rarr; clauses[2]</div>
-<div class="json-box"><pre class="json">{
-  <span class="k">"type"</span>: <span class="s">"escalation"</span>,
-  <span class="k">"status"</span>: <span class="s">"present"</span>,
-  <span class="k">"params"</span>: { <span class="k">"index"</span>: <span class="s">"LME Copper and HRC Steel"</span>, <span class="k">"share_pct"</span>: <span class="n">45.0</span>,
-              <span class="k">"until"</span>: <span class="s">"shipment"</span>, <span class="k">"trigger_pct"</span>: <span class="n">0.0</span>, <span class="k">"cap_pct"</span>: <span class="b">null</span> },
-  <span class="k">"sources"</span>: [{
-    <span class="k">"doc_id"</span>: <span class="s">"vendor_c_ironclad_power.pdf"</span>, <span class="k">"page"</span>: <span class="n">3</span>, <span class="k">"line"</span>: <span class="n">11</span>,
-    <span class="k">"quote"</span>: <span class="s">"Quoted prices are subject to uncapped commodity
-              price escalation until shipment…"</span>,
-    <span class="k">"match"</span>: <span class="s">"exact"</span>, <span class="k">"match_score"</span>: <span class="n">1.0</span>
-  }],
-  <span class="k">"confidence"</span>: <span class="n">0.95</span>, <span class="k">"needs_human"</span>: <span class="b">false</span>, <span class="k">"critical"</span>: <span class="b">true</span>
-}</pre></div>
-            </div>
-
-            <div class="panel" role="tabpanel" id="p-lead" aria-labelledby="t-lead" hidden>
-              <div class="panel-head"><h3>Quoted 44 to 50 weeks. Forecast 59.</h3><span class="status">200 OK</span></div>
-              <div class="call-line">forecast_lead_time(<b>"switchgear"</b>, quoted_weeks_min=<b>44</b>, quoted_weeks_max=<b>50</b>)</div>
-<div class="json-box"><pre class="json">{
-  <span class="k">"equipment_class"</span>: <span class="s">"switchgear"</span>,
-  <span class="k">"quoted_weeks"</span>: [<span class="n">44</span>, <span class="n">50</span>],
-  <span class="k">"p10_weeks"</span>: <span class="n">51.4</span>, <span class="k">"p50_weeks"</span>: <span class="n">59.0</span>, <span class="k">"p90_weeks"</span>: <span class="n">70.4</span>,
-  <span class="k">"ship_date_p10"</span>: <span class="s">"2027-12-15"</span>,
-  <span class="k">"ship_date_p50"</span>: <span class="s">"2028-02-06"</span>,
-  <span class="k">"ship_date_p90"</span>: <span class="s">"2028-04-26"</span>,
-  <span class="k">"method"</span>: <span class="s">"split_conformal_ratio"</span>,
-  <span class="k">"coverage_heldout"</span>: <span class="n">0.88</span>,
-  <span class="k">"n_history"</span>: <span class="n">84</span>
-}
-<span class="c">// The P50 ship date sets the escalation window and the LD slip.</span></pre></div>
-            </div>
-
-            <div class="panel" role="tabpanel" id="p-price" aria-labelledby="t-price" hidden>
-              <div class="panel-head"><h3>Every clause priced as a range</h3><span class="status">200 OK</span></div>
-              <div class="call-line">price_exposure(<b>bid_terms</b>, <b>context</b>, <b>lead_time</b>) &rarr; Ironclad</div>
-<div class="json-box"><pre class="json">{
-  <span class="k">"bid_id"</span>: <span class="s">"vendor_c_ironclad_power"</span>,
-  <span class="k">"base_price"</span>: <span class="n">1642000.0</span>,
-  <span class="k">"items"</span>: [{
-    <span class="k">"type"</span>: <span class="s">"liquidated_damages"</span>,
-    <span class="k">"usd_p10"</span>: <span class="n">82100.0</span>, <span class="k">"usd_p50"</span>: <span class="n">121977.14</span>, <span class="k">"usd_p90"</span>: <span class="n">164200.0</span>,
-    <span class="k">"formula"</span>: <span class="s">"max(0, recovery_ref − recovery_actual) where slip =
-                max(0, ship + 2w transit − need_on_site), …"</span>
-  }, <span class="c">/* 11 more clauses */</span>],
-  <span class="k">"total_p50"</span>: <span class="n">419549.51</span>,
-  <span class="k">"adjusted_p50"</span>: <span class="n">2061549.51</span>
-}</pre></div>
-            </div>
-
-            <div class="panel" role="tabpanel" id="p-level" aria-labelledby="t-level" hidden>
-              <div class="panel-head"><h3>Ranked, with a decision and its reasons</h3><span class="status">200 OK</span></div>
-              <div class="call-line">level_commercial(<b>exposures</b>, <b>bids</b>, <b>context</b>)</div>
-<div class="json-box"><pre class="json">{
-  <span class="k">"ranking"</span>: [
-    { <span class="k">"bid_id"</span>: <span class="s">"vendor_b_kestrel_electrics"</span>, <span class="k">"rank"</span>: <span class="n">1</span>, <span class="k">"adjusted_p50"</span>: <span class="n">1697304.43</span> },
-    <span class="c">/* … */</span>
-    { <span class="k">"bid_id"</span>: <span class="s">"vendor_c_ironclad_power"</span>, <span class="k">"rank"</span>: <span class="n">4</span>, <span class="k">"adjusted_p50"</span>: <span class="n">2061549.51</span> }
-  ],
-  <span class="k">"recommendation"</span>: <span class="s">"award"</span>,
-  <span class="k">"recommended_bid"</span>: <span class="s">"vendor_b_kestrel_electrics"</span>,
-  <span class="k">"paper_lowest_bid"</span>: <span class="s">"vendor_c_ironclad_power"</span>,
-  <span class="k">"flipped"</span>: <span class="b">true</span>,
-  <span class="k">"reasons"</span>: [<span class="s">"…best P90 ($1,729,716) &lt; runner-up P50
-               ($1,890,127) by $160,411."</span>, <span class="c">/* … */</span>]
-}</pre></div>
-            </div>
-          </div>
-
-          <aside class="right" aria-label="Hidden cost in the lowest bid">
-            <span class="score-cap">[ HIDDEN COST &middot; P50 ]</span>
-            <div class="score">+$419,550</div>
-            <div class="score-lbl">hidden cost in Ironclad's terms</div>
-            <div class="score-rng">P10 +$314,712 &nbsp;&middot;&nbsp; P90 +$688,478</div>
-            <div class="looks">This bid looks cheap. It isn't.</div>
-            <ul class="sig">
-              <li><span>Liquidated damages excluded<small>p.4 L5</small></span><span>$121,977</span><div class="bar"><i style="width:100%"></i></div></li>
-              <li><span>30-day price validity<small>p.2 L11</small></span><span>$65,744</span><div class="bar"><i style="width:54%"></i></div></li>
-              <li><span>30% deposit until shipment<small>p.3 L8</small></span><span>$51,038</span><div class="bar"><i style="width:42%"></i></div></li>
-              <li><span>FOB factory, freight excluded<small>p.3 L5</small></span><span>$40,814</span><div class="bar"><i style="width:33%"></i></div></li>
-              <li><span>Uncapped escalation, P90 $319,014<small>p.3 L11</small></span><span>$27,454</span><div class="bar"><i style="width:23%"></i></div></li>
-            </ul>
-            <a class="more" href="demo/switchgear.html">See how this is calculated &rarr;</a>
-          </aside>
-        </div>
+      <div class="row">
+        <div class="who">Meridian <small>rank 2</small></div>
+        <div class="track"><span class="paper" style="left:23.1%"></span><span class="range" style="left:27%;width:28.2%"></span><span class="p50" style="left:36.3%"></span></div>
+        <div class="val">$1,890,127<small>paper $1,785,000</small></div>
       </div>
+      <div class="row">
+        <div class="who">Solstice <small>rank 3</small></div>
+        <div class="track"><span class="paper" style="left:33.1%"></span><span class="range" style="left:38.6%;width:14.2%"></span><span class="p50" style="left:44.6%"></span></div>
+        <div class="val">$1,956,991<small>paper $1,865,000</small></div>
+      </div>
+      <div class="row last">
+        <div class="who">Ironclad <small>rank 4 · lowest on paper</small></div>
+        <div class="track"><span class="paper" style="left:5.25%"></span><span class="range" style="left:44.6%;width:46.7%"></span><span class="p50" style="left:57.7%"></span></div>
+        <div class="val">$2,061,550<small>paper $1,642,000</small></div>
+      </div>
+      <div class="axis"><span></span><div><span>$1.6M</span><span>$1.8M</span><span>$2.0M</span><span>$2.2M</span><span>$2.4M</span></div><span></span></div>
     </div>
+    <div class="legend">
+      <span><i style="width:9px;height:9px;border:1.5px solid #0d0d0d"></i>cover-sheet price</span>
+      <span><i style="width:22px;height:2px;background:#0d0d0d;vertical-align:3px"></i>risk-adjusted P10 to P90</span>
+      <span><i style="width:9px;height:9px;background:#e10909"></i>P50</span>
+    </div>
+    <p class="verdict">Award Kestrel at P50 $1,697,304. Its P90 of $1,729,716 sits below the runner-up's P50 of $1,890,127.</p>
   </div>
 </section>
 
-<section class="band" id="attach">
-  <div class="frame pad">
+<!-- HIDDEN COST -->
+<section id="hidden">
+  <div class="wrap">
     <div class="split">
       <div>
-        <span class="label">ATTACH TO ANY AGENT</span>
-        <h2>One MCP server. Any agent host.</h2>
-        <p class="lead">Fine Print speaks MCP over stdio, so the agent you already run can call it: Amber, Claude Desktop, Claude Code, Cursor, Codex, or your own. The same code works as a Python library and a CLI.</p>
-        <ul class="checks">
-          <li><b>No API key to try it.</b> Model responses for both included packages are committed and replayed offline.</li>
-          <li><b>Sandboxed file access.</b> The server only reads and writes inside the repository's <code>data/</code> and <code>out/</code> folders.</li>
-          <li><b>Drafts, never sends.</b> Clarification emails come back as text for a person to send.</li>
-        </ul>
-      </div>
-      <div class="codebox">
-        <div class="tabs" role="tablist" aria-label="Ways to attach">
-          <button class="tab" role="tab" aria-selected="true" aria-controls="c-cfg" id="ct-cfg">mcp config</button>
-          <button class="tab" role="tab" aria-selected="false" aria-controls="c-cc" id="ct-cc">claude code</button>
-          <button class="tab" role="tab" aria-selected="false" aria-controls="c-py" id="ct-py">python</button>
-          <button class="tab" role="tab" aria-selected="false" aria-controls="c-cli" id="ct-cli">cli</button>
+        <span class="br red">[hidden cost in Ironclad's terms · P50]</span>
+        <div class="big" style="margin-top:18px">+$419,550</div>
+        <p class="big-cap">P10 +$314,712 · P90 +$688,478<br>on a cover-sheet price of $1,642,000</p>
+        <div class="quote">
+          <p>“Quoted prices are subject to uncapped commodity price escalation until shipment based on the LME Copper and HRC Steel benchmark indices.”</p>
+          <div class="src">vendor_c_ironclad_power.pdf · p.3 · line 11 · exact match · confidence 0.95</div>
         </div>
-<pre class="json panel" role="tabpanel" id="c-cfg" aria-labelledby="ct-cfg">{
-  <span class="k">"mcpServers"</span>: {
-    <span class="k">"fineprint"</span>: {
-      <span class="k">"command"</span>: <span class="s">"/path/to/fineprint/.venv/bin/python"</span>,
-      <span class="k">"args"</span>: [<span class="s">"-m"</span>, <span class="s">"fineprint.server"</span>],
-      <span class="k">"cwd"</span>: <span class="s">"/path/to/fineprint"</span>
-    }
-  }
-}</pre>
-<pre class="json panel" role="tabpanel" id="c-cc" aria-labelledby="ct-cc" hidden><span class="c"># register the stdio server with Claude Code</span>
-claude mcp add fineprint -- \
-  /path/to/fineprint/.venv/bin/python -m fineprint.server
-
-<span class="c"># then ask your agent, for example:</span>
-<span class="s">"Review the quotes in data/switchgear_480v with
- fineprint and tell me which bid to award."</span></pre>
-<pre class="json panel" role="tabpanel" id="c-py" aria-labelledby="ct-py" hidden><span class="b">from</span> pathlib <span class="b">import</span> Path
-<span class="b">from</span> fineprint.pipeline <span class="b">import</span> review_package
-
-review = review_package(
-    Path(<span class="s">"data/switchgear_480v"</span>),
-    out_dir=Path(<span class="s">"out/switchgear_480v"</span>),
-    offline=<span class="b">True</span>,
-)
-print(review.level.recommendation, review.level.recommended_bid)
-<span class="c"># award vendor_b_kestrel_electrics</span></pre>
-<pre class="json panel" role="tabpanel" id="c-cli" aria-labelledby="ct-cli" hidden><span class="c"># install</span>
-git clone https://github.com/harshwardhan-kp/fineprint.git
-cd fineprint
-python3 -m venv .venv &amp;&amp; source .venv/bin/activate
-pip install -e <span class="s">".[dev]"</span>
-
-<span class="c"># review a package from the cache, no key needed</span>
-python -m fineprint review data/switchgear_480v \
-  --out out/switchgear_480v --offline</pre>
-        <div class="bar2"><span>Python 3.12+</span><button class="copy-s" type="button" data-copy-active="attach">Copy</button></div>
+      </div>
+      <div>
+        <ul class="terms">
+          <li><span>Liquidated damages excluded</span><span class="pg">p.4 L5</span><span class="usd">$121,977</span></li>
+          <li><span>30-day price validity</span><span class="pg">p.2 L11</span><span class="usd">$65,744</span></li>
+          <li><span>30% deposit until shipment</span><span class="pg">p.3 L8</span><span class="usd">$51,038</span></li>
+          <li><span>FOB factory, freight excluded</span><span class="pg">p.3 L5</span><span class="usd">$40,814</span></li>
+          <li><span>Uncapped escalation, P90 $319,014</span><span class="pg">p.3 L11</span><span class="usd">$27,454</span></li>
+        </ul>
+        <p class="fine">P50 dollars per term. Every figure is computed in Python from the cited quote, the lead-time forecast and assumptions you can edit in context.json.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="band" id="tools">
-  <div class="frame pad">
+<!-- SUITE -->
+<section id="suite">
+  <div class="wrap">
     <div class="sec-head">
-      <span class="label">THE SUITE</span>
-      <h2>Each specialist works alone or as a chain.</h2>
-      <p class="lead">Six MCP tools share one schema. Call a single specialist from your own workflow, or hand over a folder and get the whole review back.</p>
+      <span class="br">[the suite]</span>
+      <h2>each specialist works <em>alone</em>, or as a chain</h2>
+      <p class="lede">MCP tools that share one schema. Call a single specialist from your own workflow, or hand over a folder and get the whole review back.</p>
     </div>
     <div class="tools">
-      <div class="tool"><span class="ix">01 / read</span><h3>extract_terms</h3><dl><dt>takes</dt><dd>One quote: PDF, TXT or MD</dd><dt>returns</dt><dd>13 typed clauses with status, verified quote, page and line, confidence, <code>needs_human</code></dd></dl><span class="arrow" aria-hidden="true">&rarr;</span></div>
-      <div class="tool"><span class="ix">02 / forecast</span><h3>forecast_lead_time</h3><dl><dt>takes</dt><dd>Equipment class, quoted weeks, award date</dd><dt>returns</dt><dd>P10/P50/P90 weeks and ship dates, held-out coverage, drivers</dd></dl><span class="arrow" aria-hidden="true">&rarr;</span></div>
-      <div class="tool"><span class="ix">03 / price</span><h3>price_exposure</h3><dl><dt>takes</dt><dd>Clauses, project context, the forecast</dd><dt>returns</dt><dd>Dollar P10/P50/P90 per clause, the formula, every input labelled document, forecast or assumption</dd></dl></div>
-      <div class="tool"><span class="ix">04 / decide</span><h3>level_commercial</h3><dl><dt>takes</dt><dd>All bids' exposures</dd><dt>returns</dt><dd>Ranking, award or hold with reasons, flip against paper-lowest, clarification drafts</dd></dl></div>
-      <div class="tool wide"><span class="ix">all four</span><h3>review_package</h3><dl><dt>takes</dt><dd>A package folder of quotes plus <code>context.json</code></dd><dt>returns</dt><dd>The full review as JSON, and an HTML report to forward</dd></dl></div>
-      <div class="tool wide"><span class="ix">introspect</span><h3>describe_suite</h3><dl><dt>takes</dt><dd>Nothing</dd><dt>returns</dt><dd>Models, clause types, cost and latency, so the calling agent knows what it has</dd></dl></div>
+      <div class="tool"><span class="n">[01 · read]</span><h3><span class="sq"></span>extract_terms</h3><p>One quote in (PDF, TXT or MD); typed clauses out, each with status, verified quote, page and line, confidence and needs_human.</p></div>
+      <div class="tool"><span class="n">[02 · forecast]</span><h3><span class="sq"></span>forecast_lead_time</h3><p>Equipment class and quoted weeks in; P10/P50/P90 weeks and ship dates out, with held-out coverage.</p></div>
+      <div class="tool"><span class="n">[03 · price]</span><h3><span class="sq"></span>price_exposure</h3><p>Clauses, project context and the forecast in; a dollar P10/P50/P90 per clause out, with the formula and every input labelled document, forecast or assumption.</p></div>
+      <div class="tool"><span class="n">[04 · decide]</span><h3><span class="sq"></span>level_commercial</h3><p>All bids' exposures in; ranking, award or hold with reasons, the flip against paper-lowest, and clarification drafts out.</p></div>
+      <div class="tool new"><span class="flag">[in progress]</span><span class="n">[05 · scope]</span><h3><span class="sq"></span>extract_scope · level_scope</h3><p>Scope leveling: lines bids up on a common scope and prices gaps from peer bids, never inventing a price.</p></div>
+      <div class="tool"><span class="n">[all · introspect]</span><h3><span class="sq"></span>review_package · describe_suite</h3><p>A package folder plus context.json in; the full review as JSON and an HTML report to forward. describe_suite tells the calling agent what it has.</p></div>
     </div>
-    <div class="why"><span class="tagx">[ why a chain ]</span><span>Escalation runs until shipment, so the lead-time forecast sets the escalation window. The same forecast sizes the delivery slip behind liquidated-damages exposure, which is why a silent LD clause matters more on gear that is likely to be late.</span></div>
+    <p class="why"><span class="br red">[why a chain]</span>Escalation runs until shipment, so the lead-time forecast sets the escalation window. The same forecast sizes the delivery slip behind liquidated-damages exposure.</p>
   </div>
 </section>
 
-<section class="band" id="scale">
-  <div class="frame pad">
+<!-- ATTACH -->
+<section id="attach">
+  <div class="wrap">
     <div class="sec-head">
-      <span class="label">SCALES WITH THE PACKAGE</span>
-      <h2>One model call per quote. Everything after is plain Python.</h2>
-      <p class="lead">Quotes are read in parallel, so a bigger package adds calls side by side, not end to end. Verification, pricing and ranking run locally and deterministically.</p>
+      <span class="br">[attach to any agent]</span>
+      <h2>one MCP server, <em>any</em> agent host</h2>
+      <p class="lede">Fine Print speaks MCP over stdio, so the agent you already run can call it: Amber, Claude Desktop, or any MCP client. The same code works as a Python library and a CLI.</p>
     </div>
-    <div class="flow">
-      <div><span class="st">step 1 &middot; parallel</span><b>Read every quote at once</b><p>One structured-output call per quote.</p><div class="lanes" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
-      <div><span class="st">step 2 &middot; local</span><b>Verify each quote</b><p>Find the cited text in the document, drop what isn't there.</p></div>
-      <div><span class="st">step 3 &middot; local</span><b>Price the terms</b><p>Seeded Monte Carlo, N = 4,000. No model in the money math.</p></div>
-      <div><span class="st">step 4 &middot; local</span><b>Rank and decide</b><p>Award or hold, with reasons and drafts.</p></div>
+    <div class="split">
+<div class="code"><span class="c"># mcp config</span>
+{
+  <span class="k">"mcpServers"</span>: {
+    <span class="k">"fineprint"</span>: {
+      "command": "/path/to/fineprint/.venv/bin/python",
+      "args": ["-m", "fineprint.server"],
+      "cwd": "/path/to/fineprint"
+    }
+  }
+}
+
+<span class="c"># or run the server directly</span>
+python -m fineprint.server</div>
+      <ul class="notes">
+        <li><b>No API key to try it.</b> Model responses for both included packages are committed and replayed offline.</li>
+        <li><b>Sandboxed file access.</b> The server only reads and writes inside the repository's data/ and out/ folders.</li>
+        <li><b>Drafts, never sends.</b> Clarification emails come back as text for a person to send.</li>
+        <li><b>Asks when unsure.</b> Silent, contradictory or low-confidence terms are flagged needs_human for a person to decide.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SCALE -->
+<section id="scale">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="br">[scales with the package]</span>
+      <h2>one model call per quote, <em>in parallel</em></h2>
+      <p class="lede">A bigger package adds calls side by side, not end to end. Verification, pricing and ranking run locally and deterministically.</p>
     </div>
     <div class="stats">
-      <div class="stat"><div class="big">25 s <small>/ 4 bids</small></div><p>Wall time for the switchgear package, about 14 to 22 s per quote in parallel.</p><div class="m">model cost $0.094<sup class="fn"><a href="#fn-2">2</a></sup></div></div>
-      <div class="stat"><div class="big">20 s <small>/ 3 bids</small></div><p>Wall time for the held-out chiller package.</p><div class="m">model cost $0.063<sup class="fn"><a href="#fn-2">2</a></sup></div></div>
-      <div class="stat"><div class="big">$0.023 <small>/ quote</small></div><p>At list price for <code>gpt-6.2-sol</code>. Replays from cache take under 0.2 s.</p><div class="m">$2 / $10 per 1M tokens<sup class="fn"><a href="#fn-2">2</a></sup></div></div>
+      <div class="stat"><div class="v">25 s</div><div class="l">[wall time, 4-bid switchgear package]</div></div>
+      <div class="stat"><div class="v">$0.094</div><div class="l">[model cost for those 4 bids]</div></div>
+      <div class="stat"><div class="v">~$0.023</div><div class="l">[model cost per quote]</div></div>
+      <div class="stat"><div class="v">&lt;0.2 s</div><div class="l">[replay from cache]</div></div>
     </div>
-    <div class="env">
-      <div class="codebox">
-<pre class="json"><span class="c"># any OpenAI-compatible endpoint, including a private server</span>
-<span class="k">FINEPRINT_MODEL</span>=<span class="s">your-model</span>
-<span class="k">OPENAI_BASE_URL</span>=<span class="s">https://your-endpoint/v1</span></pre>
-      </div>
-      <p class="env-note"><b>Bring your own model.</b> Swap the model or point Fine Print at any OpenAI-compatible server, including an open-weight model running inside your own network. Nothing else changes, because the model only reads: the code checks and computes.</p>
+    <div class="steps">
+      <div class="step"><div class="s"><i></i>step 1 · parallel</div><h4>Read every quote at once</h4><p>One structured-output call per quote.</p></div>
+      <div class="step"><div class="s"><i></i>step 2 · local</div><h4>Verify each quote</h4><p>Find the cited text in the document; drop what isn't there.</p></div>
+      <div class="step"><div class="s"><i></i>step 3 · local</div><h4>Price the terms</h4><p>Seeded Monte Carlo, N = 4,000. No model in the money math.</p></div>
+      <div class="step"><div class="s"><i></i>step 4 · local</div><h4>Rank and decide</h4><p>Award or hold, with reasons and drafts.</p></div>
+    </div>
+    <div class="split" style="margin-top:56px;align-items:center">
+<div class="code"><span class="c"># any OpenAI-compatible endpoint</span>
+FINEPRINT_MODEL=your-model
+OPENAI_BASE_URL=https://your-endpoint/v1</div>
+      <p style="color:var(--ink2)"><b style="color:var(--ink);font-weight:500">Bring your own model.</b> Swap the model, or point Fine Print at an open-weight model inside your own network. Nothing else changes, because the model only reads: the code checks and computes.</p>
     </div>
   </div>
 </section>
 
-<section class="band" id="trust">
-  <div class="frame pad">
+<!-- TRUST -->
+<section id="trust">
+  <div class="wrap">
     <div class="sec-head">
-      <span class="label">TRUST RULES</span>
-      <h2>Enforced in code, not asked for in a prompt.</h2>
-      <p class="lead">A recommendation on a seven-figure award has to survive a skeptical reviewer.</p>
+      <span class="br">[trust rules]</span>
+      <h2>enforced in code, <em>not</em> asked for in a prompt</h2>
     </div>
     <div class="rules">
-      <div class="rule"><span class="ix">[ 01 ]</span><h3>The model reads; the code checks.</h3><p>Every term needs a verbatim quote. The code finds it in the document (exact, normalized, then fuzzy at 0.90 or above) and returns page and line. A quote it can't find is dropped and logged. Every number must sit inside its own quote.</p></div>
-      <div class="rule"><span class="ix">[ 02 ]</span><h3>Silence is a finding.</h3><p>A missing critical term is marked unpriced, never given an invented number, flagged for review and turned into a clarification question.</p><div class="eg">Solstice &times; liquidated damages &rarr; <em>silent</em>, confidence 0.80, needs_human: true</div></div>
-      <div class="rule"><span class="ix">[ 03 ]</span><h3>Contradictions go to a person.</h3><p>A cap on one page and an override in a footnote is ambiguous, not a guess.</p><div class="eg">Meridian p.2 L19: 5% cap. p.3 L29: "Notwithstanding the 5% cap&hellip; without an upper ceiling." &rarr; <em>ambiguous</em>, confidence 0.50</div></div>
-      <div class="rule"><span class="ix">[ 04 ]</span><h3>No invented numbers.</h3><p>All money math is deterministic Python. The model never produces a dollar figure, and every input is labelled as from the document, forecast, or an assumption you can change in <code>context.json</code>.</p></div>
+      <div class="rule"><span class="br">[01]</span><h3>The model reads; the code checks.</h3><p>Every term needs a verbatim quote. The code finds it in the document (exact, normalized, then fuzzy at 0.90 or above) and returns page and line. A quote it can't find is dropped and logged.</p></div>
+      <div class="rule"><span class="br">[02]</span><h3>Silence is a finding.</h3><p>A missing critical term is marked unpriced, never given an invented number, flagged for review and turned into a clarification question.</p><div class="ex">Solstice × liquidated damages → silent · confidence 0.80 · needs_human: true</div></div>
+      <div class="rule"><span class="br">[03]</span><h3>Contradictions go to a person.</h3><p>A cap on one page and an override in a footnote is ambiguous, not a guess.</p><div class="ex">Meridian p.2 L19: 5% cap · p.3 L29: “Notwithstanding the 5% cap…” → ambiguous · confidence 0.50</div></div>
+      <div class="rule"><span class="br">[04]</span><h3>No invented numbers.</h3><p>All money math is deterministic Python. The model never produces a dollar figure, and every input is labelled as document, forecast, or an assumption you can change in context.json.</p></div>
     </div>
   </div>
 </section>
 
-<section class="band" id="results">
-  <div class="frame pad">
+<!-- MEASURED -->
+<section id="measured">
+  <div class="wrap">
     <div class="sec-head">
-      <span class="label">MEASURED</span>
-      <h2>7 quotes. 91 hand-labelled terms. 0 invented sources.</h2>
-      <p class="lead">Answer keys were written by hand from the documents. Every cited quote is re-verified against the PDFs, independently of the agent's own locator.<sup class="fn"><a href="#fn-3">3</a></sup></p>
+      <span class="br">[measured]</span>
+      <h2>7 quotes, 91 hand-labelled terms, <em>0</em> invented sources</h2>
+      <p class="lede">Answer keys were written by hand from the documents. Every cited quote is re-verified against the PDFs, independently of the agent's own locator.</p>
     </div>
-    <div class="nums">
-      <div class="num"><b>100%</b><span>term status on the held-out package</span></div>
-      <div class="num"><b>99.4%</b><span>parameter accuracy, 169 of 170</span></div>
-      <div class="num"><b>100%</b><span>of 116 cited quotes re-found in the PDFs</span></div>
-      <div class="num"><b>0</b><span>invented sources</span></div>
+    <div class="stats evals">
+      <div class="stat"><div class="v">100%</div><div class="l">[term status on the held-out package, 39/39]</div></div>
+      <div class="stat"><div class="v">99.4%</div><div class="l">[parameter accuracy, 169 of 170]</div></div>
+      <div class="stat"><div class="v">0</div><div class="l">[invented sources]</div></div>
+      <div class="stat"><div class="v">100%</div><div class="l">[of 125 cited quotes re-found in the PDFs]</div></div>
     </div>
-    <table class="res">
-      <thead><tr><th>metric</th><th>switchgear (dev, 4 bids)</th><th>chillers (held-out, 3 bids)</th><th>overall</th></tr></thead>
-      <tbody>
-        <tr><td>Clause status accuracy</td><td>100% (52/52)</td><td>100% (39/39)</td><td class="k">100% (91/91)</td></tr>
-        <tr><td>Parameter accuracy</td><td>100% (98/98)</td><td>98.6% (71/72)</td><td class="k">99.4% (169/170)</td></tr>
-        <tr><td>Page accuracy</td><td>100%</td><td>100%</td><td class="k">100% (87/87)</td></tr>
-        <tr><td>Paper-lowest flip, best bid, recommendation</td><td>correct</td><td>correct</td><td class="k">2 of 2</td></tr>
-      </tbody>
+    <div class="tablewrap">
+    <table>
+      <tr><th>metric</th><th>switchgear (dev, 4 bids)</th><th>chillers (held-out, 3 bids)</th><th>overall</th></tr>
+      <tr><td>Clause status accuracy</td><td>100% (52/52)</td><td>100% (39/39)</td><td>100% (91/91)</td></tr>
+      <tr><td>Parameter accuracy</td><td>100% (98/98)</td><td>98.6% (71/72)</td><td>99.4% (169/170)</td></tr>
+      <tr><td>Page accuracy</td><td>100%</td><td>100%</td><td>100% (87/87)</td></tr>
+      <tr><td>Flip, best bid, recommendation</td><td>correct</td><td>correct</td><td>2 of 2</td></tr>
     </table>
-    <div class="side">
-      <div><b>98.9 to 100% across four fresh live runs</b>No cache. The one miss was the deliberately contradictory escalation clause, read once as uncapped instead of ambiguous. The prompt was not tuned to the dev set.</div>
-      <div><b>A held-out package written separately</b>Different wording and layouts: an email-style quote, a terms table, a term only in a footnote, a Div 23 bid book. Written before any agent ran on it.</div>
     </div>
-    <p class="caveat">A small synthetic benchmark. It shows the method works and is honest about failure; it isn't a production accuracy claim.</p>
+    <p class="fine">[four fresh live runs, no cache: 98.9–100% status accuracy] The one miss was the deliberately contradictory escalation clause, read once as uncapped instead of ambiguous. The held-out package was written separately, before any agent ran on it. A small synthetic benchmark: it shows the method works and is honest about failure; it isn't a production accuracy claim.</p>
 
-    <div class="reports" style="margin-top:40px">
-      <a class="rep" href="demo/switchgear.html">
-        <span class="meta">[ dev package &middot; 4 bids ]</span>
+    <div class="reports">
+      <a class="report" href="demo/switchgear.html">
+        <span class="br">[dev package · 4 bids]</span>
         <h3>480 V switchgear, Project Alpha</h3>
         <dl>
-          <div><dt>Lowest on paper</dt><dd>Ironclad, $1,642,000</dd></div>
-          <div><dt>Same bid, risk-adjusted P50</dt><dd class="o">$2,061,550, ranks last</dd></div>
-          <div><dt>Recommendation</dt><dd>Award Kestrel, P50 $1,697,304</dd></div>
+          <dt>lowest on paper</dt><dd>Ironclad, $1,642,000</dd>
+          <dt>same bid, risk-adjusted</dt><dd>P50 $2,061,550, ranks last</dd>
+          <dt>recommendation</dt><dd>Award Kestrel, P50 $1,697,304</dd>
         </dl>
-        <span class="go">Open the switchgear report &rarr;</span>
+        <div class="go">[open the switchgear report →]</div>
       </a>
-      <a class="rep" href="demo/chillers.html">
-        <span class="meta">[ held-out package &middot; 3 bids ]</span>
+      <a class="report" href="demo/chillers.html">
+        <span class="br">[held-out package · 3 bids]</span>
         <h3>Water-cooled chillers, HQ</h3>
         <dl>
-          <div><dt>Lowest on paper</dt><dd>Veridian, $2,145,000</dd></div>
-          <div><dt>Same bid, risk-adjusted P50</dt><dd class="o">$2,628,847, ranks last</dd></div>
-          <div><dt>Recommendation</dt><dd>Award Borealis, P50 $2,233,130</dd></div>
+          <dt>lowest on paper</dt><dd>Veridian, $2,145,000</dd>
+          <dt>same bid, risk-adjusted</dt><dd>P50 $2,628,847, ranks last</dd>
+          <dt>recommendation</dt><dd>Award Borealis, P50 $2,233,130</dd>
         </dl>
-        <span class="go">Open the chillers report &rarr;</span>
+        <div class="go">[open the chillers report →]</div>
       </a>
     </div>
   </div>
 </section>
 
-<section class="band cta">
-  <div class="frame">
-    <div class="hero-grid" aria-hidden="true"></div>
-    <svg class="star" style="left:calc(var(--cell)*3);top:calc(var(--cell)*2)" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0C12 7 17 12 24 12C17 12 12 17 12 24C12 17 7 12 0 12C7 12 12 7 12 0Z"/></svg>
-    <span class="tagl" style="right:20px;top:18px" aria-hidden="true">[ award / hold ]</span>
-    <div class="cta-inner">
-      <span class="label">GET STARTED</span>
-      <h2>Give your agent a procurement specialist.</h2>
-      <p class="lead">Clone it, run the included packages offline, then attach it to the agent you already use.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary btn-lg" href="#attach">Attach to your agent</a>
-        <a class="btn btn-ghost btn-lg" href="https://github.com/harshwardhan-kp/fineprint">View on GitHub</a>
-      </div>
-    </div>
+<!-- CLOSE -->
+<div class="wrap close">
+  <span class="br">[get started]</span>
+  <h2>read the <em>fine print</em> of every bid</h2>
+  <p class="lede">Clone it, run the included packages offline, then attach it to the agent you already use.</p>
+  <div class="ctas" style="margin-top:28px">
+    <a class="btn" href="demo/chillers.html">open a report</a>
+    <a class="btn dark" href="https://github.com/harshwardhan-kp/fineprint">view on github</a>
   </div>
-</section>
+</div>
 
-<section class="band">
-  <div class="frame fns">
-    <h4>[ SOURCES ]</h4>
-    <ol>
-      <li id="fn-1">Ranking, prices, exposures, clause JSON and verdict: <a href="https://github.com/harshwardhan-kp/fineprint/blob/main/out/switchgear_480v/review.json">out/switchgear_480v/review.json</a>. Chiller figures: <a href="https://github.com/harshwardhan-kp/fineprint/blob/main/out/chillers_hq/review.json">out/chillers_hq/review.json</a>.</li>
-      <li id="fn-2">Cost, latency, model and endpoint settings: <a href="https://github.com/harshwardhan-kp/fineprint/blob/main/README.md">README.md</a>.</li>
-      <li id="fn-3">Accuracy, page, verification and invented-source counts: <a href="https://github.com/harshwardhan-kp/fineprint/blob/main/docs/EVAL.md">docs/EVAL.md</a>. Stability runs: README.md.</li>
-      <li id="fn-4">All data is synthetic, generated by <code>scripts/make_data.py</code>. Vendors and model numbers are fictional; no client data or real companies are used.</li>
-    </ol>
-  </div>
-</section>
+</main>
 
-<footer class="foot">
-  <div class="frame">
-    <span>Fine Print by Team Spark. Kaya AI Grand Challenge, Edition 2, Track 03: Vertical Agents, Students division.</span>
-    <span>Synthetic data, fictional vendors. <a href="https://github.com/harshwardhan-kp/fineprint">GitHub</a></span>
+<footer>
+  <div class="wrap cols">
+    <p>[sources] Ranking, prices, exposures, clause text and verdict: out/switchgear_480v/review.json. Chiller figures: out/chillers_hq/review.json. Cost, latency, model and endpoint settings: README.md. Accuracy, page, verification and invented-source counts: docs/EVAL.md. All data is synthetic; vendors and model numbers are fictional.</p>
+    <p>Fine Print by Team Spark.<br>Kaya AI Grand Challenge, Track 03: Vertical Agents, Students division.<br><a href="https://github.com/harshwardhan-kp/fineprint">github.com/harshwardhan-kp/fineprint</a></p>
   </div>
 </footer>
-
-<script>
-  // Tabs: any [role=tablist] toggles the panels its tabs control.
-  document.querySelectorAll('[role="tablist"]').forEach(function (list) {
-    var tabs = list.querySelectorAll('[role="tab"]');
-    tabs.forEach(function (tab) {
-      tab.addEventListener('click', function () {
-        tabs.forEach(function (t) {
-          var on = t === tab;
-          t.setAttribute('aria-selected', on ? 'true' : 'false');
-          var p = document.getElementById(t.getAttribute('aria-controls'));
-          if (p) p.hidden = !on;
-          var d = t.querySelector('.dotc');
-          if (d) d.remove();
-        });
-        var dot = document.createElement('span'); dot.className = 'dotc'; tab.prepend(dot);
-      });
-    });
-  });
-  function copyText(text, btn, label) {
-    if (!navigator.clipboard) return;
-    navigator.clipboard.writeText(text).then(function () {
-      btn.classList.add('done');
-      if (label) btn.textContent = 'Copied';
-      setTimeout(function () { btn.classList.remove('done'); if (label) btn.textContent = label; }, 1500);
-    });
-  }
-  document.querySelectorAll('[data-copy]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var el = document.getElementById(b.dataset.copy);
-      copyText(el.innerText.replace(/^\$\s*/, ''), b);
-    });
-  });
-  document.querySelectorAll('[data-copy-active]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var box = b.closest('.codebox');
-      var pre = box.querySelector('pre:not([hidden])');
-      copyText(pre.innerText, b, 'Copy');
-    });
-  });
-</script>
 </body>
 </html>
