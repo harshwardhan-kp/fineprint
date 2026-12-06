@@ -1,26 +1,61 @@
 # Fine Print
 
-**The lowest bid on paper is often not the lowest bid.**
+**The cheapest quote isn't always the cheapest.**
 
-Designed as specialist sub-agents for Amber, Kaya's procurement agent; works with any MCP client.
+Fine Print is a set of procurement specialists, built as sub-agents for **Amber, Kaya's procurement agent**, that
+read the fine print in supplier quotes, turn each risky term into a dollar range, and rank the bids by what
+they're likely to really cost. Every finding shows the exact sentence and page it came from. When it isn't
+sure, it hands the decision to a person instead of guessing. It runs as an MCP server, so Amber or any other
+agent can call it.
 
-Fine Print is a suite of procurement specialist agents that Amber calls over MCP before an award. It reads the
-commercial terms in supplier quotes (escalation, price validity, liquidated damages, warranty start, freight,
-storage, payment, cancellation, change-order rates, tariffs, lead time, startup), prices each one into a dollar
-range, and ranks the bids by risk-adjusted cost. Every term carries a verbatim quote, a page and line, and a
-confidence score. When a specialist isn't sure, it hands the decision to a person instead of guessing.
+**Kaya AI Grand Challenge · Track 03: Vertical Agents (Amber sub-agents) · Students division · Team Spark**
 
-Kaya AI Grand Challenge, Edition 2 · **Track 03: Vertical Agents (Amber sub-agents)** · Students division ·
-Team **Spark**
+[**Live demo**](https://harshwardhan-kp.github.io/fineprint/) ·
+[Sample report](https://harshwardhan-kp.github.io/fineprint/demo/switchgear.html) ·
+[Held-out report](https://harshwardhan-kp.github.io/fineprint/demo/chillers.html) ·
+[Evaluation](docs/EVAL.md) ·
+[Pitch deck (PDF)](docs/FinePrint_Spark_Deck.pdf)
 
-**Live demo, nothing to install:** https://harshwardhan-kp.github.io/fineprint/ (open either generated report and click any cell).
+![Fine Print report: the cheapest switchgear quote ranks last once its terms are priced](docs/report.png)
 
-![Fine Print report: the paper-lowest switchgear bid ranks last once its terms are priced](docs/report.png)
+## The 30-second version
 
-*On the synthetic Project Alpha switchgear package, Ironclad is $38k cheapest on paper. Its quote carries
-uncapped copper and steel escalation until shipment on 45% of the price, a 30-day validity, LDs excluded on
-page 4, FOB factory freight and a warranty that starts at shipment. Risk-adjusted, it ranks last
-(P50 $2.06M), and Fine Print recommends Kestrel (P50 $1.70M), whose P90 sits below the runner-up's P50.*
+Four suppliers quote a 480 V switchgear package (synthetic data, fictional vendors). **Ironclad** is the
+cheapest at **$1,642,000**, $38k below the next bid. Buried in its quote: copper and steel price increases
+with no cap until shipment (on 45% of the price), a 30-day price expiry, no late-delivery penalties (page 4),
+freight not included, and a warranty that starts at shipment instead of switch-on.
+
+Fine Print prices all of that. Ironclad's most likely cost becomes **$2.06M**, and it drops from first to
+**last**. The recommendation is to **award Kestrel** (most likely $1.70M): even Kestrel's bad case ($1.73M)
+is below the runner-up's most likely cost. Every number in the report links back to the sentence it came
+from. One run takes about 25 seconds and costs about $0.18.
+
+## Try it in two minutes (no API key needed)
+
+```bash
+git clone https://github.com/harshwardhan-kp/fineprint.git && cd fineprint
+python3 -m venv .venv && source .venv/bin/activate && pip install -e ".[dev]"
+python -m fineprint review data/switchgear_480v --out out/switchgear_480v --offline
+open out/switchgear_480v/report.html
+```
+
+`--offline` replays the recorded model answers committed in `cache/`, so you get the exact run we evaluated
+without a key. Drop `--offline` and add an OpenAI key to `.env` to run it live or on your own quotes
+([details below](#run-it)).
+
+## How it meets the brief
+
+| The brief asks every specialist to... | How Fine Print does it | Where to check |
+|---|---|---|
+| Be callable by another agent, and work on its own | MCP server with 8 tools; each specialist is its own tool, or call the whole chain | [`fineprint/server.py`](fineprint/server.py), [connect section](#connect-amber-or-any-mcp-client) |
+| Take structured input, return structured output | One shared Pydantic schema; every tool returns JSON that the next tool accepts | [`fineprint/schema.py`](fineprint/schema.py) |
+| Show its sources for every answer | Every term and scope item carries the verbatim quote, document, page and line, re-found in the PDF by code | `SourceRef` in any `out/*/review.json` |
+| Give a confidence score and hand off when unsure | Confidence is computed from match quality; below 0.70, or any unclear critical term, sets `needs_human` and can turn the verdict into HOLD | [Trust rules](#trust-rules-enforced-in-code) |
+| Never make things up | Quotes the code can't find are dropped; numbers must appear in their own quote; silent terms stay unpriced; 0 invented sources in eval | [`docs/EVAL.md`](docs/EVAL.md) |
+| Contain no built-in answers, work on unseen inputs | No vendor names or values in code; a held-out package written in a different style scores 100% on terms | [Results](#results) |
+| Be easy to run, name models, cost and time | Four commands above; gpt-6.2-sol, about $0.046 per quote, 25 s for 4 quotes | [Model, cost, speed](#model-cost-speed) |
+| Use shared formats across the suite | Terms feed pricing, the lead-time forecast feeds pricing, terms and scope feed the ranking | [The suite](#the-suite) |
+| Use own sample data, explain how it was built | Seeded generator for every quote and the order history; sources listed | [Data](#data), [`data/SOURCES.md`](data/SOURCES.md) |
 
 ---
 
@@ -112,7 +147,7 @@ the PDFs independently of the agent's own locator.
 - **Scope leveling** (separate answer key: 80 hand-labelled scope items; full report in
   [`docs/SCOPE_EVAL.md`](docs/SCOPE_EVAL.md)): 98.8% recall, 95.2% precision, 87.3% status accuracy, 0 invented
   sources, 100% of quotes verified. Price accuracy is 46%: when one priced line bundles several items ("Factory
-  Witness Testing, Submittal Drawings and O&M — $55,000"), the specialist deliberately leaves the price
+  Witness Testing, Submittal Drawings and O&M: $55,000"), the specialist deliberately leaves the price
   unassigned instead of guessing a split. No peer bid itemized any gapped item in these packages, so scope gaps
   became clarification questions (23 drafted) rather than dollars, and the ranking is driven by the terms.
 - **Caveat:** this is a small synthetic benchmark (7 quotes, 91 labelled terms). It shows the method works and
@@ -144,7 +179,7 @@ pip install -e ".[dev]"
 ```bash
 python -m fineprint review data/switchgear_480v --out out/switchgear_480v --offline
 open out/switchgear_480v/report.html        # or xdg-open on Linux
-python -m pytest -q                         # 30 offline tests
+python -m pytest -q                         # 34 offline tests
 python eval/run_eval.py out/switchgear_480v/review.json eval/gold_switchgear_480v.json \
                         out/chillers_hq/review.json eval/gold_chillers_hq.json
 ```
@@ -210,14 +245,14 @@ pages). The order history in `data/lead_time_history.csv` is generated with real
 ## Repository
 
 ```
-fineprint/        the agents: schema, docs (locate/verify), llm, extract, lead_time, exposure, level,
-                  pipeline, report, server (MCP)
+fineprint/        the agents: schema, docs (locate/verify), llm, extract, scope, lead_time, exposure,
+                  level, pipeline, report, server (MCP)
 data/             two synthetic packages (switchgear_480v = dev, chillers_hq = held-out) + order history
 eval/             hand-written answer keys + scorer
 out/              the included review.json + report.html for both packages
 cache/            recorded model responses for offline replay
-tests/            30 offline tests
-docs/             EVAL.md, demo script, report screenshot
+tests/            34 offline tests
+docs/             landing page, hosted reports, EVAL.md, SCOPE_EVAL.md, deck, video script
 PRODUCT.md        product definition; SPEC.md: the shared contract
 ```
 
@@ -229,3 +264,9 @@ PRODUCT.md        product definition; SPEC.md: the shared contract
 - Exposure assumptions (commodity volatility, freight %, delay cost) are inputs, not market data. Plug in live
   index data and the project's own delay-cost model.
 - Private deployment: the same pipeline on an open-weight model behind an OpenAI-compatible local server.
+
+## Team Spark
+
+Students division. Names and affiliations are listed on the Devpost submission.
+
+Built for the Kaya AI Grand Challenge, Edition 2. All data is synthetic; all vendors are fictional.
