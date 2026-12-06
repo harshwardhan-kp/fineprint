@@ -296,7 +296,7 @@ def test_level_hold_on_range_overlap_and_critical_needs_human() -> None:
 
     assert lvl.recommendation == "hold"
     assert lvl.recommended_bid is None
-    assert any("critical clause(s)" in r for r in lvl.reasons)
+    assert any("critical term before award" in r for r in lvl.reasons)
 
     # Overlapping ranges (both clean, close base prices with volatility) -> HOLD
     bid_a = _make_bid(

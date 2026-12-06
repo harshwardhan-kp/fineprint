@@ -15,7 +15,7 @@ from fineprint.exposure import price_exposure as _price_exposure
 from fineprint.extract import extract_terms as _extract_terms
 from fineprint.lead_time import forecast_lead_time as _forecast_lead_time
 from fineprint.level import level_commercial as _level_commercial
-from fineprint.llm import repo_root
+from fineprint.llm import DEFAULT_PRICING_PER_1M, MODEL_PRICING_PER_1M, get_model_name, repo_root
 from fineprint.pipeline import review_package as _review_package
 from fineprint.schema import (
     CLAUSE_TYPES,
@@ -107,6 +107,21 @@ def describe_suite() -> dict[str, Any]:
             "Clarification emails are deterministic drafts only and are never sent automatically.",
         ],
         "allowed_path_roots": ["data/", "out/"],
+        "model": {
+            "name": get_model_name(None),
+            "provider": "OpenAI-compatible chat completions with strict JSON schema "
+            "(set FINEPRINT_MODEL / OPENAI_BASE_URL to change)",
+            "price_per_1m_tokens_usd": dict(zip(("input", "output"), MODEL_PRICING_PER_1M.get(
+                get_model_name(None), DEFAULT_PRICING_PER_1M))),
+            "calls": "one per quote, run in parallel; everything after extraction is local Python",
+        },
+        "measured": {
+            "cost_per_quote_usd": "about 0.023 (gpt-6.2-sol)",
+            "switchgear_4_bids": {"cost_usd": 0.094, "wall_time_s": 25},
+            "chillers_3_bids": {"cost_usd": 0.063, "wall_time_s": 20},
+            "cache_replay_wall_time_s": "under 0.2",
+            "source": "out/*/review.json run blocks, docs/EVAL.md",
+        },
     }
 
 

@@ -88,7 +88,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "The quoted lump sum includes freight to site and factory-authorized startup and commissioning.",
+          "note": "The lump sum includes freight to site and factory-authorized startup and commissioning.",
           "dropped_claims": []
         },
         {
@@ -113,7 +113,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "The proposal is valid through the stated expiry date; the separate metals escalation clause applies through delivery.",
+          "note": "Validity is measured in calendar days from the issue date.",
           "dropped_claims": []
         },
         {
@@ -141,7 +141,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "The adjustment applies to the stated share of the base price, subject to a trigger deadband and a hard cap.",
+          "note": "Only the stated share of the base price is exposed to metals escalation.",
           "dropped_claims": []
         },
         {
@@ -166,7 +166,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "No tariff pass-through applies.",
+          "note": "No tariff pass-through to the buyer.",
           "dropped_claims": []
         },
         {
@@ -179,7 +179,7 @@
             "milestones": [
               "10% deposit with PO",
               "80% upon delivery to jobsite",
-              "10% retention net 45 days after commissioning"
+              "10% retention due 45 days after commissioning"
             ],
             "net_days": 45
           },
@@ -196,7 +196,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "The net payment period applies to retention and runs from commissioning.",
+          "note": "The net payment period applies only to the retention and runs from commissioning.",
           "dropped_claims": []
         },
         {
@@ -222,7 +222,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "The weekly rate is based on delayed equipment value; the cap is based on total contract value. Only full weeks of unexcused delay count.",
+          "note": "The weekly rate is based on delayed equipment value; the cap is based on total contract value.",
           "dropped_claims": []
         },
         {
@@ -247,7 +247,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "Covers parts and labor from substantial completion of the central plant. No alternate shipment-based period is stated.",
+          "note": "Parts and labor coverage begins at substantial completion of the central plant. No alternate shipment-based period is stated.",
           "dropped_claims": []
         },
         {
@@ -280,7 +280,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "Delivery is to the jobsite with heavy-haul freight and transit insurance included. Offloading and rigging onto pads are the buyer's responsibility.",
+          "note": "Heavy-haul freight and transit insurance are included to the jobsite; the buyer handles rigging from the flatbed.",
           "dropped_claims": []
         },
         {
@@ -305,7 +305,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "The policy applies when the site cannot accept delivery on the scheduled ship date. Monthly charges begin after the free period and continue until dispatch.",
+          "note": "Storage applies if the site cannot accept delivery on the scheduled ship date. After the free period, the monthly fee runs until dispatch.",
           "dropped_claims": []
         },
         {
@@ -315,7 +315,7 @@
           "status": "present",
           "params": {
             "fee_pct": 12.0,
-            "schedule_note": "A 12% fee applies to buyer-convenience termination before shipment."
+            "schedule_note": "Applies to buyer convenience termination before shipment."
           },
           "sources": [
             {
@@ -330,7 +330,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "The clause does not specify the amount to which the fee percentage is applied.",
+          "note": "The quotation does not state the amount to which the percentage is applied.",
           "dropped_claims": []
         },
         {
@@ -355,7 +355,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "The rates apply to authorized post-release modifications. The markup applies to materials.",
+          "note": "Rates apply to authorized post-release modifications; the markup applies to materials.",
           "dropped_claims": []
         },
         {
@@ -381,7 +381,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "The range is for production lead time, measured from receipt of the purchase order.",
+          "note": "The range is for production and is measured from receipt of the purchase order.",
           "dropped_claims": []
         },
         {
@@ -413,13 +413,13 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "Factory startup and commissioning are included in the lump sum. No daily rate is stated.",
+          "note": "The lump sum includes refrigerant trim and factory technicians for pre-start inspection, initial run, and controls handoff. No daily rate is stated.",
           "dropped_claims": []
         }
       ],
       "model": "gpt-6.2-sol",
-      "cost_usd": 0.019954,
-      "latency_s": 18.134,
+      "cost_usd": 0.019824,
+      "latency_s": 17.694,
       "cached": false
     },
     {
@@ -449,7 +449,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "The base price covers three chillers, factory run-test certificates, and standard export crating. Escalation and tariff adjustments are addressed separately in the rider.",
+          "note": "The lump-sum base price covers the chillers, factory run-test certificates, and standard export crating. The commercial rider separately allows escalation and tariff pass-through.",
           "dropped_claims": []
         },
         {
@@ -474,7 +474,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "The validity period is stated in calendar days.",
+          "note": "The offer is valid through the stated expiry date.",
           "dropped_claims": []
         },
         {
@@ -483,7 +483,7 @@
           "type": "escalation",
           "status": "present",
           "params": {
-            "index": "LME Metals & HRC Steel indices",
+            "index": "LME Metals & HRC Steel",
             "share_pct": 40.0,
             "until": "shipment",
             "trigger_pct": 0.0,
@@ -494,7 +494,15 @@
               "doc_id": "chiller_2_veridian_cooling.pdf",
               "page": 2,
               "line": 6,
-              "quote": "2. Metals Escalation (Uncapped): Equipment pricing is subject to uncapped escalation until shipment tied to LME Metals &\nHRC Steel indices. Escalation applies to forty percent (40%) of the base contract price with a zero percent (0%) trigger\nthreshold and no cap or ceiling.",
+              "quote": "Equipment pricing is subject to uncapped escalation until shipment tied to LME Metals &\nHRC Steel indices.",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "chiller_2_veridian_cooling.pdf",
+              "page": 2,
+              "line": 7,
+              "quote": "Escalation applies to forty percent (40%) of the base contract price with a zero percent (0%) trigger\nthreshold and no cap or ceiling.",
               "match": "exact",
               "match_score": 1.0
             }
@@ -502,7 +510,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "Escalation is expressly uncapped. The rider does not specify the weighting of the two indices or a reference date.",
+          "note": "Escalation is uncapped and applies to the stated share of the base contract price.",
           "dropped_claims": []
         },
         {
@@ -512,14 +520,14 @@
           "status": "present",
           "params": {
             "applies": true,
-            "note": "New or increased US import tariffs, border adjustment taxes, or customs duties on units or sub-assemblies are passed through to the buyer at actual cost."
+            "note": "New or increased US import tariffs, border adjustment taxes, and customs duties on units or sub-assemblies are passed through to the buyer at actual cost."
           },
           "sources": [
             {
               "doc_id": "chiller_2_veridian_cooling.pdf",
               "page": 2,
               "line": 9,
-              "quote": "3. Tariffs & Cross-Border Duties: Any new or increased US import tariffs, border adjustment taxes, or customs duties\nlevied on units or sub-assemblies shall be passed through to Buyer at actual cost.",
+              "quote": "Any new or increased US import tariffs, border adjustment taxes, or customs duties\nlevied on units or sub-assemblies shall be passed through to Buyer at actual cost.",
               "match": "exact",
               "match_score": 1.0
             }
@@ -527,7 +535,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "No cap is stated.",
+          "note": "The buyer bears qualifying new or increased charges at actual cost.",
           "dropped_claims": []
         },
         {
@@ -540,7 +548,7 @@
             "milestones": [
               "30% non-refundable deposit with purchase order",
               "60% prior to factory release",
-              "10% net 15 days from shipment"
+              "10% net 15 days from shipment date"
             ],
             "net_days": 15
           },
@@ -549,7 +557,7 @@
               "doc_id": "chiller_2_veridian_cooling.pdf",
               "page": 2,
               "line": 4,
-              "quote": "1. Payment Terms: Thirty percent (30%) non-refundable deposit with Purchase Order; sixty percent (60%) prior to factory\nrelease; and ten percent (10%) payable net fifteen (15) days from shipment date.",
+              "quote": "Thirty percent (30%) non-refundable deposit with Purchase Order; sixty percent (60%) prior to factory\nrelease; and ten percent (10%) payable net fifteen (15) days from shipment date.",
               "match": "exact",
               "match_score": 1.0
             }
@@ -557,7 +565,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "The net payment period applies only to the final installment.",
+          "note": "Net 15 applies only to the final installment and is measured from shipment.",
           "dropped_claims": []
         },
         {
@@ -573,7 +581,7 @@
               "doc_id": "chiller_2_veridian_cooling.pdf",
               "page": 2,
               "line": 11,
-              "quote": "4. Delay Liability / Liquidated Damages: Veridian expressly excludes all liquidated damages, delay penalties, and\nconsequential damages. Delivery dates are non-binding estimates.",
+              "quote": "Veridian expressly excludes all liquidated damages, delay penalties, and\nconsequential damages. Delivery dates are non-binding estimates.",
               "match": "exact",
               "match_score": 1.0
             }
@@ -581,7 +589,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "The rider also excludes delay penalties and consequential damages.",
+          "note": "Liquidated damages, delay penalties, and consequential damages are expressly excluded.",
           "dropped_claims": []
         },
         {
@@ -598,7 +606,7 @@
               "doc_id": "chiller_2_veridian_cooling.pdf",
               "page": 2,
               "line": 13,
-              "quote": "5. Equipment Warranty: Standard limited warranty is twelve (12) months from shipment (factory bill of lading date), covering\nreplacement parts EXW Factory only.",
+              "quote": "Standard limited warranty is twelve (12) months from shipment (factory bill of lading date), covering\nreplacement parts EXW Factory only.",
               "match": "exact",
               "match_score": 1.0
             }
@@ -606,7 +614,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "Coverage is limited to replacement parts supplied EXW Factory. The factory bill of lading date establishes the warranty start.",
+          "note": "The factory bill of lading date starts the warranty. Coverage is limited to replacement parts EXW Factory.",
           "dropped_claims": []
         },
         {
@@ -623,7 +631,7 @@
               "doc_id": "chiller_2_veridian_cooling.pdf",
               "page": 1,
               "line": 15,
-              "quote": "note this price is EXW Factory (Monterrey plant), meaning freight, heavy-haul transport, and insurance are excluded and\narranged by Buyer.",
+              "quote": "this price is EXW Factory (Monterrey plant), meaning freight, heavy-haul transport, and insurance are excluded and\narranged by Buyer.",
               "match": "exact",
               "match_score": 1.0
             },
@@ -639,7 +647,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "The delivery point is the Monterrey factory. The buyer arranges freight, heavy-haul transport, and insurance.",
+          "note": "The buyer arranges freight, heavy-haul transport, and insurance from the Monterrey plant. Rigging, cranes, and customs brokerage are also excluded.",
           "dropped_claims": []
         },
         {
@@ -656,7 +664,7 @@
               "doc_id": "chiller_2_veridian_cooling.pdf",
               "page": 2,
               "line": 15,
-              "quote": "6. Holding & Storage Fees: Units not picked up within ten (10) calendar days of readiness notice incur storage charges of\n$7,500 per month (prorated weekly).",
+              "quote": "Units not picked up within ten (10) calendar days of readiness notice incur storage charges of\n$7,500 per month (prorated weekly).",
               "match": "exact",
               "match_score": 1.0
             }
@@ -664,7 +672,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "The pickup window starts at readiness notice. The monthly storage charge is prorated weekly.",
+          "note": "The free pickup period starts at readiness notice. The monthly storage charge is prorated weekly.",
           "dropped_claims": []
         },
         {
@@ -674,14 +682,14 @@
           "status": "present",
           "params": {
             "fee_pct": 30.0,
-            "schedule_note": "The fee applies to buyer cancellation after order acknowledgement. No pre-acknowledgement fee or tiered schedule is stated."
+            "schedule_note": "Fee applies to buyer cancellation after order acknowledgement."
           },
           "sources": [
             {
               "doc_id": "chiller_2_veridian_cooling.pdf",
               "page": 2,
               "line": 17,
-              "quote": "7. Cancellation: Cancellation by Buyer after order acknowledgement incurs a thirty percent (30%) cancellation fee.",
+              "quote": "Cancellation by Buyer after order acknowledgement incurs a thirty percent (30%) cancellation fee.",
               "match": "exact",
               "match_score": 1.0
             },
@@ -697,7 +705,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "The quotation does not state whether the non-refundable deposit is credited against the cancellation fee.",
+          "note": "The rider does not state whether the non-refundable deposit is credited against the cancellation fee.",
           "dropped_claims": []
         },
         {
@@ -714,7 +722,7 @@
               "doc_id": "chiller_2_veridian_cooling.pdf",
               "page": 2,
               "line": 18,
-              "quote": "8. Change Order Rates: Engineering or fabrication changes requested after PO are billed at $235 per hour plus a\ntwenty-two percent (22%) material markup.",
+              "quote": "Engineering or fabrication changes requested after PO are billed at $235 per hour plus a\ntwenty-two percent (22%) material markup.",
               "match": "exact",
               "match_score": 1.0
             }
@@ -722,7 +730,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "The hourly rate applies to engineering or fabrication changes requested after the purchase order. The markup applies to materials.",
+          "note": "The hourly rate applies to post-PO engineering or fabrication changes. The markup applies to materials.",
           "dropped_claims": []
         },
         {
@@ -756,7 +764,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "The factory lead-time clock starts only after receipt of both final signed submittal approval and the initial deposit. Delivery dates are not binding.",
+          "note": "The clock starts only after receipt of both final signed submittal approval and the initial deposit. The quoted range is a factory estimate, not a binding delivery commitment.",
           "dropped_claims": []
         },
         {
@@ -773,7 +781,15 @@
               "doc_id": "chiller_2_veridian_cooling.pdf",
               "page": 1,
               "line": 20,
-              "quote": "Startup Note: On-site startup and commissioning are excluded from the $2,145,000 price. We can provide a factory\ncommissioning technician on a T&M; basis at $3,200 per day plus travel expenses.",
+              "quote": "On-site startup and commissioning are excluded from the $2,145,000 price.",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "chiller_2_veridian_cooling.pdf",
+              "page": 1,
+              "line": 20,
+              "quote": "We can provide a factory\ncommissioning technician on a T&M; basis at $3,200 per day plus travel expenses.",
               "match": "exact",
               "match_score": 1.0
             },
@@ -789,13 +805,13 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "A factory commissioning technician is available separately on a time-and-materials basis. Travel expenses are additional.",
+          "note": "A factory commissioning technician is available separately on a time-and-materials basis, with travel expenses additional. Refrigerant field charging is also excluded.",
           "dropped_claims": []
         }
       ],
       "model": "gpt-6.2-sol",
-      "cost_usd": 0.02123,
-      "latency_s": 19.328,
+      "cost_usd": 0.02092,
+      "latency_s": 19.002,
       "cached": false
     },
     {
@@ -820,20 +836,12 @@
               "quote": "TOTAL BID Total Lump-Sum Bid Price (USD) $2,340,000",
               "match": "exact",
               "match_score": 1.0
-            },
-            {
-              "doc_id": "chiller_3_alpenglow_hvac.pdf",
-              "page": 1,
-              "line": 14,
-              "quote": "lump-sum base price of $2,340,000 USD (Two Million Three Hundred Forty Thousand US Dollars).",
-              "match": "exact",
-              "match_score": 1.0
             }
           ],
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "The total lump-sum bid includes the equipment, factory testing, and field services.",
+          "note": "The total lump-sum bid includes equipment, factory testing, and field startup, commissioning, and owner training.",
           "dropped_claims": []
         },
         {
@@ -850,7 +858,7 @@
               "doc_id": "chiller_3_alpenglow_hvac.pdf",
               "page": 2,
               "line": 4,
-              "quote": "§1. Bid Validity. This bid shall remain firm for acceptance for sixty (60) calendar days from November 10, 2026 (expiring January 9,\n2027).",
+              "quote": "This bid shall remain firm for acceptance for sixty (60) calendar days from November 10, 2026 (expiring January 9,\n2027).",
               "match": "exact",
               "match_score": 1.0
             }
@@ -858,7 +866,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "The acceptance window does not waive the separate commodity escalation clause.",
+          "note": "The validity period is for bid acceptance; a separate escalation clause applies through shipment.",
           "dropped_claims": []
         },
         {
@@ -878,7 +886,7 @@
               "doc_id": "chiller_3_alpenglow_hvac.pdf",
               "page": 2,
               "line": 11,
-              "quote": "§5. Commodity Escalation. Escalation indexed to the Steel & Copper Index applies to twenty-five percent (25%) of base price through\nshipment, subject to a two percent (2%) deadband trigger and a maximum cap of five percent (5%) of total contract value.",
+              "quote": "Escalation indexed to the Steel & Copper Index applies to twenty-five percent (25%) of base price through\nshipment, subject to a two percent (2%) deadband trigger and a maximum cap of five percent (5%) of total contract value.",
               "match": "exact",
               "match_score": 1.0
             }
@@ -886,7 +894,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "The indexed share is measured against the base price; the cap is measured against total contract value.",
+          "note": "The indexed share is based on the base price; the cap is based on total contract value.",
           "dropped_claims": []
         },
         {
@@ -896,14 +904,14 @@
           "status": "present",
           "params": {
             "applies": true,
-            "note": "Buyer reimburses documented costs of new or increased import tariffs or duties imposed after 2026-11-10 on foreign-sourced compressors or VFD semiconductors."
+            "note": "Buyer reimburses documented costs for new or increased import tariffs or duties imposed after 2026-11-10 on foreign-sourced compressors or VFD semiconductors."
           },
           "sources": [
             {
               "doc_id": "chiller_3_alpenglow_hvac.pdf",
               "page": 2,
               "line": 17,
-              "quote": "§8. Import Tariffs. Any newly enacted or increased import tariffs or duties on foreign-sourced compressors or VFD semiconductors\nimposed after November 10, 2026 shall be reimbursed by Buyer at documented cost.",
+              "quote": "Any newly enacted or increased import tariffs or duties on foreign-sourced compressors or VFD semiconductors\nimposed after November 10, 2026 shall be reimbursed by Buyer at documented cost.",
               "match": "exact",
               "match_score": 1.0
             }
@@ -911,7 +919,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "The clause identifies the covered components and states no reimbursement cap.",
+          "note": "No separate tariff reimbursement cap is stated.",
           "dropped_claims": []
         },
         {
@@ -933,7 +941,7 @@
               "doc_id": "chiller_3_alpenglow_hvac.pdf",
               "page": 2,
               "line": 9,
-              "quote": "§4. Payment Terms. Twenty percent (20%) mobilization deposit upon Purchase Order; seventy percent (70%) upon delivery to jobsite;\nand ten percent (10%) net thirty (30) days after delivery.",
+              "quote": "Twenty percent (20%) mobilization deposit upon Purchase Order; seventy percent (70%) upon delivery to jobsite;\nand ten percent (10%) net thirty (30) days after delivery.",
               "match": "exact",
               "match_score": 1.0
             }
@@ -941,7 +949,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "The net payment period applies only to the final installment.",
+          "note": "Net 30 applies only to the final installment.",
           "dropped_claims": []
         },
         {
@@ -959,7 +967,7 @@
               "doc_id": "chiller_3_alpenglow_hvac.pdf",
               "page": 2,
               "line": 15,
-              "quote": "§7. Liquidated Damages. For unexcused late delivery beyond a ten (10) day grace period, Seller accepts liquidated damages at zero\npoint two five percent (0.25%) per week of delay, up to an aggregate cap of five percent (5%) of the delayed equipment price.",
+              "quote": "For unexcused late delivery beyond a ten (10) day grace period, Seller accepts liquidated damages at zero\npoint two five percent (0.25%) per week of delay, up to an aggregate cap of five percent (5%) of the delayed equipment price.",
               "match": "exact",
               "match_score": 1.0
             }
@@ -967,7 +975,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "Applies to unexcused late delivery beyond a 10-day grace period. The cap is based on the delayed equipment price.",
+          "note": "Applies to unexcused late delivery after a 10-day grace period. The aggregate cap is based on the delayed equipment price.",
           "dropped_claims": []
         },
         {
@@ -985,7 +993,7 @@
               "doc_id": "chiller_3_alpenglow_hvac.pdf",
               "page": 2,
               "line": 13,
-              "quote": "§6. Equipment Warranty (See Addendum Note B). Alpenglow warrants the AG-1100W chillers against defects in material and\nworkmanship for eighteen (18) months from substantial completion of the central plant.",
+              "quote": "Alpenglow warrants the AG-1100W chillers against defects in material and\nworkmanship for eighteen (18) months from substantial completion of the central plant.",
               "match": "exact",
               "match_score": 1.0
             },
@@ -1001,7 +1009,7 @@
           "confidence": 0.5,
           "needs_human": true,
           "critical": false,
-          "note": "The quoted provisions conflict. Addendum Note B expressly supersedes §6: the operative warranty is 12 months from factory shipment, with no extension to substantial completion.",
+          "note": "The fields capture both warranty statements. Addendum Note B expressly supersedes the 18-month term in §6 and limits the warranty to 12 months from factory shipment, with no extension to substantial completion.",
           "dropped_claims": []
         },
         {
@@ -1018,7 +1026,7 @@
               "doc_id": "chiller_3_alpenglow_hvac.pdf",
               "page": 2,
               "line": 7,
-              "quote": "§3. Freight & Title Transfer. Equipment is furnished FOB Destination (Northgate Campus Central Plant), with flatbed freight and\ntransit insurance included.",
+              "quote": "Equipment is furnished FOB Destination (Northgate Campus Central Plant), with flatbed freight and\ntransit insurance included.",
               "match": "exact",
               "match_score": 1.0
             },
@@ -1034,7 +1042,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "Flatbed freight and transit insurance are included; the buyer handles offloading, rigging, and isolation pad installation.",
+          "note": "Flatbed freight and transit insurance are included. Offloading, rigging, and isolation pad installation are the buyer's responsibility.",
           "dropped_claims": []
         },
         {
@@ -1077,7 +1085,7 @@
               "doc_id": "chiller_3_alpenglow_hvac.pdf",
               "page": 2,
               "line": 19,
-              "quote": "§9. Change Order Rates. Post-award engineering or shop modifications shall be billed at $190 per hour labor plus a fifteen percent\n(15%) markup on materials.",
+              "quote": "Post-award engineering or shop modifications shall be billed at $190 per hour labor plus a fifteen percent\n(15%) markup on materials.",
               "match": "exact",
               "match_score": 1.0
             }
@@ -1103,7 +1111,7 @@
               "doc_id": "chiller_3_alpenglow_hvac.pdf",
               "page": 2,
               "line": 6,
-              "quote": "§2. Delivery Schedule. Estimated manufacturing lead time is thirty (30) to thirty-four (34) weeks ARO (after receipt of Purchase Order).",
+              "quote": "Estimated manufacturing lead time is thirty (30) to thirty-four (34) weeks ARO (after receipt of Purchase Order).",
               "match": "exact",
               "match_score": 1.0
             }
@@ -1111,7 +1119,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "This is an estimated manufacturing lead time, not a committed jobsite delivery date.",
+          "note": "This is an estimated manufacturing lead time, not a guaranteed jobsite delivery date.",
           "dropped_claims": []
         },
         {
@@ -1151,13 +1159,13 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "The bid includes on-site startup, commissioning, owner training, and the final refrigerant trim charge during commissioning. No daily rate is stated.",
+          "note": "The bid lists on-site startup, commissioning, and owner training as included and separately confirms factory startup and commissioning. No daily rate is stated.",
           "dropped_claims": []
         }
       ],
       "model": "gpt-6.2-sol",
-      "cost_usd": 0.021592,
-      "latency_s": 19.537,
+      "cost_usd": 0.021302,
+      "latency_s": 19.309,
       "cached": false
     }
   ],
@@ -1841,13 +1849,13 @@
             },
             {
               "name": "index",
-              "value": "LME Metals & HRC Steel indices",
+              "value": "LME Metals & HRC Steel",
               "origin": "document",
               "source": {
                 "doc_id": "chiller_2_veridian_cooling.pdf",
                 "page": 2,
                 "line": 6,
-                "quote": "2. Metals Escalation (Uncapped): Equipment pricing is subject to uncapped escalation until shipment tied to LME Metals &\nHRC Steel indices. Escalation applies to forty percent (40%) of the base contract price with a zero percent (0%) trigger\nthreshold and no cap or ceiling.",
+                "quote": "Equipment pricing is subject to uncapped escalation until shipment tied to LME Metals &\nHRC Steel indices.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -1860,7 +1868,7 @@
                 "doc_id": "chiller_2_veridian_cooling.pdf",
                 "page": 2,
                 "line": 6,
-                "quote": "2. Metals Escalation (Uncapped): Equipment pricing is subject to uncapped escalation until shipment tied to LME Metals &\nHRC Steel indices. Escalation applies to forty percent (40%) of the base contract price with a zero percent (0%) trigger\nthreshold and no cap or ceiling.",
+                "quote": "Equipment pricing is subject to uncapped escalation until shipment tied to LME Metals &\nHRC Steel indices.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -1873,7 +1881,7 @@
                 "doc_id": "chiller_2_veridian_cooling.pdf",
                 "page": 2,
                 "line": 6,
-                "quote": "2. Metals Escalation (Uncapped): Equipment pricing is subject to uncapped escalation until shipment tied to LME Metals &\nHRC Steel indices. Escalation applies to forty percent (40%) of the base contract price with a zero percent (0%) trigger\nthreshold and no cap or ceiling.",
+                "quote": "Equipment pricing is subject to uncapped escalation until shipment tied to LME Metals &\nHRC Steel indices.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -1886,7 +1894,7 @@
                 "doc_id": "chiller_2_veridian_cooling.pdf",
                 "page": 2,
                 "line": 6,
-                "quote": "2. Metals Escalation (Uncapped): Equipment pricing is subject to uncapped escalation until shipment tied to LME Metals &\nHRC Steel indices. Escalation applies to forty percent (40%) of the base contract price with a zero percent (0%) trigger\nthreshold and no cap or ceiling.",
+                "quote": "Equipment pricing is subject to uncapped escalation until shipment tied to LME Metals &\nHRC Steel indices.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -1899,7 +1907,7 @@
                 "doc_id": "chiller_2_veridian_cooling.pdf",
                 "page": 2,
                 "line": 6,
-                "quote": "2. Metals Escalation (Uncapped): Equipment pricing is subject to uncapped escalation until shipment tied to LME Metals &\nHRC Steel indices. Escalation applies to forty percent (40%) of the base contract price with a zero percent (0%) trigger\nthreshold and no cap or ceiling.",
+                "quote": "Equipment pricing is subject to uncapped escalation until shipment tied to LME Metals &\nHRC Steel indices.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -2058,7 +2066,7 @@
                 "doc_id": "chiller_2_veridian_cooling.pdf",
                 "page": 2,
                 "line": 11,
-                "quote": "4. Delay Liability / Liquidated Damages: Veridian expressly excludes all liquidated damages, delay penalties, and\nconsequential damages. Delivery dates are non-binding estimates.",
+                "quote": "Veridian expressly excludes all liquidated damages, delay penalties, and\nconsequential damages. Delivery dates are non-binding estimates.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -2096,7 +2104,7 @@
                 "doc_id": "chiller_2_veridian_cooling.pdf",
                 "page": 2,
                 "line": 13,
-                "quote": "5. Equipment Warranty: Standard limited warranty is twelve (12) months from shipment (factory bill of lading date), covering\nreplacement parts EXW Factory only.",
+                "quote": "Standard limited warranty is twelve (12) months from shipment (factory bill of lading date), covering\nreplacement parts EXW Factory only.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -2121,7 +2129,7 @@
                 "doc_id": "chiller_2_veridian_cooling.pdf",
                 "page": 2,
                 "line": 13,
-                "quote": "5. Equipment Warranty: Standard limited warranty is twelve (12) months from shipment (factory bill of lading date), covering\nreplacement parts EXW Factory only.",
+                "quote": "Standard limited warranty is twelve (12) months from shipment (factory bill of lading date), covering\nreplacement parts EXW Factory only.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -2169,7 +2177,7 @@
                 "doc_id": "chiller_2_veridian_cooling.pdf",
                 "page": 1,
                 "line": 15,
-                "quote": "note this price is EXW Factory (Monterrey plant), meaning freight, heavy-haul transport, and insurance are excluded and\narranged by Buyer.",
+                "quote": "this price is EXW Factory (Monterrey plant), meaning freight, heavy-haul transport, and insurance are excluded and\narranged by Buyer.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -2218,7 +2226,7 @@
                 "doc_id": "chiller_2_veridian_cooling.pdf",
                 "page": 2,
                 "line": 15,
-                "quote": "6. Holding & Storage Fees: Units not picked up within ten (10) calendar days of readiness notice incur storage charges of\n$7,500 per month (prorated weekly).",
+                "quote": "Units not picked up within ten (10) calendar days of readiness notice incur storage charges of\n$7,500 per month (prorated weekly).",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -2231,7 +2239,7 @@
                 "doc_id": "chiller_2_veridian_cooling.pdf",
                 "page": 2,
                 "line": 15,
-                "quote": "6. Holding & Storage Fees: Units not picked up within ten (10) calendar days of readiness notice incur storage charges of\n$7,500 per month (prorated weekly).",
+                "quote": "Units not picked up within ten (10) calendar days of readiness notice incur storage charges of\n$7,500 per month (prorated weekly).",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -2269,7 +2277,7 @@
                 "doc_id": "chiller_2_veridian_cooling.pdf",
                 "page": 2,
                 "line": 4,
-                "quote": "1. Payment Terms: Thirty percent (30%) non-refundable deposit with Purchase Order; sixty percent (60%) prior to factory\nrelease; and ten percent (10%) payable net fifteen (15) days from shipment date.",
+                "quote": "Thirty percent (30%) non-refundable deposit with Purchase Order; sixty percent (60%) prior to factory\nrelease; and ten percent (10%) payable net fifteen (15) days from shipment date.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -2323,7 +2331,7 @@
                 "doc_id": "chiller_2_veridian_cooling.pdf",
                 "page": 2,
                 "line": 17,
-                "quote": "7. Cancellation: Cancellation by Buyer after order acknowledgement incurs a thirty percent (30%) cancellation fee.",
+                "quote": "Cancellation by Buyer after order acknowledgement incurs a thirty percent (30%) cancellation fee.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -2354,7 +2362,7 @@
                 "doc_id": "chiller_2_veridian_cooling.pdf",
                 "page": 2,
                 "line": 18,
-                "quote": "8. Change Order Rates: Engineering or fabrication changes requested after PO are billed at $235 per hour plus a\ntwenty-two percent (22%) material markup.",
+                "quote": "Engineering or fabrication changes requested after PO are billed at $235 per hour plus a\ntwenty-two percent (22%) material markup.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -2407,7 +2415,7 @@
                 "doc_id": "chiller_2_veridian_cooling.pdf",
                 "page": 2,
                 "line": 9,
-                "quote": "3. Tariffs & Cross-Border Duties: Any new or increased US import tariffs, border adjustment taxes, or customs duties\nlevied on units or sub-assemblies shall be passed through to Buyer at actual cost.",
+                "quote": "Any new or increased US import tariffs, border adjustment taxes, or customs duties\nlevied on units or sub-assemblies shall be passed through to Buyer at actual cost.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -2453,7 +2461,7 @@
                 "doc_id": "chiller_2_veridian_cooling.pdf",
                 "page": 1,
                 "line": 20,
-                "quote": "Startup Note: On-site startup and commissioning are excluded from the $2,145,000 price. We can provide a factory\ncommissioning technician on a T&M; basis at $3,200 per day plus travel expenses.",
+                "quote": "On-site startup and commissioning are excluded from the $2,145,000 price.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -2466,7 +2474,7 @@
                 "doc_id": "chiller_2_veridian_cooling.pdf",
                 "page": 1,
                 "line": 20,
-                "quote": "Startup Note: On-site startup and commissioning are excluded from the $2,145,000 price. We can provide a factory\ncommissioning technician on a T&M; basis at $3,200 per day plus travel expenses.",
+                "quote": "On-site startup and commissioning are excluded from the $2,145,000 price.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -2590,7 +2598,7 @@
                 "doc_id": "chiller_3_alpenglow_hvac.pdf",
                 "page": 2,
                 "line": 11,
-                "quote": "§5. Commodity Escalation. Escalation indexed to the Steel & Copper Index applies to twenty-five percent (25%) of base price through\nshipment, subject to a two percent (2%) deadband trigger and a maximum cap of five percent (5%) of total contract value.",
+                "quote": "Escalation indexed to the Steel & Copper Index applies to twenty-five percent (25%) of base price through\nshipment, subject to a two percent (2%) deadband trigger and a maximum cap of five percent (5%) of total contract value.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -2603,7 +2611,7 @@
                 "doc_id": "chiller_3_alpenglow_hvac.pdf",
                 "page": 2,
                 "line": 11,
-                "quote": "§5. Commodity Escalation. Escalation indexed to the Steel & Copper Index applies to twenty-five percent (25%) of base price through\nshipment, subject to a two percent (2%) deadband trigger and a maximum cap of five percent (5%) of total contract value.",
+                "quote": "Escalation indexed to the Steel & Copper Index applies to twenty-five percent (25%) of base price through\nshipment, subject to a two percent (2%) deadband trigger and a maximum cap of five percent (5%) of total contract value.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -2616,7 +2624,7 @@
                 "doc_id": "chiller_3_alpenglow_hvac.pdf",
                 "page": 2,
                 "line": 11,
-                "quote": "§5. Commodity Escalation. Escalation indexed to the Steel & Copper Index applies to twenty-five percent (25%) of base price through\nshipment, subject to a two percent (2%) deadband trigger and a maximum cap of five percent (5%) of total contract value.",
+                "quote": "Escalation indexed to the Steel & Copper Index applies to twenty-five percent (25%) of base price through\nshipment, subject to a two percent (2%) deadband trigger and a maximum cap of five percent (5%) of total contract value.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -2629,7 +2637,7 @@
                 "doc_id": "chiller_3_alpenglow_hvac.pdf",
                 "page": 2,
                 "line": 11,
-                "quote": "§5. Commodity Escalation. Escalation indexed to the Steel & Copper Index applies to twenty-five percent (25%) of base price through\nshipment, subject to a two percent (2%) deadband trigger and a maximum cap of five percent (5%) of total contract value.",
+                "quote": "Escalation indexed to the Steel & Copper Index applies to twenty-five percent (25%) of base price through\nshipment, subject to a two percent (2%) deadband trigger and a maximum cap of five percent (5%) of total contract value.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -2642,7 +2650,7 @@
                 "doc_id": "chiller_3_alpenglow_hvac.pdf",
                 "page": 2,
                 "line": 11,
-                "quote": "§5. Commodity Escalation. Escalation indexed to the Steel & Copper Index applies to twenty-five percent (25%) of base price through\nshipment, subject to a two percent (2%) deadband trigger and a maximum cap of five percent (5%) of total contract value.",
+                "quote": "Escalation indexed to the Steel & Copper Index applies to twenty-five percent (25%) of base price through\nshipment, subject to a two percent (2%) deadband trigger and a maximum cap of five percent (5%) of total contract value.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -2720,7 +2728,7 @@
                 "doc_id": "chiller_3_alpenglow_hvac.pdf",
                 "page": 2,
                 "line": 4,
-                "quote": "§1. Bid Validity. This bid shall remain firm for acceptance for sixty (60) calendar days from November 10, 2026 (expiring January 9,\n2027).",
+                "quote": "This bid shall remain firm for acceptance for sixty (60) calendar days from November 10, 2026 (expiring January 9,\n2027).",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -2801,7 +2809,7 @@
                 "doc_id": "chiller_3_alpenglow_hvac.pdf",
                 "page": 2,
                 "line": 15,
-                "quote": "§7. Liquidated Damages. For unexcused late delivery beyond a ten (10) day grace period, Seller accepts liquidated damages at zero\npoint two five percent (0.25%) per week of delay, up to an aggregate cap of five percent (5%) of the delayed equipment price.",
+                "quote": "For unexcused late delivery beyond a ten (10) day grace period, Seller accepts liquidated damages at zero\npoint two five percent (0.25%) per week of delay, up to an aggregate cap of five percent (5%) of the delayed equipment price.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -2814,7 +2822,7 @@
                 "doc_id": "chiller_3_alpenglow_hvac.pdf",
                 "page": 2,
                 "line": 15,
-                "quote": "§7. Liquidated Damages. For unexcused late delivery beyond a ten (10) day grace period, Seller accepts liquidated damages at zero\npoint two five percent (0.25%) per week of delay, up to an aggregate cap of five percent (5%) of the delayed equipment price.",
+                "quote": "For unexcused late delivery beyond a ten (10) day grace period, Seller accepts liquidated damages at zero\npoint two five percent (0.25%) per week of delay, up to an aggregate cap of five percent (5%) of the delayed equipment price.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -2852,7 +2860,7 @@
                 "doc_id": "chiller_3_alpenglow_hvac.pdf",
                 "page": 2,
                 "line": 13,
-                "quote": "§6. Equipment Warranty (See Addendum Note B). Alpenglow warrants the AG-1100W chillers against defects in material and\nworkmanship for eighteen (18) months from substantial completion of the central plant.",
+                "quote": "Alpenglow warrants the AG-1100W chillers against defects in material and\nworkmanship for eighteen (18) months from substantial completion of the central plant.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -2877,7 +2885,7 @@
                 "doc_id": "chiller_3_alpenglow_hvac.pdf",
                 "page": 2,
                 "line": 13,
-                "quote": "§6. Equipment Warranty (See Addendum Note B). Alpenglow warrants the AG-1100W chillers against defects in material and\nworkmanship for eighteen (18) months from substantial completion of the central plant.",
+                "quote": "Alpenglow warrants the AG-1100W chillers against defects in material and\nworkmanship for eighteen (18) months from substantial completion of the central plant.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -2890,7 +2898,7 @@
                 "doc_id": "chiller_3_alpenglow_hvac.pdf",
                 "page": 2,
                 "line": 13,
-                "quote": "§6. Equipment Warranty (See Addendum Note B). Alpenglow warrants the AG-1100W chillers against defects in material and\nworkmanship for eighteen (18) months from substantial completion of the central plant.",
+                "quote": "Alpenglow warrants the AG-1100W chillers against defects in material and\nworkmanship for eighteen (18) months from substantial completion of the central plant.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -2928,7 +2936,7 @@
                 "doc_id": "chiller_3_alpenglow_hvac.pdf",
                 "page": 2,
                 "line": 7,
-                "quote": "§3. Freight & Title Transfer. Equipment is furnished FOB Destination (Northgate Campus Central Plant), with flatbed freight and\ntransit insurance included.",
+                "quote": "Equipment is furnished FOB Destination (Northgate Campus Central Plant), with flatbed freight and\ntransit insurance included.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -2977,7 +2985,7 @@
                 "doc_id": "chiller_3_alpenglow_hvac.pdf",
                 "page": 2,
                 "line": 9,
-                "quote": "§4. Payment Terms. Twenty percent (20%) mobilization deposit upon Purchase Order; seventy percent (70%) upon delivery to jobsite;\nand ten percent (10%) net thirty (30) days after delivery.",
+                "quote": "Twenty percent (20%) mobilization deposit upon Purchase Order; seventy percent (70%) upon delivery to jobsite;\nand ten percent (10%) net thirty (30) days after delivery.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -3029,7 +3037,7 @@
                 "doc_id": "chiller_3_alpenglow_hvac.pdf",
                 "page": 2,
                 "line": 19,
-                "quote": "§9. Change Order Rates. Post-award engineering or shop modifications shall be billed at $190 per hour labor plus a fifteen percent\n(15%) markup on materials.",
+                "quote": "Post-award engineering or shop modifications shall be billed at $190 per hour labor plus a fifteen percent\n(15%) markup on materials.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -3082,7 +3090,7 @@
                 "doc_id": "chiller_3_alpenglow_hvac.pdf",
                 "page": 2,
                 "line": 17,
-                "quote": "§8. Import Tariffs. Any newly enacted or increased import tariffs or duties on foreign-sourced compressors or VFD semiconductors\nimposed after November 10, 2026 shall be reimbursed by Buyer at documented cost.",
+                "quote": "Any newly enacted or increased import tariffs or duties on foreign-sourced compressors or VFD semiconductors\nimposed after November 10, 2026 shall be reimbursed by Buyer at documented cost.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -3143,7 +3151,7 @@
                 "doc_id": "chiller_3_alpenglow_hvac.pdf",
                 "page": 2,
                 "line": 6,
-                "quote": "§2. Delivery Schedule. Estimated manufacturing lead time is thirty (30) to thirty-four (34) weeks ARO (after receipt of Purchase Order).",
+                "quote": "Estimated manufacturing lead time is thirty (30) to thirty-four (34) weeks ARO (after receipt of Purchase Order).",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -3237,13 +3245,13 @@
       {
         "bid_id": "chiller_2_veridian_cooling",
         "clause_type": "escalation",
-        "question": "Dear Veridian Industrial Cooling Ltd., your quotation includes an uncapped LME Metals & HRC Steel indices escalation clause (Ref: chiller_2_veridian_cooling.pdf, p. 2, line 6 — \"2. Metals Escalation (Uncapped): Equipment pricing is subject to uncapped escalation until shipment tied to LME Metals & HRC Steel indices. Escalation applie...\"). Please provide either (a) a firm-fixed price option with escalation removed, or (b) a hard maximum escalation cap (e.g., 3%–5% of base price) and explicit material share percentage.",
+        "question": "Dear Veridian Industrial Cooling Ltd., your quotation includes an uncapped LME Metals & HRC Steel escalation clause (Ref: chiller_2_veridian_cooling.pdf, p. 2, line 6 — \"Equipment pricing is subject to uncapped escalation until shipment tied to LME Metals & HRC Steel indices.\"). Please provide either (a) a firm-fixed price option with escalation removed, or (b) a hard maximum escalation cap (e.g., 3%–5% of base price) and explicit material share percentage.",
         "why": "Uncapped escalation exposes buyer to open-ended commodity price risk through shipment.",
         "source": {
           "doc_id": "chiller_2_veridian_cooling.pdf",
           "page": 2,
           "line": 6,
-          "quote": "2. Metals Escalation (Uncapped): Equipment pricing is subject to uncapped escalation until shipment tied to LME Metals &\nHRC Steel indices. Escalation applies to forty percent (40%) of the base contract price with a zero percent (0%) trigger\nthreshold and no cap or ceiling.",
+          "quote": "Equipment pricing is subject to uncapped escalation until shipment tied to LME Metals &\nHRC Steel indices.",
           "match": "exact",
           "match_score": 1.0
         }
@@ -3251,13 +3259,13 @@
       {
         "bid_id": "chiller_2_veridian_cooling",
         "clause_type": "liquidated_damages",
-        "question": "Dear Veridian Industrial Cooling Ltd., your quotation explicitly excludes liquidated damages (Ref: chiller_2_veridian_cooling.pdf, p. 2, line 11 — \"4. Delay Liability / Liquidated Damages: Veridian expressly excludes all liquidated damages, delay penalties, and consequential damages. Delivery dates are n...\"). Given project schedule sensitivity, please confirm whether you will accept liquidated damages at 0.5% per week capped at 10% (or provide your best counterproposal and associated price impact).",
+        "question": "Dear Veridian Industrial Cooling Ltd., your quotation explicitly excludes liquidated damages (Ref: chiller_2_veridian_cooling.pdf, p. 2, line 11 — \"Veridian expressly excludes all liquidated damages, delay penalties, and consequential damages. Delivery dates are non-binding estimates.\"). Given project schedule sensitivity, please confirm whether you will accept liquidated damages at 0.5% per week capped at 10% (or provide your best counterproposal and associated price impact).",
         "why": "Liquidated damages are excluded, leaving the buyer uncompensated for delivery delays.",
         "source": {
           "doc_id": "chiller_2_veridian_cooling.pdf",
           "page": 2,
           "line": 11,
-          "quote": "4. Delay Liability / Liquidated Damages: Veridian expressly excludes all liquidated damages, delay penalties, and\nconsequential damages. Delivery dates are non-binding estimates.",
+          "quote": "Veridian expressly excludes all liquidated damages, delay penalties, and\nconsequential damages. Delivery dates are non-binding estimates.",
           "match": "exact",
           "match_score": 1.0
         }
@@ -3269,11 +3277,11 @@
   },
   "run": {
     "model": "gpt-6.2-sol",
-    "cost_usd": 0.062776,
-    "latency_s": 19.782,
-    "llm_latency_s": 56.999,
-    "started_at": "2026-12-06T14:19:48.099072+00:00",
-    "finished_at": "2026-12-06T14:20:07.880512+00:00",
+    "cost_usd": 0.062046,
+    "latency_s": 19.553,
+    "llm_latency_s": 56.005,
+    "started_at": "2026-12-06T14:52:27.610253+00:00",
+    "finished_at": "2026-12-06T14:52:47.163217+00:00",
     "bids_total": 3,
     "bids_cached": 0,
     "offline": false

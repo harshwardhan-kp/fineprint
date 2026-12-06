@@ -196,11 +196,14 @@ def level_commercial(
         if best_terms is not None:
             for c in best_terms.clauses:
                 if c.critical and c.needs_human:
-                    best_critical_flags.append(f"{c.type} ({c.status}, conf={c.confidence:.2f})")
+                    best_critical_flags.append(
+                        f"{c.type.replace('_', ' ')} is {c.status} (confidence {c.confidence:.0%})"
+                    )
 
         if best_critical_flags:
             hold_reasons.append(
-                f"Top-ranked bid {(bids_by_id[best.bid_id].vendor if best.bid_id in bids_by_id and bids_by_id[best.bid_id].vendor else best.bid_id)} has critical clause(s) requiring human review: "
+                f"Top-ranked bid {getattr(best_terms, 'vendor', None) or best.bid_id} needs a person to confirm "
+                "a critical term before award: "
                 + ", ".join(best_critical_flags)
                 + "."
             )

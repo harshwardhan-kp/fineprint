@@ -88,7 +88,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "The lump-sum base price is subject to the stated commercial adjustments and footnotes.",
+          "note": "Lump-sum base price is subject to the stated commercial adjustments and footnotes.",
           "dropped_claims": []
         },
         {
@@ -113,7 +113,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "After expiry, the seller must reconfirm pricing and manufacturing slot availability in writing.",
+          "note": "After expiry, Seller must reconfirm both pricing and manufacturing slot allocation in writing.",
           "dropped_claims": []
         },
         {
@@ -149,7 +149,7 @@
           "confidence": 0.5,
           "needs_human": true,
           "critical": true,
-          "note": "Section 3.5 applies the index formula to 30% of the base price and states a 5% cap on the base price. Footnote 3 overrides that cap for documented copper and electrical steel surcharges if either index rises more than 3% before shipment. The 30% share is for the Section 3.5 formula only; there is no overall cap on exposure.",
+          "note": "Section 3.5 states a 30% price share and a 5% cap, but Footnote 3 overrides the cap for actual documented copper and electrical steel surcharges if either index rises by more than 3% before factory shipment. The 30% share describes the main clause; there is no overall ceiling.",
           "dropped_claims": []
         },
         {
@@ -159,7 +159,7 @@
           "status": "present",
           "params": {
             "applies": true,
-            "note": "Buyer reimburses actual documented costs for new or increased import tariffs, countervailing duties, or border taxes on imported sub-components imposed after the quotation date."
+            "note": "Buyer reimburses actual documented costs for new or increased import tariffs, countervailing duties, or border taxes on imported sub-components after the quotation date."
           },
           "sources": [
             {
@@ -174,7 +174,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "Tariffs and customs duties in effect on the quotation date are reflected in the quoted price.",
+          "note": "Existing tariffs and customs duties are reflected in the quoted price.",
           "dropped_claims": []
         },
         {
@@ -187,7 +187,7 @@
             "milestones": [
               "15% non-refundable deposit upon purchase order issuance",
               "25% upon submittal drawing approval",
-              "50% upon shipment from factory",
+              "50% upon factory shipment",
               "10% retention payable net 30 days following delivery"
             ],
             "net_days": 30
@@ -205,7 +205,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "Net 30 applies only to the retention and runs from delivery. Payments are in USD.",
+          "note": "Net 30 applies only to retention and runs from delivery.",
           "dropped_claims": []
         },
         {
@@ -231,7 +231,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "Applies only to unexcused delays solely attributable to the seller beyond the 14-day grace period. The weekly rate is based on delayed equipment value; the cap is based on total purchase order value.",
+          "note": "Applies to unexcused delays solely attributable to Seller after a 14-day grace period measured from the committed ship date. The weekly rate applies to delayed equipment value; the cap applies to total purchase order value.",
           "dropped_claims": []
         },
         {
@@ -257,7 +257,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "The warranty covers defects in materials and workmanship and expires at the earlier of the two stated deadlines.",
+          "note": "Covers defects in materials and workmanship; the earlier expiry controls.",
           "dropped_claims": []
         },
         {
@@ -282,7 +282,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "Standard flatbed freight and transit insurance are included. The buyer is responsible for offloading and rigging.",
+          "note": "Standard flatbed freight and transit insurance to the jobsite are included. Buyer handles offloading and rigging.",
           "dropped_claims": []
         },
         {
@@ -307,7 +307,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "Paid storage is prorated weekly. Double-handling charges may apply and are not quantified.",
+          "note": "Storage is prorated weekly after the free period. Double-handling charges may apply.",
           "dropped_claims": []
         },
         {
@@ -317,7 +317,7 @@
           "status": "present",
           "params": {
             "fee_pct": 20.0,
-            "schedule_note": "For buyer cancellation for convenience after engineering release, the fee is the greater of 20% of total contract value or actual documented costs plus reasonable profit."
+            "schedule_note": "For buyer convenience cancellation after engineering release, the fee is the greater of 20% of total contract value or actual documented costs plus reasonable profit."
           },
           "sources": [
             {
@@ -332,7 +332,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "The 20% fee is a floor, not a cap. No cancellation fee is stated for the period before engineering release.",
+          "note": "The 20% fee is a floor, not a cap. No pre-release cancellation fee is stated.",
           "dropped_claims": []
         },
         {
@@ -357,7 +357,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "The rates apply to buyer-directed changes after submittal freeze. The markup applies to purchased materials and subcontracted services.",
+          "note": "Applies to buyer-directed changes after submittal freeze. The markup applies to purchased materials and subcontracted services.",
           "dropped_claims": []
         },
         {
@@ -383,7 +383,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "The range is a manufacturing estimate, not a delivery commitment. The clock starts once the seller receives both the unconditional purchase order and the initial milestone payment.",
+          "note": "Manufacturing lead time is estimated and starts after receipt of both an unconditional purchase order and the initial milestone payment. Submittal drawings are due within 4 weeks ARO.",
           "dropped_claims": []
         },
         {
@@ -423,13 +423,13 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "On-site startup, functional testing, and commissioning support are included as a lump-sum line item, not a daily rate. Third-party NETA acceptance testing and utility interconnect fees are excluded.",
+          "note": "On-site startup, functional testing, and commissioning support are included as a lump-sum line item. No daily rate is stated; third-party NETA acceptance testing is excluded.",
           "dropped_claims": []
         }
       ],
       "model": "gpt-6.2-sol",
-      "cost_usd": 0.026644,
-      "latency_s": 24.583,
+      "cost_usd": 0.026414,
+      "latency_s": 24.486,
       "cached": false
     },
     {
@@ -467,7 +467,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "The lump sum includes freight, factory witness testing, and on-site startup and commissioning. Section 3.3 separately permits limited commodity escalation.",
+          "note": "The quoted lump sum includes freight, factory witness testing, and on-site startup and commissioning. Section 3.3 provides a limited commodity escalation exception.",
           "dropped_claims": []
         },
         {
@@ -492,7 +492,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "The validity period is measured in calendar days from the proposal date.",
+          "note": "Validity applies to both pricing and terms.",
           "dropped_claims": []
         },
         {
@@ -512,7 +512,7 @@
               "doc_id": "vendor_b_kestrel_electrics.pdf",
               "page": 2,
               "line": 11,
-              "quote": "Kestrel absorbs normal commodity fluctuations through our forward hedging program. Any commodity escalation is strictly\nlimited to copper and steel representing fifteen percent (15%) of base price, applies only if the COMEX Copper & Steel\ncomposite index rises by more than five percent (5%) above the quotation-date baseline prior to delivery, and is hard-capped\nat a maximum of two percent (2%) of total contract value.",
+              "quote": "Any commodity escalation is strictly\nlimited to copper and steel representing fifteen percent (15%) of base price, applies only if the COMEX Copper & Steel\ncomposite index rises by more than five percent (5%) above the quotation-date baseline prior to delivery, and is hard-capped\nat a maximum of two percent (2%) of total contract value.",
               "match": "exact",
               "match_score": 1.0
             }
@@ -520,7 +520,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "The trigger is strictly greater than 5% above the quotation-date baseline. The exposed share is measured against base price; the cap is measured against total contract value.",
+          "note": "The trigger requires an increase strictly greater than 5% over the quotation-date baseline. The 15% share is measured against base price; the 2% cap is measured against total contract value.",
           "dropped_claims": []
         },
         {
@@ -545,7 +545,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "The quotation expressly excludes tariff pass-through and duty surcharges.",
+          "note": "The vendor expressly excludes tariff pass-through and duty surcharges.",
           "dropped_claims": []
         },
         {
@@ -556,7 +556,7 @@
           "params": {
             "deposit_pct": 10.0,
             "milestones": [
-              "10% upon Purchase Order issuance",
+              "10% upon purchase order issuance",
               "80% upon delivery to the jobsite",
               "10% upon successful commissioning"
             ],
@@ -575,7 +575,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "Net 45 applies to all invoices, including the deposit invoice.",
+          "note": "Net 45 applies to all invoices.",
           "dropped_claims": []
         },
         {
@@ -601,7 +601,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "Applies to unexcused delivery delays. The weekly rate is based on contract value; the aggregate cap is based on total purchase order price.",
+          "note": "Applies only to unexcused delivery delays. The weekly rate is based on contract value; the aggregate cap is based on total purchase order price.",
           "dropped_claims": []
         },
         {
@@ -626,7 +626,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "Covers parts and labor. No alternative shipment-based warranty period is stated.",
+          "note": "Covers parts and labor. No alternative shipment-based term is stated.",
           "dropped_claims": []
         },
         {
@@ -659,7 +659,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "Delivery is to the project jobsite. Dedicated air-ride freight and full replacement transit insurance are included; the buyer provides the offloading crane.",
+          "note": "Delivery is to the jobsite, with air-ride freight and full replacement transit insurance included. The buyer provides the site offloading crane.",
           "dropped_claims": []
         },
         {
@@ -684,7 +684,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "Free indoor conditioned storage applies when the jobsite cannot receive the equipment on the agreed ship date. A flat monthly fee applies after the free period.",
+          "note": "The storage provision applies when the jobsite is not ready on the agreed ship date.",
           "dropped_claims": []
         },
         {
@@ -694,7 +694,7 @@
           "status": "present",
           "params": {
             "fee_pct": 10.0,
-            "schedule_note": "Buyer may cancel for convenience before final assembly for 10% of the Purchase Order value. No terms are stated for cancellation at or after final assembly."
+            "schedule_note": "The buyer may cancel for convenience before final assembly; the fee is based on purchase order value. No terms are stated for cancellation at or after final assembly."
           },
           "sources": [
             {
@@ -709,7 +709,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "The stated fee applies only to the pre-final-assembly cancellation right.",
+          "note": "The stated fee applies to cancellation for convenience before final assembly.",
           "dropped_claims": []
         },
         {
@@ -734,7 +734,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "These rates apply to authorized scope changes after design freeze. The labor rate covers engineering and shop labor; the markup applies to direct materials.",
+          "note": "Applies to authorized changes after design freeze. The hourly rate covers engineering and shop labor, and the markup applies to direct materials.",
           "dropped_claims": []
         },
         {
@@ -760,7 +760,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "The stated range is for manufacturing, not transit or jobsite delivery.",
+          "note": "The commitment is for manufacturing lead time, not transit or jobsite delivery.",
           "dropped_claims": []
         },
         {
@@ -792,13 +792,13 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "The package includes operator training and up to 10 on-site engineer-days of factory-authorized startup and commissioning. The $68,000 line item is a lump sum, not a daily rate.",
+          "note": "The package includes operator training and up to 10 on-site engineer-days of factory-authorized startup and commissioning. No daily rate is stated.",
           "dropped_claims": []
         }
       ],
       "model": "gpt-6.2-sol",
-      "cost_usd": 0.022282,
-      "latency_s": 20.542,
+      "cost_usd": 0.022022,
+      "latency_s": 20.386,
       "cached": false
     },
     {
@@ -836,7 +836,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "The base price excludes freight, customs clearance, site commissioning, and metal price adjustments.",
+          "note": "Equipment base price excludes freight, customs clearance, site commissioning, and metal price adjustments.",
           "dropped_claims": []
         },
         {
@@ -861,7 +861,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "Both pricing and delivery slots lapse at expiry; a formal requotation is required.",
+          "note": "Both prices and delivery slots lapse at expiry.",
           "dropped_claims": []
         },
         {
@@ -870,7 +870,7 @@
           "type": "escalation",
           "status": "present",
           "params": {
-            "index": "LME Copper and HRC Steel",
+            "index": "LME Copper and HRC Steel benchmark indices",
             "share_pct": 45.0,
             "until": "shipment",
             "trigger_pct": 0.0,
@@ -881,7 +881,23 @@
               "doc_id": "vendor_c_ironclad_power.pdf",
               "page": 3,
               "line": 11,
-              "quote": "Quoted prices are subject to uncapped commodity price escalation until shipment based on the LME Copper and HRC Steel benchmark\nindices. Price variation applies to forty-five percent (45%) of the total contract value with zero percent (0%) deadband trigger and no\nupper cap or ceiling whatsoever. Final escalation adjustment shall be invoiced prior to factory release.",
+              "quote": "Quoted prices are subject to uncapped commodity price escalation until shipment based on the LME Copper and HRC Steel benchmark\nindices.",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "vendor_c_ironclad_power.pdf",
+              "page": 3,
+              "line": 12,
+              "quote": "Price variation applies to forty-five percent (45%) of the total contract value with zero percent (0%) deadband trigger and no\nupper cap or ceiling whatsoever.",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "vendor_c_ironclad_power.pdf",
+              "page": 3,
+              "line": 13,
+              "quote": "Final escalation adjustment shall be invoiced prior to factory release.",
               "match": "exact",
               "match_score": 1.0
             }
@@ -889,7 +905,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "The adjustment is uncapped and is invoiced before factory release.",
+          "note": "Escalation is uncapped, and the final adjustment is invoiced before factory release.",
           "dropped_claims": []
         },
         {
@@ -914,7 +930,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "The pass-through covers charges introduced after the quotation date as well as existing charges.",
+          "note": "Pass-through applies to charges introduced after the quotation date as well as existing charges.",
           "dropped_claims": []
         },
         {
@@ -926,8 +942,8 @@
             "deposit_pct": 30.0,
             "milestones": [
               "30% advance deposit with purchase order",
-              "60% before factory dispatch against proforma invoice",
-              "10% net 15 days from the bill of lading date"
+              "60% before factory dispatch against pro forma invoice",
+              "10% net 15 days from bill of lading date"
             ],
             "net_days": 15
           },
@@ -960,7 +976,15 @@
               "doc_id": "vendor_c_ironclad_power.pdf",
               "page": 4,
               "line": 5,
-              "quote": "Delivery schedules are good-faith estimates only and time is not of the essence. Vendor expressly excludes all liquidated damages, delay\npenalties, back-charges, and consequential or indirect damages of any nature arising from late delivery.",
+              "quote": "Delivery schedules are good-faith estimates only and time is not of the essence.",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "vendor_c_ironclad_power.pdf",
+              "page": 4,
+              "line": 5,
+              "quote": "Vendor expressly excludes all liquidated damages, delay\npenalties, back-charges, and consequential or indirect damages of any nature arising from late delivery.",
               "match": "exact",
               "match_score": 1.0
             }
@@ -968,7 +992,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "The exclusion also covers delay penalties, back-charges, and consequential or indirect damages arising from late delivery.",
+          "note": "The vendor excludes liquidated damages for late delivery and treats delivery schedules as estimates.",
           "dropped_claims": []
         },
         {
@@ -985,7 +1009,15 @@
               "doc_id": "vendor_c_ironclad_power.pdf",
               "page": 4,
               "line": 8,
-              "quote": "Vendor warrants the equipment to be free from manufacturing defects for twelve (12) months from shipment (date of factory bill of\nlading). Repair or replacement is strictly Ex-Works Pune; field removal and reinstallation labor are excluded.",
+              "quote": "Vendor warrants the equipment to be free from manufacturing defects for twelve (12) months from shipment (date of factory bill of\nlading).",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "vendor_c_ironclad_power.pdf",
+              "page": 4,
+              "line": 9,
+              "quote": "Repair or replacement is strictly Ex-Works Pune; field removal and reinstallation labor are excluded.",
               "match": "exact",
               "match_score": 1.0
             }
@@ -993,7 +1025,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "The factory bill of lading date starts the warranty. Repair or replacement is ex works; field removal and reinstallation labor are excluded.",
+          "note": "The factory bill of lading fixes the warranty start date. The warranty covers manufacturing defects but excludes field removal and reinstallation labor.",
           "dropped_claims": []
         },
         {
@@ -1018,15 +1050,23 @@
               "doc_id": "vendor_c_ironclad_power.pdf",
               "page": 3,
               "line": 5,
-              "quote": "All equipment is quoted FOB Factory (Pune Works); freight is excluded. Risk of loss transfers to Buyer upon readiness for loading at\nVendor's factory gate. Ocean shipping, marine insurance, port handling, and US inland transport are entirely for Buyer's account.",
+              "quote": "All equipment is quoted FOB Factory (Pune Works); freight is excluded.",
               "match": "exact",
               "match_score": 1.0
             },
             {
               "doc_id": "vendor_c_ironclad_power.pdf",
-              "page": 4,
-              "line": 17,
-              "quote": "Freight, marine insurance, import customs duties, and drayage are excluded.",
+              "page": 3,
+              "line": 5,
+              "quote": "Risk of loss transfers to Buyer upon readiness for loading at\nVendor's factory gate.",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "vendor_c_ironclad_power.pdf",
+              "page": 3,
+              "line": 6,
+              "quote": "Ocean shipping, marine insurance, port handling, and US inland transport are entirely for Buyer's account.",
               "match": "exact",
               "match_score": 1.0
             }
@@ -1034,7 +1074,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "The pricing summary uses both labels, but the specific delivery clause states FOB Factory and transfers risk when the equipment is ready for loading at the factory gate.",
+          "note": "The pricing table uses both Ex-Works and FOB Factory; the dedicated delivery clause specifies FOB Factory and transfers risk when the goods are ready for loading at the factory gate.",
           "dropped_claims": []
         },
         {
@@ -1051,7 +1091,15 @@
               "doc_id": "vendor_c_ironclad_power.pdf",
               "page": 3,
               "line": 18,
-              "quote": "Buyer must arrange pickup within fourteen (14) calendar days of Vendor's Notice of Readiness for Dispatch. Thereafter, factory storage\nand insurance charges shall accrue at one point five percent (1.5%) of the total order value per month (or fraction thereof).",
+              "quote": "Buyer must arrange pickup within fourteen (14) calendar days of Vendor's Notice of Readiness for Dispatch.",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "vendor_c_ironclad_power.pdf",
+              "page": 3,
+              "line": 18,
+              "quote": "Thereafter, factory storage\nand insurance charges shall accrue at one point five percent (1.5%) of the total order value per month (or fraction thereof).",
               "match": "exact",
               "match_score": 1.0
             }
@@ -1059,7 +1107,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "The pickup period starts at the dispatch-readiness notice. Afterward, the storage and insurance charge applies to the total order value for each month or fraction of a month.",
+          "note": "Storage and insurance charges start after the pickup window and apply to the total order value for each month or fraction of a month.",
           "dropped_claims": []
         },
         {
@@ -1069,14 +1117,22 @@
           "status": "present",
           "params": {
             "fee_pct": 35.0,
-            "schedule_note": "Orders become non-cancellable once engineering begins. If Buyer nevertheless cancels, a minimum of 35% of the contract price is immediately due."
+            "schedule_note": "Orders become non-cancellable when engineering starts. If the buyer nevertheless cancels, a minimum fee of 35% of the contract price is due immediately."
           },
           "sources": [
             {
               "doc_id": "vendor_c_ironclad_power.pdf",
               "page": 4,
               "line": 11,
-              "quote": "Orders are non-cancellable once engineering commences. If Buyer nevertheless elects to cancel, a minimum cancellation fee of\nthirty-five percent (35%) of the contract price shall be immediately due.",
+              "quote": "Orders are non-cancellable once engineering commences.",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "vendor_c_ironclad_power.pdf",
+              "page": 4,
+              "line": 11,
+              "quote": "If Buyer nevertheless elects to cancel, a minimum cancellation fee of\nthirty-five percent (35%) of the contract price shall be immediately due.",
               "match": "exact",
               "match_score": 1.0
             }
@@ -1084,7 +1140,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "The stated fee is a minimum, not a cap. No pre-engineering cancellation fee is stated.",
+          "note": "The stated fee is a minimum, not a cap. No pre-engineering fee schedule is stated.",
           "dropped_claims": []
         },
         {
@@ -1109,7 +1165,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "The labor rate and materials markup apply to technical modifications after purchase order acceptance.",
+          "note": "The hourly rate applies to engineering and manufacturing labor; the markup applies to materials.",
           "dropped_claims": []
         },
         {
@@ -1151,7 +1207,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "The estimate covers manufacturing through factory dispatch, not site delivery. It requires both written drawing approval and deposit clearance, and excludes submittal preparation and buyer review.",
+          "note": "The estimate runs to factory dispatch and requires both unconditional written drawing approval and clearance of the advance deposit. It excludes submittal preparation and buyer review.",
           "dropped_claims": []
         },
         {
@@ -1168,7 +1224,15 @@
               "doc_id": "vendor_c_ironclad_power.pdf",
               "page": 2,
               "line": 14,
-              "quote": "Site erection, testing, startup, and commissioning are strictly excluded from the base equipment price. If requested by Buyer, Vendor can\ndepute a commissioning specialist on a per-diem basis at $2,800 per day plus round-trip business airfare, visa, lodging, and local\ntransport.",
+              "quote": "Site erection, testing, startup, and commissioning are strictly excluded from the base equipment price.",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "vendor_c_ironclad_power.pdf",
+              "page": 2,
+              "line": 14,
+              "quote": "If requested by Buyer, Vendor can\ndepute a commissioning specialist on a per-diem basis at $2,800 per day plus round-trip business airfare, visa, lodging, and local\ntransport.",
               "match": "exact",
               "match_score": 1.0
             },
@@ -1184,13 +1248,13 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "A commissioning specialist is available on request at the daily rate plus airfare, visa, lodging, and local transport.",
+          "note": "A commissioning specialist is available on request at the daily rate, plus airfare, visa, lodging, and local transport.",
           "dropped_claims": []
         }
       ],
       "model": "gpt-6.2-sol",
-      "cost_usd": 0.025762,
-      "latency_s": 23.703,
+      "cost_usd": 0.025272,
+      "latency_s": 23.3,
       "cached": false
     },
     {
@@ -1253,7 +1317,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "The offer is valid through the stated expiry date.",
+          "note": "The validity period runs from the proposal date.",
           "dropped_claims": []
         },
         {
@@ -1281,7 +1345,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "Escalation applies only when the index increase exceeds the trigger. The cap is measured against the full base contract price.",
+          "note": "Escalation applies to the stated share of the base contract price only if the index increase exceeds the trigger. The cap is measured against the full base contract price.",
           "dropped_claims": []
         },
         {
@@ -1291,7 +1355,7 @@
           "status": "present",
           "params": {
             "applies": false,
-            "note": "No import tariff pass-through applies; switchgear enclosures and bus assemblies are domestically fabricated."
+            "note": "No import tariff pass-through applies."
           },
           "sources": [
             {
@@ -1306,7 +1370,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "Import tariff pass-through is expressly excluded.",
+          "note": "The quotation identifies the enclosures and bus assemblies as domestically fabricated.",
           "dropped_claims": []
         },
         {
@@ -1336,7 +1400,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "The net payment period applies only to the final installment and runs from delivery.",
+          "note": "The net payment period applies only to the final installment.",
           "dropped_claims": []
         },
         {
@@ -1349,7 +1413,7 @@
           "confidence": 0.8,
           "needs_human": true,
           "critical": true,
-          "note": "The quotation neither provides for nor expressly excludes liquidated damages.",
+          "note": "The quotation does not address liquidated damages.",
           "dropped_claims": []
         },
         {
@@ -1374,7 +1438,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "The warranty covers defects in material and workmanship and starts at delivery to the project site.",
+          "note": "The warranty covers defects in material and workmanship and begins at project-site delivery.",
           "dropped_claims": []
         },
         {
@@ -1407,7 +1471,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "Domestic overland freight to the project site is included; the buyer's electrical contractor handles offloading, rigging, and final anchoring.",
+          "note": "Domestic overland freight to the project site is included. The buyer's electrical contractor handles offloading, rigging, and final anchoring.",
           "dropped_claims": []
         },
         {
@@ -1420,7 +1484,7 @@
           "confidence": 0.8,
           "needs_human": false,
           "critical": false,
-          "note": "No storage terms or fees are stated.",
+          "note": "The quotation does not address storage terms or charges.",
           "dropped_claims": []
         },
         {
@@ -1430,7 +1494,7 @@
           "status": "present",
           "params": {
             "fee_pct": 15.0,
-            "schedule_note": "A flat cancellation fee applies to the total order value when the buyer cancels by written notice; no tiered schedule is stated."
+            "schedule_note": "Buyer may cancel by written notice. The fee applies to the total order value; no tiered schedule is stated."
           },
           "sources": [
             {
@@ -1445,7 +1509,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "The fee is based on the total order value.",
+          "note": "The quotation specifies a single cancellation fee.",
           "dropped_claims": []
         },
         {
@@ -1470,7 +1534,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "These rates apply to customer-requested changes after submittal approval. The hourly rate covers engineering and fabrication labor; the markup applies to materials.",
+          "note": "The rates apply to customer-requested changes after submittal approval. The hourly rate is for engineering and fabrication labor; the markup applies to materials.",
           "dropped_claims": []
         },
         {
@@ -1496,7 +1560,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "The stated range is for production, not transit or site delivery.",
+          "note": "The range is for standard production, not transit or site delivery.",
           "dropped_claims": []
         },
         {
@@ -1536,13 +1600,13 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "On-site startup and commissioning are included in the lump sum. No daily rate is stated. Third-party arc-flash study and NETA field acceptance testing are excluded.",
+          "note": "Solstice's on-site startup and commissioning are included in the lump-sum price. No daily rate is stated. The third-party arc-flash study and NETA field acceptance testing are excluded.",
           "dropped_claims": []
         }
       ],
       "model": "gpt-6.2-sol",
-      "cost_usd": 0.019062,
-      "latency_s": 17.927,
+      "cost_usd": 0.019172,
+      "latency_s": 17.867,
       "cached": false
     }
   ],
@@ -2293,7 +2357,7 @@
                 "doc_id": "vendor_b_kestrel_electrics.pdf",
                 "page": 2,
                 "line": 11,
-                "quote": "Kestrel absorbs normal commodity fluctuations through our forward hedging program. Any commodity escalation is strictly\nlimited to copper and steel representing fifteen percent (15%) of base price, applies only if the COMEX Copper & Steel\ncomposite index rises by more than five percent (5%) above the quotation-date baseline prior to delivery, and is hard-capped\nat a maximum of two percent (2%) of total contract value.",
+                "quote": "Any commodity escalation is strictly\nlimited to copper and steel representing fifteen percent (15%) of base price, applies only if the COMEX Copper & Steel\ncomposite index rises by more than five percent (5%) above the quotation-date baseline prior to delivery, and is hard-capped\nat a maximum of two percent (2%) of total contract value.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -2306,7 +2370,7 @@
                 "doc_id": "vendor_b_kestrel_electrics.pdf",
                 "page": 2,
                 "line": 11,
-                "quote": "Kestrel absorbs normal commodity fluctuations through our forward hedging program. Any commodity escalation is strictly\nlimited to copper and steel representing fifteen percent (15%) of base price, applies only if the COMEX Copper & Steel\ncomposite index rises by more than five percent (5%) above the quotation-date baseline prior to delivery, and is hard-capped\nat a maximum of two percent (2%) of total contract value.",
+                "quote": "Any commodity escalation is strictly\nlimited to copper and steel representing fifteen percent (15%) of base price, applies only if the COMEX Copper & Steel\ncomposite index rises by more than five percent (5%) above the quotation-date baseline prior to delivery, and is hard-capped\nat a maximum of two percent (2%) of total contract value.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -2319,7 +2383,7 @@
                 "doc_id": "vendor_b_kestrel_electrics.pdf",
                 "page": 2,
                 "line": 11,
-                "quote": "Kestrel absorbs normal commodity fluctuations through our forward hedging program. Any commodity escalation is strictly\nlimited to copper and steel representing fifteen percent (15%) of base price, applies only if the COMEX Copper & Steel\ncomposite index rises by more than five percent (5%) above the quotation-date baseline prior to delivery, and is hard-capped\nat a maximum of two percent (2%) of total contract value.",
+                "quote": "Any commodity escalation is strictly\nlimited to copper and steel representing fifteen percent (15%) of base price, applies only if the COMEX Copper & Steel\ncomposite index rises by more than five percent (5%) above the quotation-date baseline prior to delivery, and is hard-capped\nat a maximum of two percent (2%) of total contract value.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -2332,7 +2396,7 @@
                 "doc_id": "vendor_b_kestrel_electrics.pdf",
                 "page": 2,
                 "line": 11,
-                "quote": "Kestrel absorbs normal commodity fluctuations through our forward hedging program. Any commodity escalation is strictly\nlimited to copper and steel representing fifteen percent (15%) of base price, applies only if the COMEX Copper & Steel\ncomposite index rises by more than five percent (5%) above the quotation-date baseline prior to delivery, and is hard-capped\nat a maximum of two percent (2%) of total contract value.",
+                "quote": "Any commodity escalation is strictly\nlimited to copper and steel representing fifteen percent (15%) of base price, applies only if the COMEX Copper & Steel\ncomposite index rises by more than five percent (5%) above the quotation-date baseline prior to delivery, and is hard-capped\nat a maximum of two percent (2%) of total contract value.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -2345,7 +2409,7 @@
                 "doc_id": "vendor_b_kestrel_electrics.pdf",
                 "page": 2,
                 "line": 11,
-                "quote": "Kestrel absorbs normal commodity fluctuations through our forward hedging program. Any commodity escalation is strictly\nlimited to copper and steel representing fifteen percent (15%) of base price, applies only if the COMEX Copper & Steel\ncomposite index rises by more than five percent (5%) above the quotation-date baseline prior to delivery, and is hard-capped\nat a maximum of two percent (2%) of total contract value.",
+                "quote": "Any commodity escalation is strictly\nlimited to copper and steel representing fifteen percent (15%) of base price, applies only if the COMEX Copper & Steel\ncomposite index rises by more than five percent (5%) above the quotation-date baseline prior to delivery, and is hard-capped\nat a maximum of two percent (2%) of total contract value.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -2939,13 +3003,13 @@
             },
             {
               "name": "index",
-              "value": "LME Copper and HRC Steel",
+              "value": "LME Copper and HRC Steel benchmark indices",
               "origin": "document",
               "source": {
                 "doc_id": "vendor_c_ironclad_power.pdf",
                 "page": 3,
                 "line": 11,
-                "quote": "Quoted prices are subject to uncapped commodity price escalation until shipment based on the LME Copper and HRC Steel benchmark\nindices. Price variation applies to forty-five percent (45%) of the total contract value with zero percent (0%) deadband trigger and no\nupper cap or ceiling whatsoever. Final escalation adjustment shall be invoiced prior to factory release.",
+                "quote": "Quoted prices are subject to uncapped commodity price escalation until shipment based on the LME Copper and HRC Steel benchmark\nindices.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -2958,7 +3022,7 @@
                 "doc_id": "vendor_c_ironclad_power.pdf",
                 "page": 3,
                 "line": 11,
-                "quote": "Quoted prices are subject to uncapped commodity price escalation until shipment based on the LME Copper and HRC Steel benchmark\nindices. Price variation applies to forty-five percent (45%) of the total contract value with zero percent (0%) deadband trigger and no\nupper cap or ceiling whatsoever. Final escalation adjustment shall be invoiced prior to factory release.",
+                "quote": "Quoted prices are subject to uncapped commodity price escalation until shipment based on the LME Copper and HRC Steel benchmark\nindices.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -2971,7 +3035,7 @@
                 "doc_id": "vendor_c_ironclad_power.pdf",
                 "page": 3,
                 "line": 11,
-                "quote": "Quoted prices are subject to uncapped commodity price escalation until shipment based on the LME Copper and HRC Steel benchmark\nindices. Price variation applies to forty-five percent (45%) of the total contract value with zero percent (0%) deadband trigger and no\nupper cap or ceiling whatsoever. Final escalation adjustment shall be invoiced prior to factory release.",
+                "quote": "Quoted prices are subject to uncapped commodity price escalation until shipment based on the LME Copper and HRC Steel benchmark\nindices.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -2984,7 +3048,7 @@
                 "doc_id": "vendor_c_ironclad_power.pdf",
                 "page": 3,
                 "line": 11,
-                "quote": "Quoted prices are subject to uncapped commodity price escalation until shipment based on the LME Copper and HRC Steel benchmark\nindices. Price variation applies to forty-five percent (45%) of the total contract value with zero percent (0%) deadband trigger and no\nupper cap or ceiling whatsoever. Final escalation adjustment shall be invoiced prior to factory release.",
+                "quote": "Quoted prices are subject to uncapped commodity price escalation until shipment based on the LME Copper and HRC Steel benchmark\nindices.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -2997,7 +3061,7 @@
                 "doc_id": "vendor_c_ironclad_power.pdf",
                 "page": 3,
                 "line": 11,
-                "quote": "Quoted prices are subject to uncapped commodity price escalation until shipment based on the LME Copper and HRC Steel benchmark\nindices. Price variation applies to forty-five percent (45%) of the total contract value with zero percent (0%) deadband trigger and no\nupper cap or ceiling whatsoever. Final escalation adjustment shall be invoiced prior to factory release.",
+                "quote": "Quoted prices are subject to uncapped commodity price escalation until shipment based on the LME Copper and HRC Steel benchmark\nindices.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -3156,7 +3220,7 @@
                 "doc_id": "vendor_c_ironclad_power.pdf",
                 "page": 4,
                 "line": 5,
-                "quote": "Delivery schedules are good-faith estimates only and time is not of the essence. Vendor expressly excludes all liquidated damages, delay\npenalties, back-charges, and consequential or indirect damages of any nature arising from late delivery.",
+                "quote": "Delivery schedules are good-faith estimates only and time is not of the essence.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -3194,7 +3258,7 @@
                 "doc_id": "vendor_c_ironclad_power.pdf",
                 "page": 4,
                 "line": 8,
-                "quote": "Vendor warrants the equipment to be free from manufacturing defects for twelve (12) months from shipment (date of factory bill of\nlading). Repair or replacement is strictly Ex-Works Pune; field removal and reinstallation labor are excluded.",
+                "quote": "Vendor warrants the equipment to be free from manufacturing defects for twelve (12) months from shipment (date of factory bill of\nlading).",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -3219,7 +3283,7 @@
                 "doc_id": "vendor_c_ironclad_power.pdf",
                 "page": 4,
                 "line": 8,
-                "quote": "Vendor warrants the equipment to be free from manufacturing defects for twelve (12) months from shipment (date of factory bill of\nlading). Repair or replacement is strictly Ex-Works Pune; field removal and reinstallation labor are excluded.",
+                "quote": "Vendor warrants the equipment to be free from manufacturing defects for twelve (12) months from shipment (date of factory bill of\nlading).",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -3316,7 +3380,7 @@
                 "doc_id": "vendor_c_ironclad_power.pdf",
                 "page": 3,
                 "line": 18,
-                "quote": "Buyer must arrange pickup within fourteen (14) calendar days of Vendor's Notice of Readiness for Dispatch. Thereafter, factory storage\nand insurance charges shall accrue at one point five percent (1.5%) of the total order value per month (or fraction thereof).",
+                "quote": "Buyer must arrange pickup within fourteen (14) calendar days of Vendor's Notice of Readiness for Dispatch.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -3329,7 +3393,7 @@
                 "doc_id": "vendor_c_ironclad_power.pdf",
                 "page": 3,
                 "line": 18,
-                "quote": "Buyer must arrange pickup within fourteen (14) calendar days of Vendor's Notice of Readiness for Dispatch. Thereafter, factory storage\nand insurance charges shall accrue at one point five percent (1.5%) of the total order value per month (or fraction thereof).",
+                "quote": "Buyer must arrange pickup within fourteen (14) calendar days of Vendor's Notice of Readiness for Dispatch.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -3434,7 +3498,7 @@
                 "doc_id": "vendor_c_ironclad_power.pdf",
                 "page": 4,
                 "line": 11,
-                "quote": "Orders are non-cancellable once engineering commences. If Buyer nevertheless elects to cancel, a minimum cancellation fee of\nthirty-five percent (35%) of the contract price shall be immediately due.",
+                "quote": "Orders are non-cancellable once engineering commences.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -3564,7 +3628,7 @@
                 "doc_id": "vendor_c_ironclad_power.pdf",
                 "page": 2,
                 "line": 14,
-                "quote": "Site erection, testing, startup, and commissioning are strictly excluded from the base equipment price. If requested by Buyer, Vendor can\ndepute a commissioning specialist on a per-diem basis at $2,800 per day plus round-trip business airfare, visa, lodging, and local\ntransport.",
+                "quote": "Site erection, testing, startup, and commissioning are strictly excluded from the base equipment price.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -3577,7 +3641,7 @@
                 "doc_id": "vendor_c_ironclad_power.pdf",
                 "page": 2,
                 "line": 14,
-                "quote": "Site erection, testing, startup, and commissioning are strictly excluded from the base equipment price. If requested by Buyer, Vendor can\ndepute a commissioning specialist on a per-diem basis at $2,800 per day plus round-trip business airfare, visa, lodging, and local\ntransport.",
+                "quote": "Site erection, testing, startup, and commissioning are strictly excluded from the base equipment price.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -4270,13 +4334,13 @@
       {
         "bid_id": "vendor_c_ironclad_power",
         "clause_type": "escalation",
-        "question": "Dear Ironclad Switchgear Systems Pvt. Ltd., your quotation includes an uncapped LME Copper and HRC Steel escalation clause (Ref: vendor_c_ironclad_power.pdf, p. 3, line 11 — \"Quoted prices are subject to uncapped commodity price escalation until shipment based on the LME Copper and HRC Steel benchmark indices. Price variation appl...\"). Please provide either (a) a firm-fixed price option with escalation removed, or (b) a hard maximum escalation cap (e.g., 3%–5% of base price) and explicit material share percentage.",
+        "question": "Dear Ironclad Switchgear Systems Pvt. Ltd., your quotation includes an uncapped LME Copper and HRC Steel benchmark indices escalation clause (Ref: vendor_c_ironclad_power.pdf, p. 3, line 11 — \"Quoted prices are subject to uncapped commodity price escalation until shipment based on the LME Copper and HRC Steel benchmark indices.\"). Please provide either (a) a firm-fixed price option with escalation removed, or (b) a hard maximum escalation cap (e.g., 3%–5% of base price) and explicit material share percentage.",
         "why": "Uncapped escalation exposes buyer to open-ended commodity price risk through shipment.",
         "source": {
           "doc_id": "vendor_c_ironclad_power.pdf",
           "page": 3,
           "line": 11,
-          "quote": "Quoted prices are subject to uncapped commodity price escalation until shipment based on the LME Copper and HRC Steel benchmark\nindices. Price variation applies to forty-five percent (45%) of the total contract value with zero percent (0%) deadband trigger and no\nupper cap or ceiling whatsoever. Final escalation adjustment shall be invoiced prior to factory release.",
+          "quote": "Quoted prices are subject to uncapped commodity price escalation until shipment based on the LME Copper and HRC Steel benchmark\nindices.",
           "match": "exact",
           "match_score": 1.0
         }
@@ -4284,13 +4348,13 @@
       {
         "bid_id": "vendor_c_ironclad_power",
         "clause_type": "liquidated_damages",
-        "question": "Dear Ironclad Switchgear Systems Pvt. Ltd., your quotation explicitly excludes liquidated damages (Ref: vendor_c_ironclad_power.pdf, p. 4, line 5 — \"Delivery schedules are good-faith estimates only and time is not of the essence. Vendor expressly excludes all liquidated damages, delay penalties, back-char...\"). Given project schedule sensitivity, please confirm whether you will accept liquidated damages at 0.5% per week capped at 10% (or provide your best counterproposal and associated price impact).",
+        "question": "Dear Ironclad Switchgear Systems Pvt. Ltd., your quotation explicitly excludes liquidated damages (Ref: vendor_c_ironclad_power.pdf, p. 4, line 5 — \"Delivery schedules are good-faith estimates only and time is not of the essence.\"). Given project schedule sensitivity, please confirm whether you will accept liquidated damages at 0.5% per week capped at 10% (or provide your best counterproposal and associated price impact).",
         "why": "Liquidated damages are excluded, leaving the buyer uncompensated for delivery delays.",
         "source": {
           "doc_id": "vendor_c_ironclad_power.pdf",
           "page": 4,
           "line": 5,
-          "quote": "Delivery schedules are good-faith estimates only and time is not of the essence. Vendor expressly excludes all liquidated damages, delay\npenalties, back-charges, and consequential or indirect damages of any nature arising from late delivery.",
+          "quote": "Delivery schedules are good-faith estimates only and time is not of the essence.",
           "match": "exact",
           "match_score": 1.0
         }
@@ -4310,11 +4374,11 @@
   },
   "run": {
     "model": "gpt-6.2-sol",
-    "cost_usd": 0.09375,
-    "latency_s": 25.058,
-    "llm_latency_s": 86.755,
-    "started_at": "2026-12-06T14:19:22.298016+00:00",
-    "finished_at": "2026-12-06T14:19:47.355533+00:00",
+    "cost_usd": 0.09288,
+    "latency_s": 24.778,
+    "llm_latency_s": 86.039,
+    "started_at": "2026-12-06T14:52:02.032630+00:00",
+    "finished_at": "2026-12-06T14:52:26.810026+00:00",
     "bids_total": 4,
     "bids_cached": 0,
     "offline": false

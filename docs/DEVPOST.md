@@ -36,7 +36,7 @@ Fine Print is a suite of five MCP specialists that Amber can call alone or as a 
   person, and turned into a clarification question.
 
 ## Proof
-On a hand-labelled benchmark of 7 quotes and 91 terms: 100% clause-status accuracy on both the dev and the held-out package (98.9–100% across three fresh live runs), 99.4% parameter accuracy, 100% of cited quotes found in the PDFs, 0 invented sources, and the right award in both packages, where the paper-lowest bid ranks last once its terms are priced. Cost is about $0.023 per quote with gpt-6.2-sol, and 25 s wall time for a 4-bid package. Synthetic data, fictional vendors. The held-out chiller package was written separately, in
+On a hand-labelled benchmark of 7 quotes and 91 terms: 100% clause-status accuracy on both the dev and the held-out package (98.9–100% across four fresh live runs), 99.4% parameter accuracy, 100% of cited quotes found in the PDFs, 0 invented sources, and the right award in both packages, where the paper-lowest bid ranks last once its terms are priced. Cost is about $0.023 per quote with gpt-6.2-sol, and 25 s wall time for a 4-bid package. Synthetic data, fictional vendors. The held-out chiller package was written separately, in
 different wording and layout (an email-style quote, terms in tables and footnotes), before any agent ran on it.
 
 ## Challenges

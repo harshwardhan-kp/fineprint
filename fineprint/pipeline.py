@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import time
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
+from datetime import datetime, timezone, UTC
 from pathlib import Path
 from statistics import median
 from typing import Any
@@ -84,7 +84,7 @@ def review_package(
     if not quote_files:
         raise ValueError(f"No quote documents (*.pdf, *.txt, *.md) found in {pkg_path}")
 
-    started_at = datetime.now(timezone.utc).isoformat()
+    started_at = datetime.now(UTC).isoformat()
     t0 = time.perf_counter()
 
     # 1. Extract commercial clauses for every bid
@@ -122,7 +122,7 @@ def review_package(
     level = level_commercial(exposures, bids, context)
 
     wall_latency_s = round(time.perf_counter() - t0, 3)
-    finished_at = datetime.now(timezone.utc).isoformat()
+    finished_at = datetime.now(UTC).isoformat()
 
     total_cost_usd = round(sum(b.cost_usd for b in bids), 6)
     llm_latency_s = round(sum(b.latency_s for b in bids), 3)
