@@ -433,7 +433,7 @@ footer a{color:var(--ink2)}
     <div class="rules">
       <div class="rule"><span class="br">[01]</span><h3>The AI reads; the code checks.</h3><p>Every term must come with the exact sentence from the quote. The code finds that sentence in the document and records its page. Anything it can't find is thrown out.</p></div>
       <div class="rule"><span class="br">[02]</span><h3>Silence gets flagged, not guessed.</h3><p>If a quote says nothing about an important term, it isn't given a made-up number. It is flagged for a person and turned into a question for the supplier.</p><div class="ex sq" style="--r:6px">Solstice says nothing about late-delivery penalties → flagged for a person</div></div>
-      <div class="rule"><span class="br">[03]</span><h3>Contradictions go to a person.</h3><p>A price cap on one page and a footnote that cancels it is a question for a person, not a guess.</p><div class="ex sq" style="--r:6px">Meridian: a 5% cap on page 2, “Notwithstanding the 5% cap…” on page 3 → sent to a person</div></div>
+      <div class="rule"><span class="br">[03]</span><h3>Contradictions go to a person.</h3><p>A promise on one page and a note that overrides it on another is a question for a person, not a guess.</p><div class="ex sq" style="--r:6px">Alpenglow (held-out chillers): an 18-month warranty on page 2, “Notwithstanding §6 above…” on page 3 → sent to a person</div></div>
       <div class="rule"><span class="br">[04]</span><h3>No invented numbers.</h3><p>The AI only reads. Every dollar figure is computed by plain code, and every input is labelled as from the document, a forecast, or an assumption you can change.</p></div>
     </div>
   </div>

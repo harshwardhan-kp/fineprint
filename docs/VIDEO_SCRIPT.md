@@ -36,6 +36,7 @@ python -m fineprint review data/switchgear_480v --out out/dry --offline && clear
 3. `data/switchgear_480v/vendor_c_ironclad_power.pdf` from the demo folder, opened at **page 3**
    (`open data/switchgear_480v/vendor_c_ironclad_power.pdf`)
 4. https://github.com/harshwardhan-kp/fineprint/blob/main/docs/EVAL.md
+5. https://harshwardhan-kp.github.io/fineprint/demo/chillers.html (scroll to "Commercial terms")
 
 **Recorder:** Cmd+Shift+5 → "Record Entire Screen" → Options → Microphone: your mic. Or QuickTime → New Screen
 Recording. Speak slowly; pause one beat between scenes (easy cut points).
@@ -131,9 +132,16 @@ model answers instantly. Say: "this replays the recorded run.")
 > "Late-delivery penalties: excluded, page 4. That's about a hundred and twenty-two thousand dollars of delay
 > risk the buyer would carry."
 
-**Click Meridian × Price Escalation (marked Ambiguous / Needs review):**
-> "Here, Meridian caps escalation at five percent on page 2, then a footnote on page 3 removes the cap. Fine Print
-> doesn't pick one. It marks it ambiguous and sends it to a person."
+**Click Meridian × Price Escalation:**
+> "Meridian is a tricky one: a five percent cap on page 2, then a footnote on page 3 that overrides it. Fine Print
+> cites both pages and prices it as uncapped, the cautious reading, so the risk isn't hidden."
+
+**Switch to Tab 5 (chillers report), click Alpenglow × Warranty (marked Ambiguous · Needs review):**
+> "And when a quote truly contradicts itself, like Alpenglow promising eighteen months of warranty on page 2,
+> then cutting it in an addendum on page 3, Fine Print doesn't pick one. It marks it ambiguous, confidence
+> fifty percent, and sends it to a person. This is the held-out package we never tuned on."
+
+**Switch back to Tab 2.**
 
 **Click Solstice × Liquidated Damages (marked Silent):**
 > "And Solstice says nothing at all about late-delivery penalties. Silence is a finding: Fine Print doesn't
