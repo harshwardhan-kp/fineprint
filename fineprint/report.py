@@ -5,6 +5,7 @@ from __future__ import annotations
 import html
 import json
 import math
+import re
 from typing import Any
 
 from fineprint.schema import (
@@ -16,6 +17,10 @@ from fineprint.schema import (
     Clause,
     ClauseExposure,
     PackageReview,
+    ScopeCell,
+    ScopeGap,
+    ScopeLevel,
+    scope_category_label,
 )
 
 
@@ -240,6 +245,324 @@ def _render_cell_detail_html(
 </div>"""
 
 
+_SCOPE_STATUS_DISPLAY: dict[str, tuple[str, str, str]] = {
+    # status -> (label, pill_class, cell_class)
+    "included": ("Included", "status-present", ""),
+    "allowance": ("Allowance", "status-present", ""),
+    "excluded": ("Excluded", "status-silent", "cell-silent"),
+    "by_others": ("By others", "status-ambiguous", "cell-ambiguous"),
+    "optional": ("Optional", "status-ambiguous", "cell-ambiguous"),
+    "qualified": ("Qualified", "status-ambiguous", "cell-ambiguous"),
+    "not_mentioned": ("Not mentioned", "muted", ""),
+}
+
+
+def _scope_dom_id(category: str) -> str:
+    return "scope-" + re.sub(r"[^a-z0-9_-]+", "-", category.lower()).strip("-")
+
+
+def _render_scope_cell_detail_html(
+    bid: BidTerms,
+    category: str,
+    cell: ScopeCell,
+    gap: ScopeGap | None,
+) -> str:
+    vendor = bid.vendor or bid.bid_id
+    cat_label = scope_category_label(category)
+    st_label, pill_cls, _ = _SCOPE_STATUS_DISPLAY.get(cell.status, (cell.status, "muted", ""))
+    item = cell.item
+
+    if item is not None and item.sources:
+        quotes_blocks = []
+        for s in item.sources:
+            loc = f"{_esc(s.doc_id)}, page {s.page}" + (f", line {s.line}" if s.line else "")
+            match_meta = f"{s.match} match, {s.match_score * 100:.0f}%"
+            quotes_blocks.append(
+                f"""<div class="quote-box">
+  <div class="quote-meta"><span>{loc}</span><span class="mono">{_esc(match_meta)}</span></div>
+  <blockquote>{_esc(s.quote)}</blockquote>
+</div>"""
+            )
+        quotes_html = "".join(quotes_blocks)
+    else:
+        quotes_html = '<div class="muted-box">Not mentioned in this quotation.</div>'
+
+    price_meta = ""
+    if item is not None and item.price is not None:
+        basis_s = f" ({_esc(item.price_basis)})" if item.price_basis else ""
+        price_meta = f"<p class='detail-note'><strong>Itemized price:</strong> <span class='mono'>{_usd(item.price)}</span>{basis_s}</p>"
+
+    conf_html = f'<span class="muted">confidence {item.confidence * 100:.0f}%</span>' if item is not None else ""
+    vendor_phrase_html = (
+        f"<p class='detail-note'><strong>Vendor wording:</strong> {_esc(item.label)}</p>"
+        if item is not None and item.label
+        else ""
+    )
+    note_html = f"<p class='detail-note'>{_esc(item.note)}</p>" if (item is not None and item.note) else ""
+
+    if gap is not None:
+        if gap.priced and gap.usd_mid is not None:
+            gap_badge = (
+                f"<span class='mono num'>Low {_usd(gap.usd_low)} &nbsp;|&nbsp; "
+                f"<strong>Mid {_usd(gap.usd_mid)}</strong> &nbsp;|&nbsp; High {_usd(gap.usd_high)}</span>"
+            )
+        elif gap.overlaps_term:
+            gap_badge = f'<span class="tag tag-neutral">Covered by commercial terms ({_esc(gap.overlaps_term)})</span>'
+        else:
+            gap_badge = '<span class="tag tag-silent">Unpriced gap ($0 assumed)</span>'
+
+        peer_html = ""
+        if gap.peer_sources:
+            peer_rows = "".join(
+                f"<tr><td class='mono'>{_esc(ps.doc_id)}</td><td class='mono'>p.{ps.page}"
+                + (f" L{ps.line}" if ps.line else "")
+                + f"</td><td>{_esc(ps.quote[:140])}</td></tr>"
+                for ps in gap.peer_sources
+            )
+            peer_html = (
+                "<table class='mini-table'><thead><tr><th>Peer doc</th><th>Location</th><th>Quote</th></tr></thead>"
+                f"<tbody>{peer_rows}</tbody></table>"
+            )
+        gap_col = f"""
+<div class="detail-col">
+  <div class="detail-subhead">Scope gap pricing {gap_badge}</div>
+  <div class="formula-box mono">{_esc(gap.basis)}</div>
+  {peer_html or '<p class="muted">No peer itemized prices cited.</p>'}
+</div>"""
+    else:
+        gap_col = """
+<div class="detail-col">
+  <div class="detail-subhead">Scope leveling status</div>
+  <p class="muted">No scope gap adjustment applied for this bid on this category.</p>
+</div>"""
+
+    return f"""
+<div class="detail-card">
+  <div class="detail-header">
+    <div>
+      <strong>{_esc(vendor)}</strong> <span class="muted">({_esc(bid.bid_id)})</span> &mdash; <strong>{_esc(cat_label)}</strong>
+      <span class="status-pill {pill_cls}">{_esc(st_label)}</span>
+      {conf_html}
+    </div>
+    <button type="button" class="close-btn" onclick="closeDetail()">Close evidence</button>
+  </div>
+  {vendor_phrase_html}
+  {price_meta}
+  {note_html}
+  <div class="detail-grid">
+    <div class="detail-col">
+      <div class="detail-subhead">Evidence from the document</div>
+      {quotes_html}
+    </div>
+    {gap_col}
+  </div>
+</div>"""
+
+
+def _render_scope_section_html(
+    scope: ScopeLevel,
+    ordered_ids: list[str],
+    bids_by_id: dict[str, BidTerms],
+    matrix_head_cols: str,
+    detail_payloads: dict[str, str],
+) -> str:
+    """Render the Scope leveling section reusing the report's existing CSS classes and variables."""
+    gap_lookup: dict[tuple[str, str], ScopeGap] = {(g.bid_id, g.category): g for g in scope.gaps}
+    colspan = len(ordered_ids) + 1
+
+    scope_rows_html: list[str] = []
+    common_exclusions: list[str] = []
+
+    for cat in scope.categories:
+        cat_label = scope_category_label(cat)
+        row_cells = scope.matrix.get(cat, [])
+        cell_by_bid = {c.bid_id: c for c in row_cells}
+
+        # Check common exclusion: no bid includes/allows it, and every bid that mentions it excludes / assigns by_others
+        statuses = [cell_by_bid[bid_id].status for bid_id in ordered_ids if bid_id in cell_by_bid]
+        has_included = any(st in {"included", "allowance"} for st in statuses)
+        mentioned_statuses = [st for st in statuses if st != "not_mentioned"]
+        if (not has_included) and mentioned_statuses and all(st in {"excluded", "by_others"} for st in mentioned_statuses):
+            common_exclusions.append(cat_label)
+
+        dom_row_id = _scope_dom_id(cat)
+        cells_html: list[str] = []
+        for bid_id in ordered_ids:
+            bid = bids_by_id[bid_id]
+            cell = cell_by_bid.get(bid_id) or ScopeCell(bid_id=bid_id, status="not_mentioned", item=None)
+            gap = gap_lookup.get((bid_id, cat))
+            st_label, pill_cls, cell_cls = _SCOPE_STATUS_DISPLAY.get(cell.status, (cell.status, "muted", ""))
+
+            cell_key = f"scope__{bid_id}__{cat}"
+            detail_payloads[cell_key] = _render_scope_cell_detail_html(bid, cat, cell, gap)
+
+            item = cell.item
+            conf_s = f"{item.confidence * 100:.0f}%" if item is not None else "—"
+            if item is not None and item.price is not None:
+                val_s = _usd(item.price) + (f" <span class='cell-p90'>({_esc(item.price_basis)})</span>" if item.price_basis else "")
+            elif gap is not None and gap.priced and gap.usd_mid is not None:
+                val_s = f"+{_usd(gap.usd_mid)} <span class='cell-p90'>gap mid</span>"
+            elif gap is not None and gap.overlaps_term:
+                val_s = "<span class='cell-p90'>In commercial terms</span>"
+            elif gap is not None:
+                val_s = "<span class='cell-p90'>Unpriced gap</span>"
+            else:
+                val_s = "<span class='muted'>—</span>"
+
+            short_lbl = item.label[:42] + ("…" if item and len(item.label) > 42 else "") if item else "Not addressed"
+            extra_style = ' style="background:var(--tint);"' if cell.status == "not_mentioned" else ""
+
+            cells_html.append(
+                f"""<td class="matrix-cell {cell_cls}"{extra_style} data-detail-key="{_esc(cell_key)}" data-row-type="{_esc(dom_row_id)}" onclick="openDetail(this)" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){{event.preventDefault();openDetail(this);}}">
+  <div class="cell-top">
+    <span class="status-pill {pill_cls}">{_esc(st_label)}</span>
+    <span class="cell-conf mono">{conf_s}</span>
+  </div>
+  <div class="cell-summary">{_esc(short_lbl)}</div>
+  <div class="cell-val num">{val_s}</div>
+</td>"""
+            )
+
+        scope_rows_html.append(
+            f"""<tr data-clause-row="{_esc(dom_row_id)}">
+  <th class="row-label">{_esc(cat_label)}<div class="th-sub mono">{_esc(cat)}</div></th>
+  {''.join(cells_html)}
+</tr>
+<tr class="detail-row" id="detail-row-{_esc(dom_row_id)}" style="display:none;">
+  <td colspan="{colspan}" id="detail-slot-{_esc(dom_row_id)}"></td>
+</tr>"""
+        )
+
+    common_excl_html = (
+        f"<p class='detail-note' style='margin-top:12px;'><strong>Common exclusions (excluded / by others across bids, not a gap):</strong> "
+        f"{_esc(', '.join(common_exclusions))}.</p>"
+        if common_exclusions
+        else ""
+    )
+
+    # Scope gaps table
+    if scope.gaps:
+        gap_rows: list[str] = []
+        rank_pos = {bid_id: i for i, bid_id in enumerate(ordered_ids)}
+        ordered_gaps = sorted(
+            scope.gaps,
+            key=lambda g: (
+                0 if g.priced else (1 if g.overlaps_term is None else 2),
+                rank_pos.get(g.bid_id, 999),
+                g.category,
+            ),
+        )
+        for g in ordered_gaps:
+            vendor = (bids_by_id[g.bid_id].vendor or g.bid_id) if g.bid_id in bids_by_id else g.bid_id
+            st_label, pill_cls, _ = _SCOPE_STATUS_DISPLAY.get(g.status, (g.status, "muted", ""))
+            if g.priced and g.usd_mid is not None:
+                if g.usd_low == g.usd_high:
+                    range_html = f"<span class='mono'><strong>{_usd(g.usd_mid)}</strong></span>"
+                else:
+                    range_html = f"<span class='mono'>{_usd(g.usd_low)} &ndash; <strong>{_usd(g.usd_mid)}</strong> &ndash; {_usd(g.usd_high)}</span>"
+            elif g.overlaps_term:
+                range_html = '<span class="tag tag-neutral">$0 (in terms)</span>'
+            else:
+                range_html = '<span class="tag tag-silent">Unpriced</span>'
+
+            if g.peer_sources:
+                cite_parts = [f"{ps.doc_id} p.{ps.page}" for ps in g.peer_sources]
+                peer_cite = ", ".join(cite_parts)
+            else:
+                peer_cite = "—"
+
+            gap_rows.append(
+                f"""<tr>
+  <td><strong>{_esc(vendor)}</strong><div class="muted mono" style="font-size:11px;">{_esc(g.bid_id)}</div></td>
+  <td>{_esc(scope_category_label(g.category))}<div class="muted mono" style="font-size:11px;">{_esc(g.category)}</div></td>
+  <td><span class="status-pill {pill_cls}">{_esc(st_label)}</span></td>
+  <td class="num">{range_html}</td>
+  <td>{_esc(g.basis)}</td>
+  <td class="mono muted">{_esc(peer_cite)}</td>
+</tr>"""
+            )
+        gaps_table_html = f"""
+<h2 style="margin-top:24px;font-size:18px;">
+  Scope gaps
+  <span class="h2-sub">Priced from peer itemized quotes where available; overlaps with commercial terms are $0 to prevent double counting</span>
+</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Bid</th>
+      <th>Category</th>
+      <th>Status</th>
+      <th class="num">Priced range (low / mid / high)</th>
+      <th>Basis</th>
+      <th>Peer citation</th>
+    </tr>
+  </thead>
+  <tbody>
+    {''.join(gap_rows)}
+  </tbody>
+</table>"""
+    else:
+        gaps_table_html = '<div class="muted-box" style="margin-top:16px;">No scope gaps identified across bids.</div>'
+
+    # Scope clarification drafts
+    if scope.clarifications:
+        sc_cards: list[str] = []
+        for idx, cl in enumerate(scope.clarifications, start=1):
+            vendor = (bids_by_id[cl.bid_id].vendor or cl.bid_id) if cl.bid_id in bids_by_id else cl.bid_id
+            cat_label = scope_category_label(cl.clause_type)
+            src_html = ""
+            if cl.source is not None:
+                loc = f"{cl.source.doc_id}, p. {cl.source.page}" + (f", line {cl.source.line}" if cl.source.line else "")
+                src_html = (
+                    f"<div class='clar-source'><span class='mono'>{_esc(loc)}</span>: "
+                    f"&ldquo;{_esc(cl.source.quote)}&rdquo;</div>"
+                )
+            sc_cards.append(
+                f"""<div class="clar-card">
+  <div class="clar-head">
+    <div><strong>{_esc(vendor)}</strong> <span class="muted mono">({_esc(cl.bid_id)})</span> &mdash; <span class="tag tag-neutral">{_esc(cat_label)}</span></div>
+    <button type="button" class="copy-btn" onclick="copyClar('scope-clar-body-{idx}', this)">Copy draft</button>
+  </div>
+  <div class="clar-why"><strong>Why:</strong> {_esc(cl.why)}</div>
+  {src_html}
+  <div class="clar-body" id="scope-clar-body-{idx}">{_esc(cl.question)}</div>
+</div>"""
+            )
+        scope_clars_html = f"""
+<h2 style="margin-top:24px;font-size:18px;">
+  Scope clarification drafts
+  <span class="h2-sub">For unpriced excluded or unmentioned scope items that at least one peer includes. Fine Print never sends them.</span>
+</h2>
+<div class="clar-grid">{''.join(sc_cards)}</div>"""
+    else:
+        scope_clars_html = ""
+
+    n_priced = sum(1 for g in scope.gaps if g.priced)
+    n_unpriced = sum(1 for g in scope.gaps if not g.priced and g.overlaps_term is None)
+
+    return f"""
+  <section>
+    <h2>
+      Scope leveling
+      <span class="h2-sub">{len(scope.categories)} categories &middot; {len(scope.gaps)} gaps ({n_priced} priced from peer evidence, {n_unpriced} unpriced). Click any cell for verbatim quote and page.</span>
+    </h2>
+    <table class="matrix-table">
+      <thead>
+        <tr>
+          <th>Scope category</th>
+          {matrix_head_cols}
+        </tr>
+      </thead>
+      <tbody>
+        {''.join(scope_rows_html)}
+      </tbody>
+    </table>
+    {common_excl_html}
+    {gaps_table_html}
+    {scope_clars_html}
+  </section>"""
+
+
 def render_report(review: PackageReview) -> str:
     """Render a single self-contained HTML report with inline CSS and vanilla JS."""
     ctx = review.context
@@ -442,6 +765,17 @@ def render_report(review: PackageReview) -> str:
 </tr>"""
         )
 
+    # --- 3b. Scope Leveling Section (when scope is present) ---
+    scope_section_html = ""
+    if review.scope is not None:
+        scope_section_html = _render_scope_section_html(
+            review.scope,
+            ordered_ids,
+            bids_by_id,
+            matrix_head_cols,
+            detail_payloads,
+        )
+
     # --- 4. Lead-Time Forecast Panel ---
     lt_rows_html = []
     lt_drivers_seen: list[str] = []
@@ -554,23 +888,24 @@ def render_report(review: PackageReview) -> str:
 <title>Fine Print — {_esc(review.package_id)} Commercial Review</title>
 <style>
   :root {{
-    --page: #f6f5f1;
-    --sheet: #ffffff;
-    --tint: #faf9f6;
-    --rule: #dcd9d0;
-    --rule-soft: #ebe9e2;
-    --ink: #1c1b19;
-    --ink-2: #4b4943;
-    --muted: #77746b;
-    --red: #c8102e;
-    --red-wash: #fbe9ec;
+    --page: #eeeeee;
+    --sheet: #f7f7f7;
+    --tint: #e8e8e8;
+    --rule: #cfcfcf;
+    --rule-soft: #dedede;
+    --ink: #0d0d0d;
+    --ink-2: #454545;
+    --muted: #6a6a6a;
+    --red: #e10909;
+    --red-wash: #fbe4e4;
     --ochre: #8a5a00;
     --ochre-wash: #fbf1dc;
     --green: #1f5e3b;
     --green-wash: #e6f0e9;
-    --serif: "Source Serif 4", "Iowan Old Style", Charter, Georgia, serif;
-    --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --serif: "Instrument Serif", "Iowan Old Style", Georgia, "Times New Roman", serif;
+    --sans: "Schibsted Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --grad: linear-gradient(0deg, #6a6a6a 0%, #0d0d0d 100%);
   }}
   * {{ box-sizing: border-box; }}
   body {{
@@ -650,7 +985,7 @@ def render_report(review: PackageReview) -> str:
   .legend {{ display: flex; gap: 22px; align-items: center; font-size: 12px; color: var(--ink-2); margin: -4px 0 10px; }}
   .legend-item {{ display: inline-flex; align-items: center; gap: 7px; }}
   .lg-base {{ width: 9px; height: 9px; border: 1.5px solid var(--ink); background: var(--sheet); transform: rotate(45deg); display: inline-block; }}
-  .lg-range {{ width: 24px; height: 9px; background: #d4d1c6; display: inline-block; }}
+  .lg-range {{ width: 24px; height: 9px; background: #c9c9c9; display: inline-block; }}
   .lg-p50 {{ width: 2px; height: 14px; background: var(--ink); display: inline-block; }}
   .axis-header {{ position: relative; height: 16px; min-width: 360px; }}
   .axis-tick {{ position: absolute; top: 0; font-size: 11px; color: var(--muted); font-weight: 400; }}
@@ -661,8 +996,8 @@ def render_report(review: PackageReview) -> str:
   .bar-track {{ position: relative; height: 26px; width: 100%; }}
   .bar-track::before {{ content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--rule-soft); }}
   .grid-line {{ position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px dashed var(--rule-soft); }}
-  .base-connector {{ position: absolute; top: 50%; height: 0; border-top: 1px dashed #b9b5aa; }}
-  .range-bar, .range-bar-best, .range-bar-flagged {{ position: absolute; top: 8px; height: 10px; background: #d4d1c6; border-radius: 1px; }}
+  .base-connector {{ position: absolute; top: 50%; height: 0; border-top: 1px dashed #b5b5b5; }}
+  .range-bar, .range-bar-best, .range-bar-flagged {{ position: absolute; top: 8px; height: 10px; background: #c9c9c9; border-radius: 1px; }}
   .range-bar-best {{ background: var(--ink); }}
   .range-bar-flagged {{ background: var(--red-wash); border: 1px solid var(--red); top: 7px; height: 12px; }}
   .p50-tick {{ position: absolute; top: 2px; height: 22px; width: 2px; background: var(--ink); transform: translateX(-1px); box-shadow: 0 0 0 1.5px var(--sheet); }}
@@ -764,6 +1099,67 @@ def render_report(review: PackageReview) -> str:
     .cell-silent, .cell-ambiguous, .rank-row-best td {{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
     .range-bar-best, .range-bar-flagged, .formula-box, .tag-award {{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
   }}
+  /* Fine Print identity: grey paper, one signal red, serif headlines with a grey-to-ink text gradient,
+     bracketed monospace labels, squircle corners where the browser supports corner-shape. */
+  body {{ font-size: 14px; }}
+  .topbar {{ border-bottom: 0; padding: 26px 0 18px; position: relative; }}
+  .topbar::before {{ content: ""; position: absolute; left: -36px; right: -36px; top: 0; height: 6px; background: var(--red); }}
+  .brand {{ font-family: var(--mono); font-size: 12px; }}
+  .brand b {{ font-family: var(--sans); font-weight: 500; font-size: 18px; letter-spacing: -.01em; }}
+  .brand b::before {{ content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--red); margin-right: 8px; vertical-align: 1px; }}
+  .brand b sup {{ display: none; }}
+  .pkg-title, .verdict h1, h2, .rank-num, .detail-subhead {{ font-family: var(--serif); font-weight: 400; letter-spacing: 0; }}
+  .pkg-title {{ font-size: 30px; line-height: 1.25; margin-top: 8px; }}
+  .verdict h1 {{ font-size: 44px; line-height: 1.27; }}
+  h2 {{ font-size: 32px; line-height: 1.27; margin-bottom: 14px; }}
+  .pkg-title, .verdict h1 .vh, h2 .h2t {{ background-image: var(--grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }}
+  .verdict h1 {{ background-image: var(--grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }}
+  .verdict h1 .flip-pill, .verdict h1 .same-pill {{ -webkit-text-fill-color: currentColor; }}
+  h2 {{ color: var(--ink); }}
+  h2 .h2-sub {{ font-family: var(--mono); font-size: 11.5px; line-height: 1.6; max-width: 640px; }}
+  .topbar-meta {{ font-family: var(--mono); font-size: 11.5px; }}
+  .verdict {{ border: 1px solid var(--rule); border-top: 1px solid var(--rule); background: var(--sheet); border-radius: 14px; padding: 26px 30px 24px; }}
+  .verdict-badge {{ font-family: var(--mono); font-weight: 500; letter-spacing: 0; border-width: 1px; border-radius: 999px; padding: 5px 12px; }}
+  .verdict-badge::before {{ content: "["; }} .verdict-badge::after {{ content: "]"; }}
+  .verdict-award .verdict-badge {{ color: var(--red); border-color: #f18e8e; }}
+  .verdict-compare {{ border-radius: 10px; overflow: hidden; }}
+  .cmp-label {{ font-family: var(--mono); font-size: 11px; }}
+  .cmp-val {{ font-family: var(--mono); font-weight: 500; }}
+  .cmp-plain {{ display: block; font-family: var(--sans); font-size: 11.5px; color: var(--muted); margin-top: 2px; }}
+  .flip-pill, .same-pill {{ font-family: var(--mono); font-weight: 500; letter-spacing: 0; border-radius: 999px; padding: 4px 10px; }}
+  .flip-pill {{ background: transparent; border: 1px solid #f18e8e; }}
+  .verdict-reasons li::before {{ width: 7px; height: 7px; border: 0; background: var(--red); top: 7px; }}
+  .legend {{ font-family: var(--mono); font-size: 11.5px; flex-wrap: wrap; }}
+  .lg-base, .base-marker {{ transform: none; }}
+  .base-marker {{ transform: translateX(-5px); }}
+  .lg-p50 {{ width: 9px; height: 9px; background: var(--red); }}
+  .p50-tick {{ background: var(--red); width: 3px; }}
+  .range-bar-best {{ background: var(--ink); }}
+  .rank-num {{ font-size: 26px; }}
+  .tag {{ font-family: var(--mono); border-radius: 999px; padding: 1px 8px; }}
+  thead th {{ font-family: var(--mono); font-size: 11px; font-weight: 400; background: var(--tint); }}
+  table {{ background: var(--sheet); }}
+  section > table, .two-col table, .matrix-table {{ border-radius: 12px; overflow: hidden; border-collapse: separate; border-spacing: 0; }}
+  .matrix-cell:hover {{ background: #efefef; }}
+  .cell-silent {{ background: #fbeeee; }}
+  .cell-ambiguous {{ background: #f8f2e4; }}
+  .detail-card {{ border-top: 1px solid var(--rule); border-radius: 14px; }}
+  .detail-subhead {{ font-size: 22px; }}
+  .detail-subhead .num {{ font-family: var(--mono); }}
+  .quote-box blockquote, .clar-body {{ font-family: var(--serif); font-size: 18px; line-height: 1.45; }}
+  .quote-meta {{ font-family: var(--mono); }}
+  .formula-box {{ background: #141414; border-radius: 10px; }}
+  .orig-pill {{ font-family: var(--mono); font-weight: 500; letter-spacing: 0; border-radius: 999px; padding: 1px 8px; }}
+  .clar-card {{ border-radius: 14px; }}
+  .clar-body {{ font-size: 16px; border-radius: 8px; }}
+  .muted-box, .dropped-box {{ border-radius: 8px; }}
+  .close-btn, .copy-btn {{ font-family: var(--mono); font-weight: 400; border-radius: 6px; padding: 6px 12px; background: #dcdcdc; border-color: #d0d0d0; }}
+  .close-btn:hover, .copy-btn:hover {{ background: #141414; color: #fff; }}
+  .run-footer {{ font-family: var(--mono); font-size: 11px; }}
+  @supports (corner-shape: superellipse(2)) {{
+    .verdict, .detail-card, .clar-card, section > table, .two-col table, .matrix-table {{ corner-shape: superellipse(2); border-radius: 24px; }}
+    .verdict-compare, .formula-box, .clar-body, .muted-box, .dropped-box, .close-btn, .copy-btn {{ corner-shape: superellipse(2); border-radius: 12px; }}
+  }}
 </style>
 </head>
 <body>
@@ -787,12 +1183,13 @@ def render_report(review: PackageReview) -> str:
       </div>
       <div class="verdict-compare">
         <div class="cmp-box cmp-paper">
-          <div class="cmp-label">Lowest on the cover sheet</div>
+          <div class="cmp-label">[cheapest quote]</div>
           <div class="cmp-val">{_esc(paper_label)}</div>
         </div>
         <div class="cmp-box">
-          <div class="cmp-label">Lowest risk-adjusted (P50)</div>
+          <div class="cmp-label">[lowest true cost · P50]</div>
           <div class="cmp-val">{_esc(adj_label)}</div>
+          <span class="cmp-plain">most likely total once the fine print is priced</span>
         </div>
       </div>
     </div>
@@ -801,13 +1198,13 @@ def render_report(review: PackageReview) -> str:
 
   <section>
     <h2>
-      Risk-adjusted ranking
-      <span class="h2-sub">Cover-sheet price plus priced commercial terms, seeded Monte Carlo, N = 4,000</span>
+      Ranking by true cost
+      <span class="h2-sub">[quoted price + the priced fine print] P50 = most likely total cost; P10 to P90 = good case to bad case. Seeded Monte Carlo, N = 4,000.</span>
     </h2>
     <div class="legend">
-      <span class="legend-item"><span class="lg-base"></span> Cover-sheet price</span>
-      <span class="legend-item"><span class="lg-range"></span> Risk-adjusted P10 to P90</span>
-      <span class="legend-item"><span class="lg-p50"></span> Risk-adjusted P50</span>
+      <span class="legend-item"><span class="lg-base"></span> quoted (cover-sheet) price</span>
+      <span class="legend-item"><span class="lg-range"></span> true cost, P10 to P90 (good to bad case)</span>
+      <span class="legend-item"><span class="lg-p50"></span> P50, most likely total cost</span>
     </div>
     <table>
       <thead>
@@ -818,7 +1215,7 @@ def render_report(review: PackageReview) -> str:
             <div class="axis-header">{''.join(ticks_html)}</div>
           </th>
           <th class="num">Cover sheet</th>
-          <th class="num">Terms, P50</th>
+          <th class="num">Fine print, P50</th>
           <th class="num">P10</th>
           <th class="num">P50</th>
           <th class="num">P90</th>
@@ -847,7 +1244,7 @@ def render_report(review: PackageReview) -> str:
       </tbody>
     </table>
   </section>
-
+{scope_section_html}
   <section>
     <h2>
       Lead-time forecast

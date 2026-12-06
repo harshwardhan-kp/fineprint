@@ -1,0 +1,253 @@
+{
+  "package_id": "SWGR-480V",
+  "bids": {
+    "vendor_a_meridian_switchgear": {
+      "factory_testing": {
+        "status": "included",
+        "price": 55000,
+        "page": 1
+      },
+      "documentation_om": {
+        "status": "included",
+        "price": null,
+        "page": 1
+      },
+      "startup_commissioning": {
+        "status": "included",
+        "price": 75000,
+        "page": 1
+      },
+      "controls_bms_integration": {
+        "status": "included",
+        "price": null,
+        "page": 1
+      },
+      "freight_delivery": {
+        "status": "included",
+        "price": null,
+        "page": 2
+      },
+      "insurance_transit": {
+        "status": "included",
+        "price": null,
+        "page": 2
+      },
+      "offloading_rigging": {
+        "status": "by_others",
+        "price": null,
+        "page": 2
+      },
+      "customs_duties": {
+        "status": "qualified",
+        "price": null,
+        "page": 3
+      },
+      "housekeeping_pads": {
+        "status": "excluded",
+        "price": null,
+        "page": 3
+      },
+      "installation_anchoring": {
+        "status": "excluded",
+        "price": null,
+        "page": 3
+      },
+      "interconnect_cabling": {
+        "status": "excluded",
+        "price": null,
+        "page": 3
+      },
+      "field_testing_neta": {
+        "status": "excluded",
+        "price": null,
+        "page": 3
+      },
+      "permits_fees": {
+        "status": "excluded",
+        "price": null,
+        "page": 3
+      },
+      "seismic_anchorage_isolation": {
+        "status": "qualified",
+        "price": null,
+        "page": 3
+      }
+    },
+    "vendor_b_kestrel_electrics": {
+      "factory_testing": {
+        "status": "included",
+        "price": 52000,
+        "page": 1
+      },
+      "documentation_om": {
+        "status": "included",
+        "price": null,
+        "page": 1
+      },
+      "arc_flash_study": {
+        "status": "included",
+        "price": null,
+        "page": 1
+      },
+      "startup_commissioning": {
+        "status": "included",
+        "price": 68000,
+        "page": 1
+      },
+      "training": {
+        "status": "included",
+        "price": null,
+        "page": 1
+      },
+      "controls_bms_integration": {
+        "status": "included",
+        "price": null,
+        "page": 1
+      },
+      "customs_duties": {
+        "status": "included",
+        "price": null,
+        "page": 2
+      },
+      "freight_delivery": {
+        "status": "included",
+        "price": null,
+        "page": 2
+      },
+      "insurance_transit": {
+        "status": "included",
+        "price": null,
+        "page": 2
+      },
+      "offloading_rigging": {
+        "status": "by_others",
+        "price": null,
+        "page": 3
+      },
+      "housekeeping_pads": {
+        "status": "by_others",
+        "price": null,
+        "page": 3
+      },
+      "interconnect_cabling": {
+        "status": "by_others",
+        "price": null,
+        "page": 3
+      },
+      "permits_fees": {
+        "status": "excluded",
+        "price": null,
+        "page": 3
+      },
+      "spare_parts": {
+        "status": "optional",
+        "price": null,
+        "page": 3
+      }
+    },
+    "vendor_c_ironclad_power": {
+      "factory_testing": {
+        "status": "included",
+        "price": 60000,
+        "page": 1
+      },
+      "startup_commissioning": {
+        "status": "excluded",
+        "price": 2800,
+        "page": 2
+      },
+      "installation_anchoring": {
+        "status": "excluded",
+        "price": null,
+        "page": 2
+      },
+      "freight_delivery": {
+        "status": "excluded",
+        "price": null,
+        "page": 3
+      },
+      "insurance_transit": {
+        "status": "excluded",
+        "price": null,
+        "page": 3
+      },
+      "customs_duties": {
+        "status": "excluded",
+        "price": null,
+        "page": 3
+      },
+      "field_testing_neta": {
+        "status": "excluded",
+        "price": null,
+        "page": 4
+      },
+      "spare_parts": {
+        "status": "excluded",
+        "price": null,
+        "page": 4
+      },
+      "special_tools": {
+        "status": "excluded",
+        "price": null,
+        "page": 4
+      },
+      "seismic_anchorage_isolation": {
+        "status": "excluded",
+        "price": null,
+        "page": 4
+      }
+    },
+    "vendor_d_solstice_grid": {
+      "factory_testing": {
+        "status": "included",
+        "price": 60000,
+        "page": 1
+      },
+      "documentation_om": {
+        "status": "included",
+        "price": null,
+        "page": 1
+      },
+      "startup_commissioning": {
+        "status": "included",
+        "price": 75000,
+        "page": 1
+      },
+      "freight_delivery": {
+        "status": "included",
+        "price": null,
+        "page": 2
+      },
+      "customs_duties": {
+        "status": "included",
+        "price": null,
+        "page": 2
+      },
+      "offloading_rigging": {
+        "status": "by_others",
+        "price": null,
+        "page": 3
+      },
+      "installation_anchoring": {
+        "status": "by_others",
+        "price": null,
+        "page": 3
+      },
+      "arc_flash_study": {
+        "status": "excluded",
+        "price": null,
+        "page": 3
+      },
+      "field_testing_neta": {
+        "status": "excluded",
+        "price": null,
+        "page": 3
+      },
+      "sales_tax": {
+        "status": "excluded",
+        "price": null,
+        "page": 3
+      }
+    }
+  }
+}

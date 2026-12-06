@@ -1,0 +1,171 @@
+{
+  "package_id": "CHLR-HQ-01",
+  "bids": {
+    "chiller_1_borealis_thermal": {
+      "factory_testing": {
+        "status": "included",
+        "price": 65000,
+        "page": 1
+      },
+      "startup_commissioning": {
+        "status": "included",
+        "price": 105000,
+        "page": 1
+      },
+      "refrigerant_charge": {
+        "status": "included",
+        "price": null,
+        "page": 1
+      },
+      "freight_delivery": {
+        "status": "included",
+        "price": null,
+        "page": 2
+      },
+      "insurance_transit": {
+        "status": "included",
+        "price": null,
+        "page": 2
+      },
+      "customs_duties": {
+        "status": "included",
+        "price": null,
+        "page": 2
+      },
+      "offloading_rigging": {
+        "status": "by_others",
+        "price": null,
+        "page": 3
+      },
+      "piping_valves": {
+        "status": "by_others",
+        "price": null,
+        "page": 3
+      },
+      "water_treatment_fill": {
+        "status": "excluded",
+        "price": null,
+        "page": 3
+      },
+      "controls_bms_integration": {
+        "status": "excluded",
+        "price": null,
+        "page": 3
+      }
+    },
+    "chiller_2_veridian_cooling": {
+      "factory_testing": {
+        "status": "included",
+        "price": null,
+        "page": 1
+      },
+      "freight_delivery": {
+        "status": "excluded",
+        "price": null,
+        "page": 1
+      },
+      "insurance_transit": {
+        "status": "excluded",
+        "price": null,
+        "page": 1
+      },
+      "startup_commissioning": {
+        "status": "excluded",
+        "price": 3200,
+        "page": 1
+      },
+      "customs_duties": {
+        "status": "excluded",
+        "price": null,
+        "page": 2
+      },
+      "offloading_rigging": {
+        "status": "excluded",
+        "price": null,
+        "page": 2
+      },
+      "refrigerant_charge": {
+        "status": "excluded",
+        "price": null,
+        "page": 2
+      },
+      "sound_attenuation": {
+        "status": "excluded",
+        "price": null,
+        "page": 2
+      },
+      "seismic_anchorage_isolation": {
+        "status": "excluded",
+        "price": null,
+        "page": 2
+      }
+    },
+    "chiller_3_alpenglow_hvac": {
+      "factory_testing": {
+        "status": "included",
+        "price": 58000,
+        "page": 1
+      },
+      "controls_bms_integration": {
+        "status": "included",
+        "price": null,
+        "page": 1
+      },
+      "startup_commissioning": {
+        "status": "included",
+        "price": 92000,
+        "page": 1
+      },
+      "training": {
+        "status": "included",
+        "price": null,
+        "page": 1
+      },
+      "freight_delivery": {
+        "status": "included",
+        "price": null,
+        "page": 2
+      },
+      "insurance_transit": {
+        "status": "included",
+        "price": null,
+        "page": 2
+      },
+      "customs_duties": {
+        "status": "qualified",
+        "price": null,
+        "page": 2
+      },
+      "offloading_rigging": {
+        "status": "by_others",
+        "price": null,
+        "page": 3
+      },
+      "seismic_anchorage_isolation": {
+        "status": "by_others",
+        "price": null,
+        "page": 3
+      },
+      "piping_valves": {
+        "status": "excluded",
+        "price": null,
+        "page": 3
+      },
+      "interconnect_cabling": {
+        "status": "excluded",
+        "price": null,
+        "page": 3
+      },
+      "temporary_equipment": {
+        "status": "excluded",
+        "price": null,
+        "page": 3
+      },
+      "refrigerant_charge": {
+        "status": "included",
+        "price": null,
+        "page": 3
+      }
+    }
+  }
+}

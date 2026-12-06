@@ -1,4 +1,4 @@
-"""FastMCP stdio server exposing Fine Print's 5 procurement specialists + describe_suite."""
+"""FastMCP stdio server exposing Fine Print's 7 procurement specialists + describe_suite."""
 
 from __future__ import annotations
 
@@ -20,10 +20,14 @@ from fineprint.pipeline import review_package as _review_package
 from fineprint.schema import (
     CLAUSE_TYPES,
     CRITICAL_CLAUSE_TYPES,
+    SCOPE_CATEGORIES,
     BidExposure,
+    BidScope,
     BidTerms,
     LeadTimeForecast,
 )
+from fineprint.scope import extract_scope as _extract_scope
+from fineprint.scope import level_scope as _level_scope
 
 mcp = FastMCP(
     name="fineprint",
@@ -87,8 +91,18 @@ def describe_suite() -> dict[str, Any]:
                 "output_schema": "LevelResult",
             },
             {
+                "name": "extract_scope",
+                "role": "Extracts verified scope inclusions, exclusions, by-others items, allowances, options, and itemized prices from one quote.",
+                "output_schema": "BidScope",
+            },
+            {
+                "name": "level_scope",
+                "role": "Aligns bid scopes onto one matrix, prices non-overlapping gaps from peer itemized prices, and drafts scope clarifications.",
+                "output_schema": "ScopeLevel",
+            },
+            {
                 "name": "review_package",
-                "role": "Runs all four specialists in order on a package folder and writes review.json + report.html.",
+                "role": "Runs terms extraction, scope extraction & leveling, lead-time forecasting, exposure pricing, and commercial leveling on a package folder and writes review.json + report.html.",
                 "output_schema": "PackageReview",
             },
             {
@@ -99,6 +113,7 @@ def describe_suite() -> dict[str, Any]:
         ],
         "clause_types": list(CLAUSE_TYPES),
         "critical_clause_types": sorted(CRITICAL_CLAUSE_TYPES),
+        "scope_categories": list(SCOPE_CATEGORIES),
         "trust_rules": [
             "Every present/ambiguous clause quote is verified against source document text via locate().",
             "Every numeric parameter must appear in its own verified quote via number_supported().",
@@ -113,13 +128,13 @@ def describe_suite() -> dict[str, Any]:
             "(set FINEPRINT_MODEL / OPENAI_BASE_URL to change)",
             "price_per_1m_tokens_usd": dict(zip(("input", "output"), MODEL_PRICING_PER_1M.get(
                 get_model_name(None), DEFAULT_PRICING_PER_1M))),
-            "calls": "one per quote, run in parallel; everything after extraction is local Python",
+            "calls": "two per quote (terms and scope), all in parallel; everything after extraction is local Python",
         },
         "measured": {
-            "cost_per_quote_usd": "about 0.023 (gpt-6.2-sol)",
-            "switchgear_4_bids": {"cost_usd": 0.094, "wall_time_s": 25},
-            "chillers_3_bids": {"cost_usd": 0.063, "wall_time_s": 20},
-            "cache_replay_wall_time_s": "under 0.2",
+            "cost_per_quote_usd": "about 0.046 with gpt-6.2-sol (terms 0.023 + scope 0.023)",
+            "switchgear_4_bids": {"cost_usd": 0.18, "wall_time_s": 25},
+            "chillers_3_bids": {"cost_usd": 0.12, "wall_time_s": 22},
+            "cache_replay_wall_time_s": "under 0.3",
             "source": "out/*/review.json run blocks, docs/EVAL.md",
         },
     }
@@ -190,12 +205,36 @@ def level_commercial(
 
 
 @mcp.tool()
+def extract_scope(doc_path: str, bid_id: str | None = None, offline: bool = False) -> dict[str, Any]:
+    """Extract and verify scope inclusions, exclusions, and itemized prices from one quote in data/ or out/."""
+    resolved = _resolve_allowed_path(doc_path)
+    result = _extract_scope(resolved, bid_id=bid_id, offline=offline)
+    return result.model_dump(mode="json")
+
+
+@mcp.tool()
+def level_scope(
+    bid_scopes_json: str,
+    bid_terms_json: str,
+    context_json: str,
+) -> dict[str, Any]:
+    """Align bid scopes onto one matrix, price non-overlapping gaps from peer evidence, and draft clarifications."""
+    raw_scopes = json.loads(bid_scopes_json)
+    raw_terms = json.loads(bid_terms_json)
+    context = json.loads(context_json)
+    bid_scopes = [BidScope.model_validate(x) for x in raw_scopes]
+    bid_terms = [BidTerms.model_validate(x) for x in raw_terms]
+    result = _level_scope(bid_scopes, bid_terms, context)
+    return result.model_dump(mode="json")
+
+
+@mcp.tool()
 def review_package(
     package_dir: str,
     out_dir: str | None = None,
     offline: bool = False,
 ) -> dict[str, Any]:
-    """Run the full 4-specialist commercial review on a package folder and write review.json + report.html."""
+    """Run the full commercial & scope review on a package folder and write review.json + report.html."""
     pkg_resolved = _resolve_allowed_path(package_dir)
     if out_dir is not None:
         out_resolved = _resolve_allowed_path(out_dir, allow_missing=True)

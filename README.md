@@ -2,6 +2,8 @@
 
 **The lowest bid on paper is often not the lowest bid.**
 
+Designed as specialist sub-agents for Amber, Kaya's procurement agent; works with any MCP client.
+
 Fine Print is a suite of procurement specialist agents that Amber calls over MCP before an award. It reads the
 commercial terms in supplier quotes (escalation, price validity, liquidated damages, warranty start, freight,
 storage, payment, cancellation, change-order rates, tariffs, lead time, startup), prices each one into a dollar
@@ -39,7 +41,7 @@ next morning they have:
 
 ## The suite
 
-Five specialists, one shared format ([`fineprint/schema.py`](fineprint/schema.py)). Each is a separate MCP
+Seven specialists, one shared format ([`fineprint/schema.py`](fineprint/schema.py)). Each is a separate MCP
 tool that works alone, and each one's output is the next one's input.
 
 | MCP tool | Takes | Returns |
@@ -48,6 +50,8 @@ tool that works alone, and each one's output is the next one's input.
 | `forecast_lead_time` | equipment class, quoted weeks, award date | `LeadTimeForecast`: P10/P50/P90 weeks and ship dates, held-out coverage, drivers |
 | `price_exposure` | `BidTerms` + context + forecast | `BidExposure`: $ P10/P50/P90 per clause, formula, labelled inputs, unpriced risks |
 | `level_commercial` | all bids' exposures | `LevelResult`: ranking, award/hold, reasons, flip vs paper-lowest, clarification drafts |
+| `extract_scope` | one quote | `BidScope`: every scope item included / excluded / by others / allowance / optional / qualified, with verified quotes and itemized prices |
+| `level_scope` | all bids' `BidScope` + `BidTerms` | `ScopeLevel`: common scope matrix, gaps per bid priced only from peer bids that itemize the item, clarification drafts |
 | `review_package` | a package folder | `PackageReview` (all of the above) + `report.html` |
 | `describe_suite` | none | models, clause types, cost and latency |
 
@@ -86,15 +90,15 @@ the PDFs independently of the agent's own locator.
 
 | | Switchgear (dev, 4 bids) | Chillers (**held-out**, 3 bids) |
 |---|---|---|
-| Clause status accuracy | 100% (52/52) | 100% (39/39) |
+| Clause status accuracy | 98.1% (51/52) | 100% (39/39) |
 | Parameter accuracy | 100% (98/98) | 98.6% (71/72) |
 | Page accuracy | 100% | 100% |
 | Quotes verified in the PDF | 100% | 100% |
 | Invented sources | **0** | **0** |
 | Paper-lowest flip / best bid / recommendation | correct | correct |
 
-- **Stability.** Over four separate fresh live runs (no cache), clause status accuracy was 100%, 98.9%, 100% and
-  100%. The one miss was the deliberately contradictory escalation clause: once, the model read the
+- **Stability.** Over six separate fresh live runs (no cache), overall clause status accuracy was 100%, 98.9%, 100%,
+  100%, 98.9% and 98.9% (the table shows the committed run); the held-out package scored 100% every time. The one miss was the deliberately contradictory escalation clause: once, the model read the
   "Notwithstanding the 5% cap…" footnote as an override and returned *present, uncapped* (the conservative
   price) instead of *ambiguous*. We left the prompt untuned to the dev set.
 - **Held-out package.** The chiller quotes were written separately, in different wording and layouts (an
@@ -105,6 +109,12 @@ the PDFs independently of the agent's own locator.
   the capped PPI escalation correctly despite the injection, marked LDs *ambiguous* and sent them to a person
   rather than adopting the buyer's 0.5%, and read the warranty correctly. Run as a one-bid package, it returned **HOLD**: no award
   while a critical term is unresolved, plus a clarification draft citing the exact line.
+- **Scope leveling** (separate answer key: 80 hand-labelled scope items; full report in
+  [`docs/SCOPE_EVAL.md`](docs/SCOPE_EVAL.md)): 98.8% recall, 95.2% precision, 87.3% status accuracy, 0 invented
+  sources, 100% of quotes verified. Price accuracy is 46%: when one priced line bundles several items ("Factory
+  Witness Testing, Submittal Drawings and O&M — $55,000"), the specialist deliberately leaves the price
+  unassigned instead of guessing a split. No peer bid itemized any gapped item in these packages, so scope gaps
+  became clarification questions (23 drafted) rather than dollars, and the ranking is driven by the terms.
 - **Caveat:** this is a small synthetic benchmark (7 quotes, 91 labelled terms). It shows the method works and
   is honest about failure; it isn't a production accuracy claim.
 
@@ -113,9 +123,9 @@ the PDFs independently of the agent's own locator.
 | | |
 |---|---|
 | Model | OpenAI `gpt-6.2-sol` (strict structured output). Set `FINEPRINT_MODEL` for another model, `OPENAI_BASE_URL` for any OpenAI-compatible endpoint. |
-| Calls | One per quote, run in parallel. Everything after extraction is local Python. |
-| Cost | ≈ **$0.023 per quote**: $0.094 for the 4-bid switchgear package, $0.063 for the 3-bid chiller package (list price $2 / $10 per 1M tokens). |
-| Latency | **25 s** wall time for 4 bids, 20 s for 3 (≈ 14–22 s per quote, in parallel). Replays from cache take < 0.2 s. |
+| Calls | Two per quote (terms and scope), all run in parallel. Everything after extraction is local Python. |
+| Cost | ≈ **$0.046 per quote** (terms ≈ $0.023 + scope ≈ $0.023): $0.18 for the 4-bid switchgear package, $0.12 for the 3-bid chiller package (list price $2 / $10 per 1M tokens). |
+| Latency | **25 s** wall time for 4 bids, 22 s for 3 (all calls in parallel). Replays from cache take < 0.3 s. |
 
 ## Run it
 

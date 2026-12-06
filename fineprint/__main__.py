@@ -54,6 +54,18 @@ def _print_summary(review: PackageReview, out_dir: Path) -> None:
         )
 
     print()
+    if review.scope is not None:
+        sc = review.scope
+        n_cats = len(sc.categories)
+        n_gaps = len(sc.gaps)
+        priced_gaps = [g for g in sc.gaps if g.priced]
+        n_priced = len(priced_gaps)
+        mid_sum = sum(float(g.usd_mid or 0.0) for g in priced_gaps)
+        n_unpriced = sum(1 for g in sc.gaps if not g.priced and g.overlaps_term is None)
+        print(
+            f"Scope: {n_cats} categories, {n_gaps} gaps "
+            f"({n_priced} priced, {_fmt_usd(mid_sum)} mid), {n_unpriced} unpriced"
+        )
     print(
         f"Clarifications drafted: {len(lvl.clarifications)} | "
         f"Needs human review: {len(lvl.needs_human)}"

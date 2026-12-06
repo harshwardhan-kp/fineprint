@@ -14,7 +14,8 @@ from fineprint.extract import extract_terms
 from fineprint.exposure import price_exposure
 from fineprint.lead_time import forecast_lead_time
 from fineprint.level import level_commercial
-from fineprint.schema import BidExposure, BidTerms, PackageReview
+from fineprint.schema import BidExposure, BidScope, BidTerms, PackageReview
+from fineprint.scope import apply_scope_gaps_to_exposures, extract_scope, level_scope
 
 QUOTE_SUFFIXES = {".pdf", ".txt", ".md"}
 
@@ -92,8 +93,17 @@ def review_package(
     def _extract(qf: Path) -> BidTerms:
         return extract_terms(qf, bid_id=qf.stem, offline=offline, model=model, cache_path=cache_path)
 
-    with ThreadPoolExecutor(max_workers=min(8, len(quote_files))) as pool:
-        bids: list[BidTerms] = list(pool.map(_extract, quote_files))
+    # 1b. Scope items for every bid. Terms and scope calls are independent, so all of them run at once.
+    def _extract_scope_one(qf: Path) -> BidScope:
+        return extract_scope(qf, bid_id=qf.stem, offline=offline, model=model, cache_path=cache_path)
+
+    with ThreadPoolExecutor(max_workers=min(16, 2 * len(quote_files))) as pool:
+        terms_futures = [pool.submit(_extract, qf) for qf in quote_files]
+        scope_futures = [pool.submit(_extract_scope_one, qf) for qf in quote_files]
+        bids: list[BidTerms] = [f.result() for f in terms_futures]
+        scope_bids: list[BidScope] = [f.result() for f in scope_futures]
+
+    scope_level = level_scope(scope_bids, bids, context)
 
     # 2. Forecast lead time + 3. Price commercial risk exposure per bid
     eq_class = str(context.get("equipment_class") or "switchgear")
@@ -118,16 +128,24 @@ def review_package(
         )
         exposures.append(exp)
 
+    # 3b. Fold priced & unpriced scope gaps into BidExposure before commercial leveling
+    exposures = apply_scope_gaps_to_exposures(exposures, scope_level, scope_bids)
+
     # 4. Level bids & produce recommendation + clarifications
     level = level_commercial(exposures, bids, context)
 
     wall_latency_s = round(time.perf_counter() - t0, 3)
     finished_at = datetime.now(UTC).isoformat()
 
-    total_cost_usd = round(sum(b.cost_usd for b in bids), 6)
-    llm_latency_s = round(sum(b.latency_s for b in bids), 3)
+    terms_cost_usd = round(sum(b.cost_usd for b in bids), 6)
+    scope_cost_usd = round(sum(sb.cost_usd for sb in scope_bids), 6)
+    total_cost_usd = round(terms_cost_usd + scope_cost_usd, 6)
+    terms_llm_latency_s = round(sum(b.latency_s for b in bids), 3)
+    scope_llm_latency_s = round(sum(sb.latency_s for sb in scope_bids), 3)
+    llm_latency_s = round(terms_llm_latency_s + scope_llm_latency_s, 3)
     used_model = bids[0].model if bids else (model or "")
     cached_count = sum(1 for b in bids if b.cached)
+    scope_cached_count = sum(1 for sb in scope_bids if sb.cached)
 
     review = PackageReview(
         package_id=str(context.get("package_id") or pkg_path.name),
@@ -135,15 +153,21 @@ def review_package(
         bids=bids,
         exposures=exposures,
         level=level,
+        scope=scope_level,
+        scope_bids=scope_bids,
         run={
             "model": used_model,
             "cost_usd": total_cost_usd,
+            "terms_cost_usd": terms_cost_usd,
+            "scope_cost_usd": scope_cost_usd,
             "latency_s": wall_latency_s,
             "llm_latency_s": llm_latency_s,
+            "scope_llm_latency_s": scope_llm_latency_s,
             "started_at": started_at,
             "finished_at": finished_at,
             "bids_total": len(bids),
             "bids_cached": cached_count,
+            "scope_bids_cached": scope_cached_count,
             "offline": offline,
         },
     )

@@ -88,7 +88,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "Lump-sum base price is subject to the stated commercial adjustments and footnotes.",
+          "note": "The lump-sum base price is subject to the quotation's commercial adjustments and footnotes.",
           "dropped_claims": []
         },
         {
@@ -113,14 +113,14 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "After expiry, Seller must reconfirm both pricing and manufacturing slot allocation in writing.",
+          "note": "After expiry, the seller must reconfirm pricing and manufacturing slot allocation in writing.",
           "dropped_claims": []
         },
         {
           "clause_id": "vendor_a_meridian_switchgear:escalation",
           "bid_id": "vendor_a_meridian_switchgear",
           "type": "escalation",
-          "status": "ambiguous",
+          "status": "present",
           "params": {
             "index": "COMEX Copper and CRU Steel",
             "share_pct": 30.0,
@@ -146,10 +146,10 @@
               "match_score": 1.0
             }
           ],
-          "confidence": 0.5,
-          "needs_human": true,
+          "confidence": 0.95,
+          "needs_human": false,
           "critical": true,
-          "note": "Section 3.5 states a 30% price share and a 5% cap, but Footnote 3 overrides the cap for actual documented copper and electrical steel surcharges if either index rises by more than 3% before factory shipment. The 30% share describes the main clause; there is no overall ceiling.",
+          "note": "The 30% share and 5% cap describe the standard escalation formula. Footnote 3 overrides the cap: if either index rises by more than 3% from quotation to factory shipment, the seller may pass through documented copper and electrical steel surcharges in full, without a ceiling.",
           "dropped_claims": []
         },
         {
@@ -159,7 +159,7 @@
           "status": "present",
           "params": {
             "applies": true,
-            "note": "Buyer reimburses actual documented costs for new or increased import tariffs, countervailing duties, or border taxes on imported sub-components after the quotation date."
+            "note": "Buyer reimburses actual documented costs of newly enacted or increased import tariffs, countervailing duties, or border taxes on imported sub-components after the quotation date."
           },
           "sources": [
             {
@@ -174,7 +174,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "Existing tariffs and customs duties are reflected in the quoted price.",
+          "note": "Duties and tariffs in effect on the quotation date are already reflected in the quoted price.",
           "dropped_claims": []
         },
         {
@@ -187,7 +187,7 @@
             "milestones": [
               "15% non-refundable deposit upon purchase order issuance",
               "25% upon submittal drawing approval",
-              "50% upon factory shipment",
+              "50% upon shipment from factory",
               "10% retention payable net 30 days following delivery"
             ],
             "net_days": 30
@@ -205,7 +205,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "Net 30 applies only to retention and runs from delivery.",
+          "note": "The net-30 period applies only to retention.",
           "dropped_claims": []
         },
         {
@@ -231,7 +231,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "Applies to unexcused delays solely attributable to Seller after a 14-day grace period measured from the committed ship date. The weekly rate applies to delayed equipment value; the cap applies to total purchase order value.",
+          "note": "Applies only to unexcused delays solely attributable to the seller that exceed the 14-day grace period after the committed ship date. The weekly rate is based on delayed equipment value; the cap is based on total purchase order value.",
           "dropped_claims": []
         },
         {
@@ -257,7 +257,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "Covers defects in materials and workmanship; the earlier expiry controls.",
+          "note": "Coverage is for defects in materials and workmanship and ends at the earlier of the two stated deadlines.",
           "dropped_claims": []
         },
         {
@@ -282,7 +282,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "Standard flatbed freight and transit insurance to the jobsite are included. Buyer handles offloading and rigging.",
+          "note": "Standard flatbed freight and transit insurance are included. The buyer is responsible for jobsite offloading and rigging.",
           "dropped_claims": []
         },
         {
@@ -307,7 +307,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "Storage is prorated weekly after the free period. Double-handling charges may apply.",
+          "note": "The monthly charge is prorated weekly, and double-handling charges may also apply.",
           "dropped_claims": []
         },
         {
@@ -317,7 +317,7 @@
           "status": "present",
           "params": {
             "fee_pct": 20.0,
-            "schedule_note": "For buyer convenience cancellation after engineering release, the fee is the greater of 20% of total contract value or actual documented costs plus reasonable profit."
+            "schedule_note": "For buyer cancellation for convenience after engineering release, the fee is the greater of 20% of total contract value or actual documented costs plus reasonable profit."
           },
           "sources": [
             {
@@ -332,7 +332,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "The 20% fee is a floor, not a cap. No pre-release cancellation fee is stated.",
+          "note": "The stated percentage is a minimum under the greater-of formula, not a cap. No pre-release cancellation fee is stated.",
           "dropped_claims": []
         },
         {
@@ -357,7 +357,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "Applies to buyer-directed changes after submittal freeze. The markup applies to purchased materials and subcontracted services.",
+          "note": "Applies to buyer-directed engineering or scope changes after submittal freeze. The markup applies to purchased materials and subcontracted services.",
           "dropped_claims": []
         },
         {
@@ -383,7 +383,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "Manufacturing lead time is estimated and starts after receipt of both an unconditional purchase order and the initial milestone payment. Submittal drawings are due within 4 weeks ARO.",
+          "note": "The manufacturing lead time is an estimate and starts after receipt of both an unconditional purchase order and the initial milestone payment. Submittal drawings are due within four weeks ARO.",
           "dropped_claims": []
         },
         {
@@ -410,26 +410,18 @@
               "quote": "Field startup and commissioning services by a certified Meridian field\nengineer are included in the base price above.",
               "match": "exact",
               "match_score": 1.0
-            },
-            {
-              "doc_id": "vendor_a_meridian_switchgear.pdf",
-              "page": 3,
-              "line": 24,
-              "quote": "Third-party NETA acceptance testing and utility interconnect fees are excluded.",
-              "match": "exact",
-              "match_score": 1.0
             }
           ],
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "On-site startup, functional testing, and commissioning support are included as a lump-sum line item. No daily rate is stated; third-party NETA acceptance testing is excluded.",
+          "note": "On-site startup, functional testing, and commissioning support are included in the base price as a lump-sum line item. No daily rate is stated.",
           "dropped_claims": []
         }
       ],
       "model": "gpt-6.2-sol",
-      "cost_usd": 0.026414,
-      "latency_s": 24.486,
+      "cost_usd": 0.027354,
+      "latency_s": 25.033,
       "cached": false
     },
     {
@@ -467,7 +459,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "The quoted lump sum includes freight, factory witness testing, and on-site startup and commissioning. Section 3.3 provides a limited commodity escalation exception.",
+          "note": "The lump sum includes freight, factory witness testing, and on-site startup and commissioning. The commodity escalation clause qualifies the firm price.",
           "dropped_claims": []
         },
         {
@@ -520,7 +512,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "The trigger requires an increase strictly greater than 5% over the quotation-date baseline. The 15% share is measured against base price; the 2% cap is measured against total contract value.",
+          "note": "The share is the copper and steel portion of the base price subject to adjustment. The index increase must exceed the trigger; the cap applies to total contract value.",
           "dropped_claims": []
         },
         {
@@ -545,7 +537,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "The vendor expressly excludes tariff pass-through and duty surcharges.",
+          "note": "Tariff pass-through and duty surcharges are expressly disclaimed.",
           "dropped_claims": []
         },
         {
@@ -556,7 +548,7 @@
           "params": {
             "deposit_pct": 10.0,
             "milestones": [
-              "10% upon purchase order issuance",
+              "10% deposit upon purchase order issuance",
               "80% upon delivery to the jobsite",
               "10% upon successful commissioning"
             ],
@@ -575,7 +567,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "Net 45 applies to all invoices.",
+          "note": "Net payment terms apply to all milestone invoices.",
           "dropped_claims": []
         },
         {
@@ -626,7 +618,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "Covers parts and labor. No alternative shipment-based term is stated.",
+          "note": "Covers parts and labor. No alternate shipment-based period is stated.",
           "dropped_claims": []
         },
         {
@@ -659,7 +651,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "Delivery is to the jobsite, with air-ride freight and full replacement transit insurance included. The buyer provides the site offloading crane.",
+          "note": "Dedicated air-ride freight and full replacement transit insurance are included. The buyer provides the site offloading crane.",
           "dropped_claims": []
         },
         {
@@ -684,7 +676,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "The storage provision applies when the jobsite is not ready on the agreed ship date.",
+          "note": "The free indoor conditioned storage period applies when the jobsite is not ready on the agreed ship date.",
           "dropped_claims": []
         },
         {
@@ -694,7 +686,7 @@
           "status": "present",
           "params": {
             "fee_pct": 10.0,
-            "schedule_note": "The buyer may cancel for convenience before final assembly; the fee is based on purchase order value. No terms are stated for cancellation at or after final assembly."
+            "schedule_note": "The fee applies to buyer cancellation for convenience before final assembly and is calculated on the purchase order value."
           },
           "sources": [
             {
@@ -709,7 +701,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "The stated fee applies to cancellation for convenience before final assembly.",
+          "note": "No cancellation terms are stated for final assembly or later.",
           "dropped_claims": []
         },
         {
@@ -734,7 +726,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "Applies to authorized changes after design freeze. The hourly rate covers engineering and shop labor, and the markup applies to direct materials.",
+          "note": "Rates apply to authorized modifications after design freeze. The hourly rate covers engineering and shop labor; the markup applies to direct materials.",
           "dropped_claims": []
         },
         {
@@ -760,7 +752,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "The commitment is for manufacturing lead time, not transit or jobsite delivery.",
+          "note": "The commitment is for manufacturing lead time, not jobsite delivery.",
           "dropped_claims": []
         },
         {
@@ -792,13 +784,13 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "The package includes operator training and up to 10 on-site engineer-days of factory-authorized startup and commissioning. No daily rate is stated.",
+          "note": "Factory-authorized startup and commissioning are included for up to 10 on-site engineer-days. Operator training is included in the same line item. No daily rate is stated.",
           "dropped_claims": []
         }
       ],
       "model": "gpt-6.2-sol",
-      "cost_usd": 0.022022,
-      "latency_s": 20.386,
+      "cost_usd": 0.022192,
+      "latency_s": 20.602,
       "cached": false
     },
     {
@@ -836,7 +828,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "Equipment base price excludes freight, customs clearance, site commissioning, and metal price adjustments.",
+          "note": "Base equipment price only; freight, customs clearance, site commissioning, and metal price adjustments are excluded.",
           "dropped_claims": []
         },
         {
@@ -853,7 +845,7 @@
               "doc_id": "vendor_c_ironclad_power.pdf",
               "page": 2,
               "line": 11,
-              "quote": "this quotation is valid for thirty (30) calendar days only from the\ndate of issue (expiring December 20, 2026), after which all prices and delivery slots automatically lapse and require formal requotation.",
+              "quote": "Due to prevailing volatility in global commodity and shipping markets, this quotation is valid for thirty (30) calendar days only from the\ndate of issue (expiring December 20, 2026), after which all prices and delivery slots automatically lapse and require formal requotation.",
               "match": "exact",
               "match_score": 1.0
             }
@@ -861,7 +853,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "Both prices and delivery slots lapse at expiry.",
+          "note": "Both prices and delivery slots lapse at expiry; a formal requotation is required.",
           "dropped_claims": []
         },
         {
@@ -870,7 +862,7 @@
           "type": "escalation",
           "status": "present",
           "params": {
-            "index": "LME Copper and HRC Steel benchmark indices",
+            "index": "LME Copper and HRC Steel",
             "share_pct": 45.0,
             "until": "shipment",
             "trigger_pct": 0.0,
@@ -881,23 +873,7 @@
               "doc_id": "vendor_c_ironclad_power.pdf",
               "page": 3,
               "line": 11,
-              "quote": "Quoted prices are subject to uncapped commodity price escalation until shipment based on the LME Copper and HRC Steel benchmark\nindices.",
-              "match": "exact",
-              "match_score": 1.0
-            },
-            {
-              "doc_id": "vendor_c_ironclad_power.pdf",
-              "page": 3,
-              "line": 12,
-              "quote": "Price variation applies to forty-five percent (45%) of the total contract value with zero percent (0%) deadband trigger and no\nupper cap or ceiling whatsoever.",
-              "match": "exact",
-              "match_score": 1.0
-            },
-            {
-              "doc_id": "vendor_c_ironclad_power.pdf",
-              "page": 3,
-              "line": 13,
-              "quote": "Final escalation adjustment shall be invoiced prior to factory release.",
+              "quote": "Quoted prices are subject to uncapped commodity price escalation until shipment based on the LME Copper and HRC Steel benchmark\nindices. Price variation applies to forty-five percent (45%) of the total contract value with zero percent (0%) deadband trigger and no\nupper cap or ceiling whatsoever. Final escalation adjustment shall be invoiced prior to factory release.",
               "match": "exact",
               "match_score": 1.0
             }
@@ -905,7 +881,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "Escalation is uncapped, and the final adjustment is invoiced before factory release.",
+          "note": "Escalation is uncapped, with no deadband. The final adjustment is invoiced before factory release.",
           "dropped_claims": []
         },
         {
@@ -930,7 +906,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "Pass-through applies to charges introduced after the quotation date as well as existing charges.",
+          "note": "The pass-through covers both charges already in effect and charges introduced after the quotation date.",
           "dropped_claims": []
         },
         {
@@ -942,7 +918,7 @@
             "deposit_pct": 30.0,
             "milestones": [
               "30% advance deposit with purchase order",
-              "60% before factory dispatch against pro forma invoice",
+              "60% before factory dispatch against proforma invoice",
               "10% net 15 days from bill of lading date"
             ],
             "net_days": 15
@@ -976,15 +952,7 @@
               "doc_id": "vendor_c_ironclad_power.pdf",
               "page": 4,
               "line": 5,
-              "quote": "Delivery schedules are good-faith estimates only and time is not of the essence.",
-              "match": "exact",
-              "match_score": 1.0
-            },
-            {
-              "doc_id": "vendor_c_ironclad_power.pdf",
-              "page": 4,
-              "line": 5,
-              "quote": "Vendor expressly excludes all liquidated damages, delay\npenalties, back-charges, and consequential or indirect damages of any nature arising from late delivery.",
+              "quote": "Delivery schedules are good-faith estimates only and time is not of the essence. Vendor expressly excludes all liquidated damages, delay\npenalties, back-charges, and consequential or indirect damages of any nature arising from late delivery.",
               "match": "exact",
               "match_score": 1.0
             }
@@ -992,7 +960,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "The vendor excludes liquidated damages for late delivery and treats delivery schedules as estimates.",
+          "note": "Delivery dates are estimates, and the vendor expressly excludes liquidated damages and other specified late-delivery remedies.",
           "dropped_claims": []
         },
         {
@@ -1009,15 +977,7 @@
               "doc_id": "vendor_c_ironclad_power.pdf",
               "page": 4,
               "line": 8,
-              "quote": "Vendor warrants the equipment to be free from manufacturing defects for twelve (12) months from shipment (date of factory bill of\nlading).",
-              "match": "exact",
-              "match_score": 1.0
-            },
-            {
-              "doc_id": "vendor_c_ironclad_power.pdf",
-              "page": 4,
-              "line": 9,
-              "quote": "Repair or replacement is strictly Ex-Works Pune; field removal and reinstallation labor are excluded.",
+              "quote": "Vendor warrants the equipment to be free from manufacturing defects for twelve (12) months from shipment (date of factory bill of\nlading). Repair or replacement is strictly Ex-Works Pune; field removal and reinstallation labor are excluded.",
               "match": "exact",
               "match_score": 1.0
             }
@@ -1025,7 +985,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "The factory bill of lading fixes the warranty start date. The warranty covers manufacturing defects but excludes field removal and reinstallation labor.",
+          "note": "The warranty covers manufacturing defects. Repair or replacement is Ex-Works Pune and excludes field removal and reinstallation labor.",
           "dropped_claims": []
         },
         {
@@ -1050,23 +1010,7 @@
               "doc_id": "vendor_c_ironclad_power.pdf",
               "page": 3,
               "line": 5,
-              "quote": "All equipment is quoted FOB Factory (Pune Works); freight is excluded.",
-              "match": "exact",
-              "match_score": 1.0
-            },
-            {
-              "doc_id": "vendor_c_ironclad_power.pdf",
-              "page": 3,
-              "line": 5,
-              "quote": "Risk of loss transfers to Buyer upon readiness for loading at\nVendor's factory gate.",
-              "match": "exact",
-              "match_score": 1.0
-            },
-            {
-              "doc_id": "vendor_c_ironclad_power.pdf",
-              "page": 3,
-              "line": 6,
-              "quote": "Ocean shipping, marine insurance, port handling, and US inland transport are entirely for Buyer's account.",
+              "quote": "All equipment is quoted FOB Factory (Pune Works); freight is excluded. Risk of loss transfers to Buyer upon readiness for loading at\nVendor's factory gate. Ocean shipping, marine insurance, port handling, and US inland transport are entirely for Buyer's account.",
               "match": "exact",
               "match_score": 1.0
             }
@@ -1074,7 +1018,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "The pricing table uses both Ex-Works and FOB Factory; the dedicated delivery clause specifies FOB Factory and transfers risk when the goods are ready for loading at the factory gate.",
+          "note": "The pricing table uses both Ex-Works and FOB Factory; the detailed delivery clause specifies FOB Factory and transfers risk when equipment is ready for loading at the factory gate.",
           "dropped_claims": []
         },
         {
@@ -1091,15 +1035,7 @@
               "doc_id": "vendor_c_ironclad_power.pdf",
               "page": 3,
               "line": 18,
-              "quote": "Buyer must arrange pickup within fourteen (14) calendar days of Vendor's Notice of Readiness for Dispatch.",
-              "match": "exact",
-              "match_score": 1.0
-            },
-            {
-              "doc_id": "vendor_c_ironclad_power.pdf",
-              "page": 3,
-              "line": 18,
-              "quote": "Thereafter, factory storage\nand insurance charges shall accrue at one point five percent (1.5%) of the total order value per month (or fraction thereof).",
+              "quote": "Buyer must arrange pickup within fourteen (14) calendar days of Vendor's Notice of Readiness for Dispatch. Thereafter, factory storage\nand insurance charges shall accrue at one point five percent (1.5%) of the total order value per month (or fraction thereof).",
               "match": "exact",
               "match_score": 1.0
             }
@@ -1107,7 +1043,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "Storage and insurance charges start after the pickup window and apply to the total order value for each month or fraction of a month.",
+          "note": "The pickup window starts at the notice of readiness. After it expires, storage and insurance are charged on total order value for each month or fraction of a month.",
           "dropped_claims": []
         },
         {
@@ -1117,22 +1053,14 @@
           "status": "present",
           "params": {
             "fee_pct": 35.0,
-            "schedule_note": "Orders become non-cancellable when engineering starts. If the buyer nevertheless cancels, a minimum fee of 35% of the contract price is due immediately."
+            "schedule_note": "Orders are non-cancellable once engineering starts. If the buyer nevertheless cancels, a minimum fee of 35% of the contract price is due immediately."
           },
           "sources": [
             {
               "doc_id": "vendor_c_ironclad_power.pdf",
               "page": 4,
               "line": 11,
-              "quote": "Orders are non-cancellable once engineering commences.",
-              "match": "exact",
-              "match_score": 1.0
-            },
-            {
-              "doc_id": "vendor_c_ironclad_power.pdf",
-              "page": 4,
-              "line": 11,
-              "quote": "If Buyer nevertheless elects to cancel, a minimum cancellation fee of\nthirty-five percent (35%) of the contract price shall be immediately due.",
+              "quote": "Orders are non-cancellable once engineering commences. If Buyer nevertheless elects to cancel, a minimum cancellation fee of\nthirty-five percent (35%) of the contract price shall be immediately due.",
               "match": "exact",
               "match_score": 1.0
             }
@@ -1140,7 +1068,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "The stated fee is a minimum, not a cap. No pre-engineering fee schedule is stated.",
+          "note": "The stated fee is a minimum, not a cap. No pre-engineering cancellation fee is stated.",
           "dropped_claims": []
         },
         {
@@ -1165,7 +1093,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "The hourly rate applies to engineering and manufacturing labor; the markup applies to materials.",
+          "note": "Rates apply to technical modifications after purchase order acceptance. The markup applies to materials.",
           "dropped_claims": []
         },
         {
@@ -1207,7 +1135,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "The estimate runs to factory dispatch and requires both unconditional written drawing approval and clearance of the advance deposit. It excludes submittal preparation and buyer review.",
+          "note": "The estimate covers manufacturing through factory dispatch, not transit. The clock requires both unconditional written drawing approval and clearance of the advance deposit.",
           "dropped_claims": []
         },
         {
@@ -1224,15 +1152,7 @@
               "doc_id": "vendor_c_ironclad_power.pdf",
               "page": 2,
               "line": 14,
-              "quote": "Site erection, testing, startup, and commissioning are strictly excluded from the base equipment price.",
-              "match": "exact",
-              "match_score": 1.0
-            },
-            {
-              "doc_id": "vendor_c_ironclad_power.pdf",
-              "page": 2,
-              "line": 14,
-              "quote": "If requested by Buyer, Vendor can\ndepute a commissioning specialist on a per-diem basis at $2,800 per day plus round-trip business airfare, visa, lodging, and local\ntransport.",
+              "quote": "Site erection, testing, startup, and commissioning are strictly excluded from the base equipment price. If requested by Buyer, Vendor can\ndepute a commissioning specialist on a per-diem basis at $2,800 per day plus round-trip business airfare, visa, lodging, and local\ntransport.",
               "match": "exact",
               "match_score": 1.0
             },
@@ -1248,13 +1168,13 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "A commissioning specialist is available on request at the daily rate, plus airfare, visa, lodging, and local transport.",
+          "note": "A commissioning specialist is available on request. Airfare, visa, lodging, and local transport are additional to the daily rate.",
           "dropped_claims": []
         }
       ],
       "model": "gpt-6.2-sol",
-      "cost_usd": 0.025272,
-      "latency_s": 23.3,
+      "cost_usd": 0.025302,
+      "latency_s": 22.874,
       "cached": false
     },
     {
@@ -1292,7 +1212,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "The quoted base price excludes applicable state and local sales taxes.",
+          "note": "Applicable state and local sales taxes are excluded.",
           "dropped_claims": []
         },
         {
@@ -1317,7 +1237,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "The validity period runs from the proposal date.",
+          "note": "The offer is valid through the stated expiry date.",
           "dropped_claims": []
         },
         {
@@ -1345,7 +1265,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "Escalation applies to the stated share of the base contract price only if the index increase exceeds the trigger. The cap is measured against the full base contract price.",
+          "note": "Escalation applies only when the index increase exceeds the trigger. The cap is measured against the full base contract price.",
           "dropped_claims": []
         },
         {
@@ -1355,7 +1275,7 @@
           "status": "present",
           "params": {
             "applies": false,
-            "note": "No import tariff pass-through applies."
+            "note": "No import tariff pass-through applies to this quotation."
           },
           "sources": [
             {
@@ -1370,7 +1290,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "The quotation identifies the enclosures and bus assemblies as domestically fabricated.",
+          "note": "The vendor identifies the enclosures and bus assemblies as domestically fabricated.",
           "dropped_claims": []
         },
         {
@@ -1381,7 +1301,7 @@
           "params": {
             "deposit_pct": 20.0,
             "milestones": [
-              "20% deposit upon Purchase Order",
+              "20% deposit upon purchase order",
               "70% upon factory shipment",
               "10% net 30 days after delivery"
             ],
@@ -1400,7 +1320,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "The net payment period applies only to the final installment.",
+          "note": "The net payment period applies only to the final installment and runs from delivery.",
           "dropped_claims": []
         },
         {
@@ -1413,7 +1333,7 @@
           "confidence": 0.8,
           "needs_human": true,
           "critical": true,
-          "note": "The quotation does not address liquidated damages.",
+          "note": "Liquidated damages are not addressed.",
           "dropped_claims": []
         },
         {
@@ -1438,7 +1358,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "The warranty covers defects in material and workmanship and begins at project-site delivery.",
+          "note": "The warranty covers defects in material and workmanship and starts at project-site delivery.",
           "dropped_claims": []
         },
         {
@@ -1471,7 +1391,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "Domestic overland freight to the project site is included. The buyer's electrical contractor handles offloading, rigging, and final anchoring.",
+          "note": "Domestic overland freight is included. The buyer's electrical contractor handles offloading, rigging, and final anchoring.",
           "dropped_claims": []
         },
         {
@@ -1484,7 +1404,7 @@
           "confidence": 0.8,
           "needs_human": false,
           "critical": false,
-          "note": "The quotation does not address storage terms or charges.",
+          "note": "Storage terms are not addressed.",
           "dropped_claims": []
         },
         {
@@ -1494,7 +1414,7 @@
           "status": "present",
           "params": {
             "fee_pct": 15.0,
-            "schedule_note": "Buyer may cancel by written notice. The fee applies to the total order value; no tiered schedule is stated."
+            "schedule_note": "The buyer may cancel by written notice. The fee is based on the total order value; no staged schedule is stated."
           },
           "sources": [
             {
@@ -1509,7 +1429,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "The quotation specifies a single cancellation fee.",
+          "note": "A flat cancellation fee applies to the total order value.",
           "dropped_claims": []
         },
         {
@@ -1534,7 +1454,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "The rates apply to customer-requested changes after submittal approval. The hourly rate is for engineering and fabrication labor; the markup applies to materials.",
+          "note": "The labor rate and material markup apply to customer-requested changes after submittal approval.",
           "dropped_claims": []
         },
         {
@@ -1560,7 +1480,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "The range is for standard production, not transit or site delivery.",
+          "note": "The quoted range is for production, not site delivery.",
           "dropped_claims": []
         },
         {
@@ -1600,13 +1520,13 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "Solstice's on-site startup and commissioning are included in the lump-sum price. No daily rate is stated. The third-party arc-flash study and NETA field acceptance testing are excluded.",
+          "note": "On-site startup and commissioning are included in the lump sum. No daily rate is stated. Third-party arc-flash study and NETA field acceptance testing are excluded.",
           "dropped_claims": []
         }
       ],
       "model": "gpt-6.2-sol",
-      "cost_usd": 0.019172,
-      "latency_s": 17.867,
+      "cost_usd": 0.018872,
+      "latency_s": 16.762,
       "cached": false
     }
   ],
@@ -2322,7 +2242,12 @@
           "lead_time_history.csv (84 historical switchgear orders)"
         ]
       },
-      "unpriced_risks": []
+      "unpriced_risks": [
+        "scope: arc_flash_study",
+        "scope: other:export_packing",
+        "scope: other:federal_excise_taxes",
+        "scope: training"
+      ]
     },
     {
       "bid_id": "vendor_b_kestrel_electrics",
@@ -2974,7 +2899,10 @@
           "lead_time_history.csv (84 historical switchgear orders)"
         ]
       },
-      "unpriced_risks": []
+      "unpriced_risks": [
+        "scope: seismic_anchorage_isolation",
+        "scope: other:export_packing"
+      ]
     },
     {
       "bid_id": "vendor_c_ironclad_power",
@@ -3003,13 +2931,13 @@
             },
             {
               "name": "index",
-              "value": "LME Copper and HRC Steel benchmark indices",
+              "value": "LME Copper and HRC Steel",
               "origin": "document",
               "source": {
                 "doc_id": "vendor_c_ironclad_power.pdf",
                 "page": 3,
                 "line": 11,
-                "quote": "Quoted prices are subject to uncapped commodity price escalation until shipment based on the LME Copper and HRC Steel benchmark\nindices.",
+                "quote": "Quoted prices are subject to uncapped commodity price escalation until shipment based on the LME Copper and HRC Steel benchmark\nindices. Price variation applies to forty-five percent (45%) of the total contract value with zero percent (0%) deadband trigger and no\nupper cap or ceiling whatsoever. Final escalation adjustment shall be invoiced prior to factory release.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -3022,7 +2950,7 @@
                 "doc_id": "vendor_c_ironclad_power.pdf",
                 "page": 3,
                 "line": 11,
-                "quote": "Quoted prices are subject to uncapped commodity price escalation until shipment based on the LME Copper and HRC Steel benchmark\nindices.",
+                "quote": "Quoted prices are subject to uncapped commodity price escalation until shipment based on the LME Copper and HRC Steel benchmark\nindices. Price variation applies to forty-five percent (45%) of the total contract value with zero percent (0%) deadband trigger and no\nupper cap or ceiling whatsoever. Final escalation adjustment shall be invoiced prior to factory release.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -3035,7 +2963,7 @@
                 "doc_id": "vendor_c_ironclad_power.pdf",
                 "page": 3,
                 "line": 11,
-                "quote": "Quoted prices are subject to uncapped commodity price escalation until shipment based on the LME Copper and HRC Steel benchmark\nindices.",
+                "quote": "Quoted prices are subject to uncapped commodity price escalation until shipment based on the LME Copper and HRC Steel benchmark\nindices. Price variation applies to forty-five percent (45%) of the total contract value with zero percent (0%) deadband trigger and no\nupper cap or ceiling whatsoever. Final escalation adjustment shall be invoiced prior to factory release.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -3048,7 +2976,7 @@
                 "doc_id": "vendor_c_ironclad_power.pdf",
                 "page": 3,
                 "line": 11,
-                "quote": "Quoted prices are subject to uncapped commodity price escalation until shipment based on the LME Copper and HRC Steel benchmark\nindices.",
+                "quote": "Quoted prices are subject to uncapped commodity price escalation until shipment based on the LME Copper and HRC Steel benchmark\nindices. Price variation applies to forty-five percent (45%) of the total contract value with zero percent (0%) deadband trigger and no\nupper cap or ceiling whatsoever. Final escalation adjustment shall be invoiced prior to factory release.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -3061,7 +2989,7 @@
                 "doc_id": "vendor_c_ironclad_power.pdf",
                 "page": 3,
                 "line": 11,
-                "quote": "Quoted prices are subject to uncapped commodity price escalation until shipment based on the LME Copper and HRC Steel benchmark\nindices.",
+                "quote": "Quoted prices are subject to uncapped commodity price escalation until shipment based on the LME Copper and HRC Steel benchmark\nindices. Price variation applies to forty-five percent (45%) of the total contract value with zero percent (0%) deadband trigger and no\nupper cap or ceiling whatsoever. Final escalation adjustment shall be invoiced prior to factory release.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -3139,7 +3067,7 @@
                 "doc_id": "vendor_c_ironclad_power.pdf",
                 "page": 2,
                 "line": 11,
-                "quote": "this quotation is valid for thirty (30) calendar days only from the\ndate of issue (expiring December 20, 2026), after which all prices and delivery slots automatically lapse and require formal requotation.",
+                "quote": "Due to prevailing volatility in global commodity and shipping markets, this quotation is valid for thirty (30) calendar days only from the\ndate of issue (expiring December 20, 2026), after which all prices and delivery slots automatically lapse and require formal requotation.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -3220,7 +3148,7 @@
                 "doc_id": "vendor_c_ironclad_power.pdf",
                 "page": 4,
                 "line": 5,
-                "quote": "Delivery schedules are good-faith estimates only and time is not of the essence.",
+                "quote": "Delivery schedules are good-faith estimates only and time is not of the essence. Vendor expressly excludes all liquidated damages, delay\npenalties, back-charges, and consequential or indirect damages of any nature arising from late delivery.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -3258,7 +3186,7 @@
                 "doc_id": "vendor_c_ironclad_power.pdf",
                 "page": 4,
                 "line": 8,
-                "quote": "Vendor warrants the equipment to be free from manufacturing defects for twelve (12) months from shipment (date of factory bill of\nlading).",
+                "quote": "Vendor warrants the equipment to be free from manufacturing defects for twelve (12) months from shipment (date of factory bill of\nlading). Repair or replacement is strictly Ex-Works Pune; field removal and reinstallation labor are excluded.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -3283,7 +3211,7 @@
                 "doc_id": "vendor_c_ironclad_power.pdf",
                 "page": 4,
                 "line": 8,
-                "quote": "Vendor warrants the equipment to be free from manufacturing defects for twelve (12) months from shipment (date of factory bill of\nlading).",
+                "quote": "Vendor warrants the equipment to be free from manufacturing defects for twelve (12) months from shipment (date of factory bill of\nlading). Repair or replacement is strictly Ex-Works Pune; field removal and reinstallation labor are excluded.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -3380,7 +3308,7 @@
                 "doc_id": "vendor_c_ironclad_power.pdf",
                 "page": 3,
                 "line": 18,
-                "quote": "Buyer must arrange pickup within fourteen (14) calendar days of Vendor's Notice of Readiness for Dispatch.",
+                "quote": "Buyer must arrange pickup within fourteen (14) calendar days of Vendor's Notice of Readiness for Dispatch. Thereafter, factory storage\nand insurance charges shall accrue at one point five percent (1.5%) of the total order value per month (or fraction thereof).",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -3393,7 +3321,7 @@
                 "doc_id": "vendor_c_ironclad_power.pdf",
                 "page": 3,
                 "line": 18,
-                "quote": "Buyer must arrange pickup within fourteen (14) calendar days of Vendor's Notice of Readiness for Dispatch.",
+                "quote": "Buyer must arrange pickup within fourteen (14) calendar days of Vendor's Notice of Readiness for Dispatch. Thereafter, factory storage\nand insurance charges shall accrue at one point five percent (1.5%) of the total order value per month (or fraction thereof).",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -3498,7 +3426,7 @@
                 "doc_id": "vendor_c_ironclad_power.pdf",
                 "page": 4,
                 "line": 11,
-                "quote": "Orders are non-cancellable once engineering commences.",
+                "quote": "Orders are non-cancellable once engineering commences. If Buyer nevertheless elects to cancel, a minimum cancellation fee of\nthirty-five percent (35%) of the contract price shall be immediately due.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -3628,7 +3556,7 @@
                 "doc_id": "vendor_c_ironclad_power.pdf",
                 "page": 2,
                 "line": 14,
-                "quote": "Site erection, testing, startup, and commissioning are strictly excluded from the base equipment price.",
+                "quote": "Site erection, testing, startup, and commissioning are strictly excluded from the base equipment price. If requested by Buyer, Vendor can\ndepute a commissioning specialist on a per-diem basis at $2,800 per day plus round-trip business airfare, visa, lodging, and local\ntransport.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -3641,7 +3569,7 @@
                 "doc_id": "vendor_c_ironclad_power.pdf",
                 "page": 2,
                 "line": 14,
-                "quote": "Site erection, testing, startup, and commissioning are strictly excluded from the base equipment price.",
+                "quote": "Site erection, testing, startup, and commissioning are strictly excluded from the base equipment price. If requested by Buyer, Vendor can\ndepute a commissioning specialist on a per-diem basis at $2,800 per day plus round-trip business airfare, visa, lodging, and local\ntransport.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -3730,7 +3658,14 @@
           "lead_time_history.csv (84 historical switchgear orders)"
         ]
       },
-      "unpriced_risks": []
+      "unpriced_risks": [
+        "scope: documentation_om",
+        "scope: arc_flash_study",
+        "scope: controls_bms_integration",
+        "scope: seismic_anchorage_isolation",
+        "scope: other:federal_excise_taxes",
+        "scope: training"
+      ]
     },
     {
       "bid_id": "vendor_d_solstice_grid",
@@ -4267,7 +4202,13 @@
         ]
       },
       "unpriced_risks": [
-        "liquidated_damages: silent (no delay remedy stated)"
+        "liquidated_damages: silent (no delay remedy stated)",
+        "scope: arc_flash_study",
+        "scope: controls_bms_integration",
+        "scope: seismic_anchorage_isolation",
+        "scope: other:export_packing",
+        "scope: other:federal_excise_taxes",
+        "scope: training"
       ]
     }
   ],
@@ -4320,8 +4261,8 @@
       {
         "bid_id": "vendor_a_meridian_switchgear",
         "clause_type": "escalation",
-        "question": "Dear Meridian Power Assemblies LLC, your quotation contains unclear or conflicting language regarding Price Escalation (Ref: vendor_a_meridian_switchgear.pdf, p. 2, line 19 — \"Quoted pricing is based on COMEX Copper and CRU Steel benchmark indices as of the quotation date. Commodity escalation applies to thirty percent (30%) of the...\"). Please provide a single unambiguous written confirmation of this term before award.",
-        "why": "Critical clause 'escalation' is ambiguous and requires written clarification prior to award.",
+        "question": "Dear Meridian Power Assemblies LLC, your quotation includes an uncapped COMEX Copper and CRU Steel escalation clause (Ref: vendor_a_meridian_switchgear.pdf, p. 2, line 19 — \"Quoted pricing is based on COMEX Copper and CRU Steel benchmark indices as of the quotation date. Commodity escalation applies to thirty percent (30%) of the...\"). Please provide either (a) a firm-fixed price option with escalation removed, or (b) a hard maximum escalation cap (e.g., 3%–5% of base price) and explicit material share percentage.",
+        "why": "Uncapped escalation exposes buyer to open-ended commodity price risk through shipment.",
         "source": {
           "doc_id": "vendor_a_meridian_switchgear.pdf",
           "page": 2,
@@ -4334,13 +4275,13 @@
       {
         "bid_id": "vendor_c_ironclad_power",
         "clause_type": "escalation",
-        "question": "Dear Ironclad Switchgear Systems Pvt. Ltd., your quotation includes an uncapped LME Copper and HRC Steel benchmark indices escalation clause (Ref: vendor_c_ironclad_power.pdf, p. 3, line 11 — \"Quoted prices are subject to uncapped commodity price escalation until shipment based on the LME Copper and HRC Steel benchmark indices.\"). Please provide either (a) a firm-fixed price option with escalation removed, or (b) a hard maximum escalation cap (e.g., 3%–5% of base price) and explicit material share percentage.",
+        "question": "Dear Ironclad Switchgear Systems Pvt. Ltd., your quotation includes an uncapped LME Copper and HRC Steel escalation clause (Ref: vendor_c_ironclad_power.pdf, p. 3, line 11 — \"Quoted prices are subject to uncapped commodity price escalation until shipment based on the LME Copper and HRC Steel benchmark indices. Price variation appl...\"). Please provide either (a) a firm-fixed price option with escalation removed, or (b) a hard maximum escalation cap (e.g., 3%–5% of base price) and explicit material share percentage.",
         "why": "Uncapped escalation exposes buyer to open-ended commodity price risk through shipment.",
         "source": {
           "doc_id": "vendor_c_ironclad_power.pdf",
           "page": 3,
           "line": 11,
-          "quote": "Quoted prices are subject to uncapped commodity price escalation until shipment based on the LME Copper and HRC Steel benchmark\nindices.",
+          "quote": "Quoted prices are subject to uncapped commodity price escalation until shipment based on the LME Copper and HRC Steel benchmark\nindices. Price variation applies to forty-five percent (45%) of the total contract value with zero percent (0%) deadband trigger and no\nupper cap or ceiling whatsoever. Final escalation adjustment shall be invoiced prior to factory release.",
           "match": "exact",
           "match_score": 1.0
         }
@@ -4348,13 +4289,13 @@
       {
         "bid_id": "vendor_c_ironclad_power",
         "clause_type": "liquidated_damages",
-        "question": "Dear Ironclad Switchgear Systems Pvt. Ltd., your quotation explicitly excludes liquidated damages (Ref: vendor_c_ironclad_power.pdf, p. 4, line 5 — \"Delivery schedules are good-faith estimates only and time is not of the essence.\"). Given project schedule sensitivity, please confirm whether you will accept liquidated damages at 0.5% per week capped at 10% (or provide your best counterproposal and associated price impact).",
+        "question": "Dear Ironclad Switchgear Systems Pvt. Ltd., your quotation explicitly excludes liquidated damages (Ref: vendor_c_ironclad_power.pdf, p. 4, line 5 — \"Delivery schedules are good-faith estimates only and time is not of the essence. Vendor expressly excludes all liquidated damages, delay penalties, back-char...\"). Given project schedule sensitivity, please confirm whether you will accept liquidated damages at 0.5% per week capped at 10% (or provide your best counterproposal and associated price impact).",
         "why": "Liquidated damages are excluded, leaving the buyer uncompensated for delivery delays.",
         "source": {
           "doc_id": "vendor_c_ironclad_power.pdf",
           "page": 4,
           "line": 5,
-          "quote": "Delivery schedules are good-faith estimates only and time is not of the essence.",
+          "quote": "Delivery schedules are good-faith estimates only and time is not of the essence. Vendor expressly excludes all liquidated damages, delay\npenalties, back-charges, and consequential or indirect damages of any nature arising from late delivery.",
           "match": "exact",
           "match_score": 1.0
         }
@@ -4368,19 +4309,3316 @@
       }
     ],
     "needs_human": [
-      "vendor_a_meridian_switchgear:escalation (ambiguous, conf=0.50)",
       "vendor_d_solstice_grid:liquidated_damages (silent, conf=0.80)"
     ]
   },
   "run": {
     "model": "gpt-6.2-sol",
-    "cost_usd": 0.09288,
-    "latency_s": 24.778,
-    "llm_latency_s": 86.039,
-    "started_at": "2026-12-06T14:52:02.032630+00:00",
-    "finished_at": "2026-12-06T14:52:26.810026+00:00",
+    "cost_usd": 0.184236,
+    "terms_cost_usd": 0.09372,
+    "scope_cost_usd": 0.090516,
+    "latency_s": 25.4,
+    "llm_latency_s": 165.402,
+    "scope_llm_latency_s": 80.131,
+    "started_at": "2026-12-06T15:21:14.818211+00:00",
+    "finished_at": "2026-12-06T15:21:40.217791+00:00",
     "bids_total": 4,
     "bids_cached": 0,
+    "scope_bids_cached": 0,
     "offline": false
-  }
+  },
+  "scope": {
+    "package_id": "SWGR-480V",
+    "categories": [
+      "customs_duties",
+      "factory_testing",
+      "freight_delivery",
+      "startup_commissioning",
+      "documentation_om",
+      "field_testing_neta",
+      "installation_anchoring",
+      "insurance_transit",
+      "offloading_rigging",
+      "arc_flash_study",
+      "controls_bms_integration",
+      "housekeeping_pads",
+      "interconnect_cabling",
+      "permits_fees",
+      "seismic_anchorage_isolation",
+      "spare_parts",
+      "other:export_packing",
+      "other:federal_excise_taxes",
+      "sales_tax",
+      "special_tools",
+      "training"
+    ],
+    "matrix": {
+      "customs_duties": [
+        {
+          "bid_id": "vendor_a_meridian_switchgear",
+          "status": "qualified",
+          "item": {
+            "category": "customs_duties",
+            "label": "Customs duties and import tariffs",
+            "status": "qualified",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "vendor_a_meridian_switchgear.pdf",
+                "page": 3,
+                "line": 8,
+                "quote": "Quoted pricing reflects customs duties and tariffs in effect on the quotation date. Buyer shall reimburse Seller at actual\ndocumented cost for any newly enacted or increased import tariffs, countervailing duties, or border taxes imposed on\nimported sub-components after the quotation date.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "Quotation-date duties and tariffs are included. The buyer reimburses actual documented costs for new or increased import tariffs, countervailing duties, or border taxes on imported sub-components."
+          }
+        },
+        {
+          "bid_id": "vendor_b_kestrel_electrics",
+          "status": "included",
+          "item": {
+            "category": "customs_duties",
+            "label": "Customs duties and import tariffs",
+            "status": "included",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "vendor_b_kestrel_electrics.pdf",
+                "page": 2,
+                "line": 16,
+                "quote": "All applicable customs duties, import tariffs, and federal excise taxes are included in the quoted price. No tariff pass-through\nor duty surcharge applies to this contract.",
+                "match": "exact",
+                "match_score": 1.0
+              },
+              {
+                "doc_id": "vendor_b_kestrel_electrics.pdf",
+                "page": 2,
+                "line": 19,
+                "quote": "Equipment is quoted DDP (Delivered Duty Paid) Project Alpha Jobsite, with dedicated air-ride freight and full replacement\ntransit insurance included.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "No tariff pass-through or duty surcharge applies."
+          }
+        },
+        {
+          "bid_id": "vendor_c_ironclad_power",
+          "status": "by_others",
+          "item": {
+            "category": "customs_duties",
+            "label": "Customs clearance, import duties, tariffs, levies, and brokerage",
+            "status": "by_others",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "vendor_c_ironclad_power.pdf",
+                "page": 1,
+                "line": 20,
+                "quote": "exclusive of ocean/inland freight,\ncustoms clearance, site commissioning, and metal price variations per Page 3.",
+                "match": "exact",
+                "match_score": 1.0
+              },
+              {
+                "doc_id": "vendor_c_ironclad_power.pdf",
+                "page": 3,
+                "line": 15,
+                "quote": "All US import tariffs, Section 301/232 duties, anti-dumping levies, and customs brokerage fees—whether currently enacted or introduced\nafter quotation date—shall be passed through to and paid by Buyer.",
+                "match": "exact",
+                "match_score": 1.0
+              },
+              {
+                "doc_id": "vendor_c_ironclad_power.pdf",
+                "page": 4,
+                "line": 17,
+                "quote": "Freight, marine insurance, import customs duties, and drayage are excluded.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "Customs clearance is outside the base price. Buyer pays the listed import charges, including those introduced after the quotation date."
+          }
+        },
+        {
+          "bid_id": "vendor_d_solstice_grid",
+          "status": "excluded",
+          "item": {
+            "category": "customs_duties",
+            "label": "Import tariff pass-through",
+            "status": "excluded",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "vendor_d_solstice_grid.pdf",
+                "page": 2,
+                "line": 18,
+                "quote": "All SG-480X enclosures and bus assemblies are domestically fabricated; no import tariff pass-through applies to this\nquotation.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "The quote states that no import tariff pass-through applies; it does not separately address customs clearance or brokerage."
+          }
+        }
+      ],
+      "factory_testing": [
+        {
+          "bid_id": "vendor_a_meridian_switchgear",
+          "status": "included",
+          "item": {
+            "category": "factory_testing",
+            "label": "Factory acceptance and witness testing",
+            "status": "included",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "vendor_a_meridian_switchgear.pdf",
+                "page": 1,
+                "line": 9,
+                "quote": "Meridian Power Assemblies LLC (\"Seller\") is pleased to submit this formal quotation for the design, manufacture, factory\nacceptance testing, and delivery of our QX-480 Series low-voltage metal-enclosed drawout switchgear lineups for Project\nAlpha (synthetic data center).",
+                "match": "exact",
+                "match_score": 1.0
+              },
+              {
+                "doc_id": "vendor_a_meridian_switchgear.pdf",
+                "page": 1,
+                "line": 19,
+                "quote": "03 Factory Witness Testing, Submittal Drawings, and O&M; Documentation 1 Lot $55,000",
+                "match": "exact",
+                "match_score": 1.0
+              },
+              {
+                "doc_id": "vendor_a_meridian_switchgear.pdf",
+                "page": 3,
+                "line": 25,
+                "quote": "Overtime or weekend factory witness testing is excluded unless authorized via written change order.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "Factory witness testing and documentation share a $55,000 lot with no separate pricing. Overtime or weekend witness testing requires a written change order."
+          }
+        },
+        {
+          "bid_id": "vendor_b_kestrel_electrics",
+          "status": "included",
+          "item": {
+            "category": "factory_testing",
+            "label": "Factory witness testing",
+            "status": "included",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "vendor_b_kestrel_electrics.pdf",
+                "page": 1,
+                "line": 15,
+                "quote": "3 Submittals, Short-Circuit Coordination Study & Factory Witness Test 1 Lot $52,000",
+                "match": "exact",
+                "match_score": 1.0
+              },
+              {
+                "doc_id": "vendor_b_kestrel_electrics.pdf",
+                "page": 1,
+                "line": 18,
+                "quote": "Lump-Sum Base Price: $1,680,000 USD (One Million Six Hundred Eighty Thousand US Dollars), inclusive of freight, factory\nwitness testing, and on-site startup and commissioning.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "Witness testing is bundled with submittals and the short-circuit coordination study in the $52,000 lot, with no separate testing price."
+          }
+        },
+        {
+          "bid_id": "vendor_c_ironclad_power",
+          "status": "included",
+          "item": {
+            "category": "factory_testing",
+            "label": "Routine factory testing",
+            "status": "included",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "vendor_c_ironclad_power.pdf",
+                "page": 1,
+                "line": 16,
+                "quote": "3 Standard Routine Factory Tests & Export Seaworthy Packing 1 Lot $60,000",
+                "match": "exact",
+                "match_score": 1.0
+              },
+              {
+                "doc_id": "vendor_c_ironclad_power.pdf",
+                "page": 2,
+                "line": 5,
+                "quote": "Routine factory tests will be conducted at our Pune works prior to crating.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "The $60,000 base-price line combines routine factory testing and export packing. No separate testing price is stated."
+          }
+        },
+        {
+          "bid_id": "vendor_d_solstice_grid",
+          "status": "included",
+          "item": {
+            "category": "factory_testing",
+            "label": "Factory acceptance testing",
+            "status": "included",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "vendor_d_solstice_grid.pdf",
+                "page": 1,
+                "line": 15,
+                "quote": "C Engineering Submittals & Factory Acceptance Testing 1 Lot $60,000",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "Factory acceptance testing and engineering submittals share a $60,000 base-price lot with no separate prices."
+          }
+        }
+      ],
+      "freight_delivery": [
+        {
+          "bid_id": "vendor_a_meridian_switchgear",
+          "status": "included",
+          "item": {
+            "category": "freight_delivery",
+            "label": "Standard flatbed freight to the jobsite",
+            "status": "included",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "vendor_a_meridian_switchgear.pdf",
+                "page": 2,
+                "line": 12,
+                "quote": "Equipment shall be delivered FOB Destination (Project Alpha jobsite), with standard flatbed freight and transit insurance\nincluded in the quoted base price.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "FOB Destination at the Project Alpha jobsite; site offloading and rigging are the buyer's responsibility."
+          }
+        },
+        {
+          "bid_id": "vendor_b_kestrel_electrics",
+          "status": "included",
+          "item": {
+            "category": "freight_delivery",
+            "label": "Dedicated air-ride freight to the jobsite",
+            "status": "included",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "vendor_b_kestrel_electrics.pdf",
+                "page": 1,
+                "line": 18,
+                "quote": "Lump-Sum Base Price: $1,680,000 USD (One Million Six Hundred Eighty Thousand US Dollars), inclusive of freight, factory\nwitness testing, and on-site startup and commissioning.",
+                "match": "exact",
+                "match_score": 1.0
+              },
+              {
+                "doc_id": "vendor_b_kestrel_electrics.pdf",
+                "page": 2,
+                "line": 19,
+                "quote": "Equipment is quoted DDP (Delivered Duty Paid) Project Alpha Jobsite, with dedicated air-ride freight and full replacement\ntransit insurance included.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "Delivery is DDP to the Project Alpha jobsite. The site offloading crane is by Buyer."
+          }
+        },
+        {
+          "bid_id": "vendor_c_ironclad_power",
+          "status": "by_others",
+          "item": {
+            "category": "freight_delivery",
+            "label": "Factory pickup, ocean freight, port handling, drayage, and inland transport",
+            "status": "by_others",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "vendor_c_ironclad_power.pdf",
+                "page": 1,
+                "line": 20,
+                "quote": "exclusive of ocean/inland freight",
+                "match": "exact",
+                "match_score": 1.0
+              },
+              {
+                "doc_id": "vendor_c_ironclad_power.pdf",
+                "page": 3,
+                "line": 5,
+                "quote": "All equipment is quoted FOB Factory (Pune Works); freight is excluded. Risk of loss transfers to Buyer upon readiness for loading at\nVendor's factory gate. Ocean shipping, marine insurance, port handling, and US inland transport are entirely for Buyer's account.",
+                "match": "exact",
+                "match_score": 1.0
+              },
+              {
+                "doc_id": "vendor_c_ironclad_power.pdf",
+                "page": 3,
+                "line": 18,
+                "quote": "Buyer must arrange pickup within fourteen (14) calendar days of Vendor's Notice of Readiness for Dispatch.",
+                "match": "exact",
+                "match_score": 1.0
+              },
+              {
+                "doc_id": "vendor_c_ironclad_power.pdf",
+                "page": 4,
+                "line": 17,
+                "quote": "Freight, marine insurance, import customs duties, and drayage are excluded.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "Buyer arranges factory pickup and bears onward freight and port handling costs. The quote states that risk transfers when the equipment is ready for loading at the Pune factory gate."
+          }
+        },
+        {
+          "bid_id": "vendor_d_solstice_grid",
+          "status": "included",
+          "item": {
+            "category": "freight_delivery",
+            "label": "Domestic overland freight to project site",
+            "status": "included",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "vendor_d_solstice_grid.pdf",
+                "page": 2,
+                "line": 9,
+                "quote": "Pricing is FOB Destination (Project Alpha site) with domestic overland freight included.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "Delivery is quoted FOB Destination at the Project Alpha site."
+          }
+        }
+      ],
+      "startup_commissioning": [
+        {
+          "bid_id": "vendor_a_meridian_switchgear",
+          "status": "included",
+          "item": {
+            "category": "startup_commissioning",
+            "label": "On-site startup, functional testing, and commissioning support",
+            "status": "included",
+            "price": 75000.0,
+            "price_basis": "itemized lot",
+            "sources": [
+              {
+                "doc_id": "vendor_a_meridian_switchgear.pdf",
+                "page": 1,
+                "line": 20,
+                "quote": "04 On-Site Startup, Functional Testing, and Commissioning Support (Included) 1 Lot $75,000",
+                "match": "exact",
+                "match_score": 1.0
+              },
+              {
+                "doc_id": "vendor_a_meridian_switchgear.pdf",
+                "page": 1,
+                "line": 27,
+                "quote": "Field startup and commissioning services by a certified Meridian field\nengineer are included in the base price above.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "Includes on-site functional checks by Meridian; third-party NETA acceptance testing is separately excluded."
+          }
+        },
+        {
+          "bid_id": "vendor_b_kestrel_electrics",
+          "status": "qualified",
+          "item": {
+            "category": "startup_commissioning",
+            "label": "Factory-authorized on-site startup and commissioning",
+            "status": "qualified",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "vendor_b_kestrel_electrics.pdf",
+                "page": 1,
+                "line": 16,
+                "quote": "4 Field Startup, Commissioning & Operator Training (Included) 1 Lot $68,000",
+                "match": "exact",
+                "match_score": 1.0
+              },
+              {
+                "doc_id": "vendor_b_kestrel_electrics.pdf",
+                "page": 1,
+                "line": 18,
+                "quote": "Lump-Sum Base Price: $1,680,000 USD (One Million Six Hundred Eighty Thousand US Dollars), inclusive of freight, factory\nwitness testing, and on-site startup and commissioning.",
+                "match": "exact",
+                "match_score": 1.0
+              },
+              {
+                "doc_id": "vendor_b_kestrel_electrics.pdf",
+                "page": 1,
+                "line": 22,
+                "quote": "Full factory-authorized startup\nand commissioning (up to ten (10) engineer-days on site) is included in the base contract price.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "Base coverage is capped at 10 on-site engineer-days. The $68,000 lot includes operator training, with no separate price for startup and commissioning."
+          }
+        },
+        {
+          "bid_id": "vendor_c_ironclad_power",
+          "status": "excluded",
+          "item": {
+            "category": "startup_commissioning",
+            "label": "Site startup and commissioning",
+            "status": "excluded",
+            "price": 2800.0,
+            "price_basis": "per day",
+            "sources": [
+              {
+                "doc_id": "vendor_c_ironclad_power.pdf",
+                "page": 1,
+                "line": 21,
+                "quote": "customs clearance, site commissioning, and metal price variations per Page 3.",
+                "match": "exact",
+                "match_score": 1.0
+              },
+              {
+                "doc_id": "vendor_c_ironclad_power.pdf",
+                "page": 2,
+                "line": 13,
+                "quote": "2.3 Startup & Commissioning Services (Excluded)",
+                "match": "exact",
+                "match_score": 1.0
+              },
+              {
+                "doc_id": "vendor_c_ironclad_power.pdf",
+                "page": 2,
+                "line": 14,
+                "quote": "Site erection, testing, startup, and commissioning are strictly excluded from the base equipment price. If requested by Buyer, Vendor can\ndepute a commissioning specialist on a per-diem basis at $2,800 per day plus round-trip business airfare, visa, lodging, and local\ntransport.",
+                "match": "exact",
+                "match_score": 1.0
+              },
+              {
+                "doc_id": "vendor_c_ironclad_power.pdf",
+                "page": 4,
+                "line": 18,
+                "quote": "On-site commissioning, NETA testing, and field supervision are excluded.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "Startup and commissioning are outside the base scope. A commissioning specialist is available on request at the stated daily rate, plus round-trip business airfare, visa, lodging, and local transport."
+          }
+        },
+        {
+          "bid_id": "vendor_d_solstice_grid",
+          "status": "included",
+          "item": {
+            "category": "startup_commissioning",
+            "label": "On-site startup and commissioning",
+            "status": "included",
+            "price": 75000.0,
+            "price_basis": "itemized lot",
+            "sources": [
+              {
+                "doc_id": "vendor_d_solstice_grid.pdf",
+                "page": 1,
+                "line": 16,
+                "quote": "D On-Site Startup & Commissioning Package (Included) 1 Lot $75,000",
+                "match": "exact",
+                "match_score": 1.0
+              },
+              {
+                "doc_id": "vendor_d_solstice_grid.pdf",
+                "page": 1,
+                "line": 21,
+                "quote": "Startup and commissioning by Solstice field\nservice technicians is included in the lump-sum price.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "Solstice field service technicians perform the work; the itemized lot is part of the base price."
+          }
+        }
+      ],
+      "documentation_om": [
+        {
+          "bid_id": "vendor_a_meridian_switchgear",
+          "status": "included",
+          "item": {
+            "category": "documentation_om",
+            "label": "Submittal drawings and O&M documentation",
+            "status": "included",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "vendor_a_meridian_switchgear.pdf",
+                "page": 1,
+                "line": 19,
+                "quote": "03 Factory Witness Testing, Submittal Drawings, and O&M; Documentation 1 Lot $55,000",
+                "match": "exact",
+                "match_score": 1.0
+              },
+              {
+                "doc_id": "vendor_a_meridian_switchgear.pdf",
+                "page": 2,
+                "line": 10,
+                "quote": "Submittal drawings will be issued within four (4) weeks ARO.",
+                "match": "exact",
+                "match_score": 1.0
+              },
+              {
+                "doc_id": "vendor_a_meridian_switchgear.pdf",
+                "page": 3,
+                "line": 27,
+                "quote": "Footnote 1: All submittals are provided in electronic PDF and AutoCAD format; hardcopy binders upon request.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "Documentation shares a $55,000 lot with factory witness testing, with no separate pricing. Submittal drawings are due within four weeks ARO; hardcopy binders are available on request."
+          }
+        },
+        {
+          "bid_id": "vendor_b_kestrel_electrics",
+          "status": "included",
+          "item": {
+            "category": "documentation_om",
+            "label": "Submittals",
+            "status": "included",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "vendor_b_kestrel_electrics.pdf",
+                "page": 1,
+                "line": 15,
+                "quote": "3 Submittals, Short-Circuit Coordination Study & Factory Witness Test 1 Lot $52,000",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "Submittals are bundled with the study and factory witness testing in the $52,000 lot, with no separate submittal price."
+          }
+        },
+        {
+          "bid_id": "vendor_c_ironclad_power",
+          "status": "not_mentioned",
+          "item": null
+        },
+        {
+          "bid_id": "vendor_d_solstice_grid",
+          "status": "included",
+          "item": {
+            "category": "documentation_om",
+            "label": "Engineering submittals",
+            "status": "included",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "vendor_d_solstice_grid.pdf",
+                "page": 1,
+                "line": 15,
+                "quote": "C Engineering Submittals & Factory Acceptance Testing 1 Lot $60,000",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "Engineering submittals and factory acceptance testing share a $60,000 base-price lot with no separate prices."
+          }
+        }
+      ],
+      "field_testing_neta": [
+        {
+          "bid_id": "vendor_a_meridian_switchgear",
+          "status": "excluded",
+          "item": {
+            "category": "field_testing_neta",
+            "label": "Third-party NETA acceptance testing",
+            "status": "excluded",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "vendor_a_meridian_switchgear.pdf",
+                "page": 3,
+                "line": 24,
+                "quote": "Third-party NETA acceptance testing and utility interconnect fees are excluded.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "The exclusion applies to third-party NETA testing, not to the functional testing included with Meridian's startup services."
+          }
+        },
+        {
+          "bid_id": "vendor_b_kestrel_electrics",
+          "status": "not_mentioned",
+          "item": null
+        },
+        {
+          "bid_id": "vendor_c_ironclad_power",
+          "status": "excluded",
+          "item": {
+            "category": "field_testing_neta",
+            "label": "Site testing and NETA testing",
+            "status": "excluded",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "vendor_c_ironclad_power.pdf",
+                "page": 2,
+                "line": 14,
+                "quote": "Site erection, testing, startup, and commissioning are strictly excluded from the base equipment price.",
+                "match": "exact",
+                "match_score": 1.0
+              },
+              {
+                "doc_id": "vendor_c_ironclad_power.pdf",
+                "page": 4,
+                "line": 18,
+                "quote": "On-site commissioning, NETA testing, and field supervision are excluded.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "Routine factory testing does not cover site or NETA testing."
+          }
+        },
+        {
+          "bid_id": "vendor_d_solstice_grid",
+          "status": "excluded",
+          "item": {
+            "category": "field_testing_neta",
+            "label": "NETA field acceptance testing",
+            "status": "excluded",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "vendor_d_solstice_grid.pdf",
+                "page": 3,
+                "line": 15,
+                "quote": "Third-party arc-flash study and NETA field acceptance testing are excluded.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "The included startup and commissioning package does not include NETA field acceptance testing."
+          }
+        }
+      ],
+      "installation_anchoring": [
+        {
+          "bid_id": "vendor_a_meridian_switchgear",
+          "status": "excluded",
+          "item": {
+            "category": "installation_anchoring",
+            "label": "Anchor bolts",
+            "status": "excluded",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "vendor_a_meridian_switchgear.pdf",
+                "page": 3,
+                "line": 23,
+                "quote": "Concrete housekeeping pads, anchor bolts, and inter-section power cabling are excluded.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "The stated exclusion is for anchor bolts; the quote does not expressly address installation labor."
+          }
+        },
+        {
+          "bid_id": "vendor_b_kestrel_electrics",
+          "status": "not_mentioned",
+          "item": null
+        },
+        {
+          "bid_id": "vendor_c_ironclad_power",
+          "status": "excluded",
+          "item": {
+            "category": "installation_anchoring",
+            "label": "Site erection, field supervision, and field removal or reinstallation labor",
+            "status": "excluded",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "vendor_c_ironclad_power.pdf",
+                "page": 2,
+                "line": 14,
+                "quote": "Site erection, testing, startup, and commissioning are strictly excluded from the base equipment price.",
+                "match": "exact",
+                "match_score": 1.0
+              },
+              {
+                "doc_id": "vendor_c_ironclad_power.pdf",
+                "page": 4,
+                "line": 18,
+                "quote": "On-site commissioning, NETA testing, and field supervision are excluded.",
+                "match": "exact",
+                "match_score": 1.0
+              },
+              {
+                "doc_id": "vendor_c_ironclad_power.pdf",
+                "page": 4,
+                "line": 9,
+                "quote": "Repair or replacement is strictly Ex-Works Pune; field removal and reinstallation labor are excluded.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "Site erection and field supervision are excluded. Field removal and reinstallation labor are also excluded for warranty repairs or replacements."
+          }
+        },
+        {
+          "bid_id": "vendor_d_solstice_grid",
+          "status": "by_others",
+          "item": {
+            "category": "installation_anchoring",
+            "label": "Final anchoring to concrete pads",
+            "status": "by_others",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "vendor_d_solstice_grid.pdf",
+                "page": 3,
+                "line": 14,
+                "quote": "Offloading, rigging, and final anchoring to concrete pads are by Buyer's electrical contractor.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "Final anchoring is assigned to the buyer's electrical contractor. The quote does not assign supply of the concrete pads."
+          }
+        }
+      ],
+      "insurance_transit": [
+        {
+          "bid_id": "vendor_a_meridian_switchgear",
+          "status": "included",
+          "item": {
+            "category": "insurance_transit",
+            "label": "Transit insurance",
+            "status": "included",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "vendor_a_meridian_switchgear.pdf",
+                "page": 2,
+                "line": 12,
+                "quote": "Equipment shall be delivered FOB Destination (Project Alpha jobsite), with standard flatbed freight and transit insurance\nincluded in the quoted base price.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "Transit insurance is included in the base price with jobsite delivery."
+          }
+        },
+        {
+          "bid_id": "vendor_b_kestrel_electrics",
+          "status": "included",
+          "item": {
+            "category": "insurance_transit",
+            "label": "Full replacement transit insurance",
+            "status": "included",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "vendor_b_kestrel_electrics.pdf",
+                "page": 2,
+                "line": 19,
+                "quote": "Equipment is quoted DDP (Delivered Duty Paid) Project Alpha Jobsite, with dedicated air-ride freight and full replacement\ntransit insurance included.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "Included with jobsite delivery at no separately stated price."
+          }
+        },
+        {
+          "bid_id": "vendor_c_ironclad_power",
+          "status": "by_others",
+          "item": {
+            "category": "insurance_transit",
+            "label": "Marine transit insurance",
+            "status": "by_others",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "vendor_c_ironclad_power.pdf",
+                "page": 3,
+                "line": 6,
+                "quote": "Ocean shipping, marine insurance, port handling, and US inland transport are entirely for Buyer's account.",
+                "match": "exact",
+                "match_score": 1.0
+              },
+              {
+                "doc_id": "vendor_c_ironclad_power.pdf",
+                "page": 4,
+                "line": 17,
+                "quote": "Freight, marine insurance, import customs duties, and drayage are excluded.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "Marine transit insurance is for Buyer's account and excluded from the base price."
+          }
+        },
+        {
+          "bid_id": "vendor_d_solstice_grid",
+          "status": "not_mentioned",
+          "item": null
+        }
+      ],
+      "offloading_rigging": [
+        {
+          "bid_id": "vendor_a_meridian_switchgear",
+          "status": "by_others",
+          "item": {
+            "category": "offloading_rigging",
+            "label": "Jobsite offloading and rigging",
+            "status": "by_others",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "vendor_a_meridian_switchgear.pdf",
+                "page": 2,
+                "line": 13,
+                "quote": "Offloading and rigging at site remain Buyer's responsibility.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "Assigned to the buyer."
+          }
+        },
+        {
+          "bid_id": "vendor_b_kestrel_electrics",
+          "status": "by_others",
+          "item": {
+            "category": "offloading_rigging",
+            "label": "Site offloading crane",
+            "status": "by_others",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "vendor_b_kestrel_electrics.pdf",
+                "page": 3,
+                "line": 20,
+                "quote": "Site offloading crane, housekeeping pads, and external conduit/cable terminations are by Buyer.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "The Buyer provides the site offloading crane."
+          }
+        },
+        {
+          "bid_id": "vendor_c_ironclad_power",
+          "status": "not_mentioned",
+          "item": null
+        },
+        {
+          "bid_id": "vendor_d_solstice_grid",
+          "status": "by_others",
+          "item": {
+            "category": "offloading_rigging",
+            "label": "Offloading and rigging",
+            "status": "by_others",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "vendor_d_solstice_grid.pdf",
+                "page": 3,
+                "line": 14,
+                "quote": "Offloading, rigging, and final anchoring to concrete pads are by Buyer's electrical contractor.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "Assigned to the buyer's electrical contractor."
+          }
+        }
+      ],
+      "arc_flash_study": [
+        {
+          "bid_id": "vendor_a_meridian_switchgear",
+          "status": "not_mentioned",
+          "item": null
+        },
+        {
+          "bid_id": "vendor_b_kestrel_electrics",
+          "status": "included",
+          "item": {
+            "category": "arc_flash_study",
+            "label": "Short-circuit coordination study",
+            "status": "included",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "vendor_b_kestrel_electrics.pdf",
+                "page": 1,
+                "line": 15,
+                "quote": "3 Submittals, Short-Circuit Coordination Study & Factory Witness Test 1 Lot $52,000",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "The study is bundled with submittals and factory witness testing in the $52,000 lot, with no separate study price. An arc-flash hazard study is not expressly stated."
+          }
+        },
+        {
+          "bid_id": "vendor_c_ironclad_power",
+          "status": "not_mentioned",
+          "item": null
+        },
+        {
+          "bid_id": "vendor_d_solstice_grid",
+          "status": "excluded",
+          "item": {
+            "category": "arc_flash_study",
+            "label": "Third-party arc-flash study",
+            "status": "excluded",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "vendor_d_solstice_grid.pdf",
+                "page": 3,
+                "line": 15,
+                "quote": "Third-party arc-flash study and NETA field acceptance testing are excluded.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": ""
+          }
+        }
+      ],
+      "controls_bms_integration": [
+        {
+          "bid_id": "vendor_a_meridian_switchgear",
+          "status": "included",
+          "item": {
+            "category": "controls_bms_integration",
+            "label": "Modbus TCP metering interfaces",
+            "status": "included",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "vendor_a_meridian_switchgear.pdf",
+                "page": 1,
+                "line": 25,
+                "quote": "All QX-480 Series switchgear assemblies are UL 1558 listed, rated 480V AC, 3-phase, 4-wire, 60 Hz, with silver-plated\nelectrolytic copper main busbars, NEMA 1 indoor enclosures, insulated-case drawout circuit breakers with microprocessor\ntrip units, and Modbus TCP metering interfaces.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "The quote includes the metering interfaces; it does not state that external BMS or SCADA integration is included."
+          }
+        },
+        {
+          "bid_id": "vendor_b_kestrel_electrics",
+          "status": "included",
+          "item": {
+            "category": "controls_bms_integration",
+            "label": "Native BACnet/Modbus telemetry",
+            "status": "included",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "vendor_b_kestrel_electrics.pdf",
+                "page": 1,
+                "line": 21,
+                "quote": "The KE-4800 ProLine assembly is UL 1558 / ANSI C37.20.1 certified, featuring tin-plated copper busbars, front-accessible\ndrawout air circuit breakers, optical arc-flash relays, and native BACnet/Modbus telemetry.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "Native telemetry is included; field integration or programming is not expressly stated."
+          }
+        },
+        {
+          "bid_id": "vendor_c_ironclad_power",
+          "status": "not_mentioned",
+          "item": null
+        },
+        {
+          "bid_id": "vendor_d_solstice_grid",
+          "status": "not_mentioned",
+          "item": null
+        }
+      ],
+      "housekeeping_pads": [
+        {
+          "bid_id": "vendor_a_meridian_switchgear",
+          "status": "excluded",
+          "item": {
+            "category": "housekeeping_pads",
+            "label": "Concrete housekeeping pads",
+            "status": "excluded",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "vendor_a_meridian_switchgear.pdf",
+                "page": 3,
+                "line": 23,
+                "quote": "Concrete housekeeping pads, anchor bolts, and inter-section power cabling are excluded.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "The seller does not furnish concrete housekeeping pads."
+          }
+        },
+        {
+          "bid_id": "vendor_b_kestrel_electrics",
+          "status": "by_others",
+          "item": {
+            "category": "housekeeping_pads",
+            "label": "Housekeeping pads",
+            "status": "by_others",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "vendor_b_kestrel_electrics.pdf",
+                "page": 3,
+                "line": 20,
+                "quote": "Site offloading crane, housekeeping pads, and external conduit/cable terminations are by Buyer.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "The Buyer provides the housekeeping pads."
+          }
+        },
+        {
+          "bid_id": "vendor_c_ironclad_power",
+          "status": "not_mentioned",
+          "item": null
+        },
+        {
+          "bid_id": "vendor_d_solstice_grid",
+          "status": "not_mentioned",
+          "item": null
+        }
+      ],
+      "interconnect_cabling": [
+        {
+          "bid_id": "vendor_a_meridian_switchgear",
+          "status": "excluded",
+          "item": {
+            "category": "interconnect_cabling",
+            "label": "Inter-section power cabling",
+            "status": "excluded",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "vendor_a_meridian_switchgear.pdf",
+                "page": 3,
+                "line": 23,
+                "quote": "Concrete housekeeping pads, anchor bolts, and inter-section power cabling are excluded.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "The stated exclusion is for power cabling between switchgear sections."
+          }
+        },
+        {
+          "bid_id": "vendor_b_kestrel_electrics",
+          "status": "by_others",
+          "item": {
+            "category": "interconnect_cabling",
+            "label": "External conduit/cable terminations",
+            "status": "by_others",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "vendor_b_kestrel_electrics.pdf",
+                "page": 3,
+                "line": 20,
+                "quote": "Site offloading crane, housekeeping pads, and external conduit/cable terminations are by Buyer.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "The Buyer is responsible for the stated external conduit/cable terminations."
+          }
+        },
+        {
+          "bid_id": "vendor_c_ironclad_power",
+          "status": "not_mentioned",
+          "item": null
+        },
+        {
+          "bid_id": "vendor_d_solstice_grid",
+          "status": "not_mentioned",
+          "item": null
+        }
+      ],
+      "permits_fees": [
+        {
+          "bid_id": "vendor_a_meridian_switchgear",
+          "status": "excluded",
+          "item": {
+            "category": "permits_fees",
+            "label": "Utility interconnect fees",
+            "status": "excluded",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "vendor_a_meridian_switchgear.pdf",
+                "page": 3,
+                "line": 24,
+                "quote": "Third-party NETA acceptance testing and utility interconnect fees are excluded.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "The stated fee exclusion is for utility interconnection."
+          }
+        },
+        {
+          "bid_id": "vendor_b_kestrel_electrics",
+          "status": "excluded",
+          "item": {
+            "category": "permits_fees",
+            "label": "Local electrical permits and utility inspection fees",
+            "status": "excluded",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "vendor_b_kestrel_electrics.pdf",
+                "page": 3,
+                "line": 21,
+                "quote": "Local electrical permits and utility inspection fees are excluded.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "Both are excluded; the quote does not assign responsibility for them."
+          }
+        },
+        {
+          "bid_id": "vendor_c_ironclad_power",
+          "status": "not_mentioned",
+          "item": null
+        },
+        {
+          "bid_id": "vendor_d_solstice_grid",
+          "status": "not_mentioned",
+          "item": null
+        }
+      ],
+      "seismic_anchorage_isolation": [
+        {
+          "bid_id": "vendor_a_meridian_switchgear",
+          "status": "included",
+          "item": {
+            "category": "seismic_anchorage_isolation",
+            "label": "IBC Seismic Design Category C certification",
+            "status": "included",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "vendor_a_meridian_switchgear.pdf",
+                "page": 3,
+                "line": 28,
+                "quote": "Footnote 2: Seismic qualification is certified to IBC Seismic Design Category C.",
+                "match": "exact",
+                "match_score": 1.0
+              },
+              {
+                "doc_id": "vendor_a_meridian_switchgear.pdf",
+                "page": 3,
+                "line": 23,
+                "quote": "Concrete housekeeping pads, anchor bolts, and inter-section power cabling are excluded.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "The included scope is seismic qualification; anchor bolts are expressly excluded."
+          }
+        },
+        {
+          "bid_id": "vendor_b_kestrel_electrics",
+          "status": "not_mentioned",
+          "item": null
+        },
+        {
+          "bid_id": "vendor_c_ironclad_power",
+          "status": "excluded",
+          "item": {
+            "category": "seismic_anchorage_isolation",
+            "label": "Seismic anchor kits",
+            "status": "excluded",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "vendor_c_ironclad_power.pdf",
+                "page": 4,
+                "line": 19,
+                "quote": "Spare parts, special lifting beams, and seismic anchor kits are excluded.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "The exclusion applies to the anchor kits; seismic certification is not addressed."
+          }
+        },
+        {
+          "bid_id": "vendor_d_solstice_grid",
+          "status": "not_mentioned",
+          "item": null
+        }
+      ],
+      "spare_parts": [
+        {
+          "bid_id": "vendor_a_meridian_switchgear",
+          "status": "not_mentioned",
+          "item": null
+        },
+        {
+          "bid_id": "vendor_b_kestrel_electrics",
+          "status": "optional",
+          "item": {
+            "category": "spare_parts",
+            "label": "Spare circuit breakers beyond the bill of materials",
+            "status": "optional",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "vendor_b_kestrel_electrics.pdf",
+                "page": 3,
+                "line": 22,
+                "quote": "Spare circuit breakers beyond the BOM are quoted separately upon request.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "Additional spare breakers are outside the base scope and available by separate quotation. No adder price is stated."
+          }
+        },
+        {
+          "bid_id": "vendor_c_ironclad_power",
+          "status": "excluded",
+          "item": {
+            "category": "spare_parts",
+            "label": "Spare parts",
+            "status": "excluded",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "vendor_c_ironclad_power.pdf",
+                "page": 4,
+                "line": 19,
+                "quote": "Spare parts, special lifting beams, and seismic anchor kits are excluded.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": ""
+          }
+        },
+        {
+          "bid_id": "vendor_d_solstice_grid",
+          "status": "not_mentioned",
+          "item": null
+        }
+      ],
+      "other:export_packing": [
+        {
+          "bid_id": "vendor_a_meridian_switchgear",
+          "status": "not_mentioned",
+          "item": null
+        },
+        {
+          "bid_id": "vendor_b_kestrel_electrics",
+          "status": "not_mentioned",
+          "item": null
+        },
+        {
+          "bid_id": "vendor_c_ironclad_power",
+          "status": "included",
+          "item": {
+            "category": "other:export_packing",
+            "label": "Export seaworthy packing",
+            "status": "included",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "vendor_c_ironclad_power.pdf",
+                "page": 1,
+                "line": 16,
+                "quote": "3 Standard Routine Factory Tests & Export Seaworthy Packing 1 Lot $60,000",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "The $60,000 base-price line combines export packing and routine factory testing. No separate packing price is stated."
+          }
+        },
+        {
+          "bid_id": "vendor_d_solstice_grid",
+          "status": "not_mentioned",
+          "item": null
+        }
+      ],
+      "other:federal_excise_taxes": [
+        {
+          "bid_id": "vendor_a_meridian_switchgear",
+          "status": "not_mentioned",
+          "item": null
+        },
+        {
+          "bid_id": "vendor_b_kestrel_electrics",
+          "status": "included",
+          "item": {
+            "category": "other:federal_excise_taxes",
+            "label": "Federal excise taxes",
+            "status": "included",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "vendor_b_kestrel_electrics.pdf",
+                "page": 2,
+                "line": 16,
+                "quote": "All applicable customs duties, import tariffs, and federal excise taxes are included in the quoted price.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "All applicable federal excise taxes are included; this statement does not address sales or use tax."
+          }
+        },
+        {
+          "bid_id": "vendor_c_ironclad_power",
+          "status": "not_mentioned",
+          "item": null
+        },
+        {
+          "bid_id": "vendor_d_solstice_grid",
+          "status": "not_mentioned",
+          "item": null
+        }
+      ],
+      "sales_tax": [
+        {
+          "bid_id": "vendor_a_meridian_switchgear",
+          "status": "not_mentioned",
+          "item": null
+        },
+        {
+          "bid_id": "vendor_b_kestrel_electrics",
+          "status": "not_mentioned",
+          "item": null
+        },
+        {
+          "bid_id": "vendor_c_ironclad_power",
+          "status": "not_mentioned",
+          "item": null
+        },
+        {
+          "bid_id": "vendor_d_solstice_grid",
+          "status": "excluded",
+          "item": {
+            "category": "sales_tax",
+            "label": "Applicable state and local sales taxes",
+            "status": "excluded",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "vendor_d_solstice_grid.pdf",
+                "page": 3,
+                "line": 16,
+                "quote": "Applicable state and local sales taxes are excluded and will be billed as required by law.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "Excluded from the quoted price and billed as required by law."
+          }
+        }
+      ],
+      "special_tools": [
+        {
+          "bid_id": "vendor_a_meridian_switchgear",
+          "status": "not_mentioned",
+          "item": null
+        },
+        {
+          "bid_id": "vendor_b_kestrel_electrics",
+          "status": "not_mentioned",
+          "item": null
+        },
+        {
+          "bid_id": "vendor_c_ironclad_power",
+          "status": "excluded",
+          "item": {
+            "category": "special_tools",
+            "label": "Special lifting beams",
+            "status": "excluded",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "vendor_c_ironclad_power.pdf",
+                "page": 4,
+                "line": 19,
+                "quote": "Spare parts, special lifting beams, and seismic anchor kits are excluded.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "The exclusion applies to the lifting beams; it does not state who performs site rigging."
+          }
+        },
+        {
+          "bid_id": "vendor_d_solstice_grid",
+          "status": "not_mentioned",
+          "item": null
+        }
+      ],
+      "training": [
+        {
+          "bid_id": "vendor_a_meridian_switchgear",
+          "status": "not_mentioned",
+          "item": null
+        },
+        {
+          "bid_id": "vendor_b_kestrel_electrics",
+          "status": "included",
+          "item": {
+            "category": "training",
+            "label": "Operator training",
+            "status": "included",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "vendor_b_kestrel_electrics.pdf",
+                "page": 1,
+                "line": 16,
+                "quote": "4 Field Startup, Commissioning & Operator Training (Included) 1 Lot $68,000",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "Training is bundled with startup and commissioning in the $68,000 lot, with no separate training price."
+          }
+        },
+        {
+          "bid_id": "vendor_c_ironclad_power",
+          "status": "not_mentioned",
+          "item": null
+        },
+        {
+          "bid_id": "vendor_d_solstice_grid",
+          "status": "not_mentioned",
+          "item": null
+        }
+      ]
+    },
+    "gaps": [
+      {
+        "bid_id": "vendor_a_meridian_switchgear",
+        "category": "customs_duties",
+        "status": "qualified",
+        "priced": false,
+        "usd_low": null,
+        "usd_mid": null,
+        "usd_high": null,
+        "basis": "covered by commercial terms (tariff_passthrough)",
+        "peer_sources": [],
+        "overlaps_term": "tariff_passthrough"
+      },
+      {
+        "bid_id": "vendor_c_ironclad_power",
+        "category": "customs_duties",
+        "status": "by_others",
+        "priced": false,
+        "usd_low": null,
+        "usd_mid": null,
+        "usd_high": null,
+        "basis": "covered by commercial terms (tariff_passthrough)",
+        "peer_sources": [],
+        "overlaps_term": "tariff_passthrough"
+      },
+      {
+        "bid_id": "vendor_d_solstice_grid",
+        "category": "customs_duties",
+        "status": "excluded",
+        "priced": false,
+        "usd_low": null,
+        "usd_mid": null,
+        "usd_high": null,
+        "basis": "covered by commercial terms (tariff_passthrough)",
+        "peer_sources": [],
+        "overlaps_term": "tariff_passthrough"
+      },
+      {
+        "bid_id": "vendor_c_ironclad_power",
+        "category": "freight_delivery",
+        "status": "by_others",
+        "priced": false,
+        "usd_low": null,
+        "usd_mid": null,
+        "usd_high": null,
+        "basis": "covered by commercial terms (delivery_terms)",
+        "peer_sources": [],
+        "overlaps_term": "delivery_terms"
+      },
+      {
+        "bid_id": "vendor_b_kestrel_electrics",
+        "category": "startup_commissioning",
+        "status": "qualified",
+        "priced": false,
+        "usd_low": null,
+        "usd_mid": null,
+        "usd_high": null,
+        "basis": "covered by commercial terms (startup_commissioning)",
+        "peer_sources": [],
+        "overlaps_term": "startup_commissioning"
+      },
+      {
+        "bid_id": "vendor_c_ironclad_power",
+        "category": "startup_commissioning",
+        "status": "excluded",
+        "priced": false,
+        "usd_low": null,
+        "usd_mid": null,
+        "usd_high": null,
+        "basis": "covered by commercial terms (startup_commissioning)",
+        "peer_sources": [],
+        "overlaps_term": "startup_commissioning"
+      },
+      {
+        "bid_id": "vendor_c_ironclad_power",
+        "category": "documentation_om",
+        "status": "not_mentioned",
+        "priced": false,
+        "usd_low": null,
+        "usd_mid": null,
+        "usd_high": null,
+        "basis": "no peer price: unpriced",
+        "peer_sources": [],
+        "overlaps_term": null
+      },
+      {
+        "bid_id": "vendor_c_ironclad_power",
+        "category": "insurance_transit",
+        "status": "by_others",
+        "priced": false,
+        "usd_low": null,
+        "usd_mid": null,
+        "usd_high": null,
+        "basis": "covered by commercial terms (delivery_terms)",
+        "peer_sources": [],
+        "overlaps_term": "delivery_terms"
+      },
+      {
+        "bid_id": "vendor_d_solstice_grid",
+        "category": "insurance_transit",
+        "status": "not_mentioned",
+        "priced": false,
+        "usd_low": null,
+        "usd_mid": null,
+        "usd_high": null,
+        "basis": "covered by commercial terms (delivery_terms)",
+        "peer_sources": [],
+        "overlaps_term": "delivery_terms"
+      },
+      {
+        "bid_id": "vendor_a_meridian_switchgear",
+        "category": "arc_flash_study",
+        "status": "not_mentioned",
+        "priced": false,
+        "usd_low": null,
+        "usd_mid": null,
+        "usd_high": null,
+        "basis": "no peer price: unpriced",
+        "peer_sources": [],
+        "overlaps_term": null
+      },
+      {
+        "bid_id": "vendor_c_ironclad_power",
+        "category": "arc_flash_study",
+        "status": "not_mentioned",
+        "priced": false,
+        "usd_low": null,
+        "usd_mid": null,
+        "usd_high": null,
+        "basis": "no peer price: unpriced",
+        "peer_sources": [],
+        "overlaps_term": null
+      },
+      {
+        "bid_id": "vendor_d_solstice_grid",
+        "category": "arc_flash_study",
+        "status": "excluded",
+        "priced": false,
+        "usd_low": null,
+        "usd_mid": null,
+        "usd_high": null,
+        "basis": "no peer price: unpriced",
+        "peer_sources": [],
+        "overlaps_term": null
+      },
+      {
+        "bid_id": "vendor_c_ironclad_power",
+        "category": "controls_bms_integration",
+        "status": "not_mentioned",
+        "priced": false,
+        "usd_low": null,
+        "usd_mid": null,
+        "usd_high": null,
+        "basis": "no peer price: unpriced",
+        "peer_sources": [],
+        "overlaps_term": null
+      },
+      {
+        "bid_id": "vendor_d_solstice_grid",
+        "category": "controls_bms_integration",
+        "status": "not_mentioned",
+        "priced": false,
+        "usd_low": null,
+        "usd_mid": null,
+        "usd_high": null,
+        "basis": "no peer price: unpriced",
+        "peer_sources": [],
+        "overlaps_term": null
+      },
+      {
+        "bid_id": "vendor_b_kestrel_electrics",
+        "category": "seismic_anchorage_isolation",
+        "status": "not_mentioned",
+        "priced": false,
+        "usd_low": null,
+        "usd_mid": null,
+        "usd_high": null,
+        "basis": "no peer price: unpriced",
+        "peer_sources": [],
+        "overlaps_term": null
+      },
+      {
+        "bid_id": "vendor_c_ironclad_power",
+        "category": "seismic_anchorage_isolation",
+        "status": "excluded",
+        "priced": false,
+        "usd_low": null,
+        "usd_mid": null,
+        "usd_high": null,
+        "basis": "no peer price: unpriced",
+        "peer_sources": [],
+        "overlaps_term": null
+      },
+      {
+        "bid_id": "vendor_d_solstice_grid",
+        "category": "seismic_anchorage_isolation",
+        "status": "not_mentioned",
+        "priced": false,
+        "usd_low": null,
+        "usd_mid": null,
+        "usd_high": null,
+        "basis": "no peer price: unpriced",
+        "peer_sources": [],
+        "overlaps_term": null
+      },
+      {
+        "bid_id": "vendor_a_meridian_switchgear",
+        "category": "other:export_packing",
+        "status": "not_mentioned",
+        "priced": false,
+        "usd_low": null,
+        "usd_mid": null,
+        "usd_high": null,
+        "basis": "no peer price: unpriced",
+        "peer_sources": [],
+        "overlaps_term": null
+      },
+      {
+        "bid_id": "vendor_b_kestrel_electrics",
+        "category": "other:export_packing",
+        "status": "not_mentioned",
+        "priced": false,
+        "usd_low": null,
+        "usd_mid": null,
+        "usd_high": null,
+        "basis": "no peer price: unpriced",
+        "peer_sources": [],
+        "overlaps_term": null
+      },
+      {
+        "bid_id": "vendor_d_solstice_grid",
+        "category": "other:export_packing",
+        "status": "not_mentioned",
+        "priced": false,
+        "usd_low": null,
+        "usd_mid": null,
+        "usd_high": null,
+        "basis": "no peer price: unpriced",
+        "peer_sources": [],
+        "overlaps_term": null
+      },
+      {
+        "bid_id": "vendor_a_meridian_switchgear",
+        "category": "other:federal_excise_taxes",
+        "status": "not_mentioned",
+        "priced": false,
+        "usd_low": null,
+        "usd_mid": null,
+        "usd_high": null,
+        "basis": "no peer price: unpriced",
+        "peer_sources": [],
+        "overlaps_term": null
+      },
+      {
+        "bid_id": "vendor_c_ironclad_power",
+        "category": "other:federal_excise_taxes",
+        "status": "not_mentioned",
+        "priced": false,
+        "usd_low": null,
+        "usd_mid": null,
+        "usd_high": null,
+        "basis": "no peer price: unpriced",
+        "peer_sources": [],
+        "overlaps_term": null
+      },
+      {
+        "bid_id": "vendor_d_solstice_grid",
+        "category": "other:federal_excise_taxes",
+        "status": "not_mentioned",
+        "priced": false,
+        "usd_low": null,
+        "usd_mid": null,
+        "usd_high": null,
+        "basis": "no peer price: unpriced",
+        "peer_sources": [],
+        "overlaps_term": null
+      },
+      {
+        "bid_id": "vendor_a_meridian_switchgear",
+        "category": "training",
+        "status": "not_mentioned",
+        "priced": false,
+        "usd_low": null,
+        "usd_mid": null,
+        "usd_high": null,
+        "basis": "no peer price: unpriced",
+        "peer_sources": [],
+        "overlaps_term": null
+      },
+      {
+        "bid_id": "vendor_c_ironclad_power",
+        "category": "training",
+        "status": "not_mentioned",
+        "priced": false,
+        "usd_low": null,
+        "usd_mid": null,
+        "usd_high": null,
+        "basis": "no peer price: unpriced",
+        "peer_sources": [],
+        "overlaps_term": null
+      },
+      {
+        "bid_id": "vendor_d_solstice_grid",
+        "category": "training",
+        "status": "not_mentioned",
+        "priced": false,
+        "usd_low": null,
+        "usd_mid": null,
+        "usd_high": null,
+        "basis": "no peer price: unpriced",
+        "peer_sources": [],
+        "overlaps_term": null
+      }
+    ],
+    "per_bid": {
+      "vendor_a_meridian_switchgear": {
+        "priced_gap_low": 0.0,
+        "priced_gap_mid": 0.0,
+        "priced_gap_high": 0.0,
+        "unpriced_gaps": [
+          "arc_flash_study",
+          "other:export_packing",
+          "other:federal_excise_taxes",
+          "training"
+        ]
+      },
+      "vendor_b_kestrel_electrics": {
+        "priced_gap_low": 0.0,
+        "priced_gap_mid": 0.0,
+        "priced_gap_high": 0.0,
+        "unpriced_gaps": [
+          "seismic_anchorage_isolation",
+          "other:export_packing"
+        ]
+      },
+      "vendor_c_ironclad_power": {
+        "priced_gap_low": 0.0,
+        "priced_gap_mid": 0.0,
+        "priced_gap_high": 0.0,
+        "unpriced_gaps": [
+          "documentation_om",
+          "arc_flash_study",
+          "controls_bms_integration",
+          "seismic_anchorage_isolation",
+          "other:federal_excise_taxes",
+          "training"
+        ]
+      },
+      "vendor_d_solstice_grid": {
+        "priced_gap_low": 0.0,
+        "priced_gap_mid": 0.0,
+        "priced_gap_high": 0.0,
+        "unpriced_gaps": [
+          "arc_flash_study",
+          "controls_bms_integration",
+          "seismic_anchorage_isolation",
+          "other:export_packing",
+          "other:federal_excise_taxes",
+          "training"
+        ]
+      }
+    },
+    "clarifications": [
+      {
+        "bid_id": "vendor_c_ironclad_power",
+        "clause_type": "documentation_om",
+        "question": "Dear Ironclad Switchgear Systems Pvt. Ltd., your quotation does not mention Documentation & O&M Manuals. Please confirm whether Documentation & O&M Manuals is included. Meridian Power Assemblies LLC includes it (vendor_a_meridian_switchgear.pdf p.1). If excluded, please quote it as a separate line item.",
+        "why": "Scope item 'documentation_om' is not mentioned with no peer itemized price, while Meridian Power Assemblies LLC includes it (vendor_a_meridian_switchgear.pdf p.1).",
+        "source": null
+      },
+      {
+        "bid_id": "vendor_a_meridian_switchgear",
+        "clause_type": "arc_flash_study",
+        "question": "Dear Meridian Power Assemblies LLC, your quotation does not mention Arc Flash & Power Studies. Please confirm whether Arc Flash & Power Studies is included. Kestrel Electrics Corp. includes it (vendor_b_kestrel_electrics.pdf p.1). If excluded, please quote it as a separate line item.",
+        "why": "Scope item 'arc_flash_study' is not mentioned with no peer itemized price, while Kestrel Electrics Corp. includes it (vendor_b_kestrel_electrics.pdf p.1).",
+        "source": null
+      },
+      {
+        "bid_id": "vendor_c_ironclad_power",
+        "clause_type": "arc_flash_study",
+        "question": "Dear Ironclad Switchgear Systems Pvt. Ltd., your quotation does not mention Arc Flash & Power Studies. Please confirm whether Arc Flash & Power Studies is included. Kestrel Electrics Corp. includes it (vendor_b_kestrel_electrics.pdf p.1). If excluded, please quote it as a separate line item.",
+        "why": "Scope item 'arc_flash_study' is not mentioned with no peer itemized price, while Kestrel Electrics Corp. includes it (vendor_b_kestrel_electrics.pdf p.1).",
+        "source": null
+      },
+      {
+        "bid_id": "vendor_d_solstice_grid",
+        "clause_type": "arc_flash_study",
+        "question": "Dear Solstice Grid Technologies Inc., your quotation excludes Third-party arc-flash study (Ref: vendor_d_solstice_grid.pdf, p. 3, line 15 — \"Third-party arc-flash study and NETA field acceptance testing are excluded.\"). Please confirm whether Third-party arc-flash study is included. Kestrel Electrics Corp. includes it (vendor_b_kestrel_electrics.pdf p.1). If excluded, please quote it as a separate line item.",
+        "why": "Scope item 'arc_flash_study' is excluded with no peer itemized price, while Kestrel Electrics Corp. includes it (vendor_b_kestrel_electrics.pdf p.1).",
+        "source": {
+          "doc_id": "vendor_d_solstice_grid.pdf",
+          "page": 3,
+          "line": 15,
+          "quote": "Third-party arc-flash study and NETA field acceptance testing are excluded.",
+          "match": "exact",
+          "match_score": 1.0
+        }
+      },
+      {
+        "bid_id": "vendor_c_ironclad_power",
+        "clause_type": "controls_bms_integration",
+        "question": "Dear Ironclad Switchgear Systems Pvt. Ltd., your quotation does not mention Controls & BMS Integration. Please confirm whether Controls & BMS Integration is included. Meridian Power Assemblies LLC includes it (vendor_a_meridian_switchgear.pdf p.1). If excluded, please quote it as a separate line item.",
+        "why": "Scope item 'controls_bms_integration' is not mentioned with no peer itemized price, while Meridian Power Assemblies LLC includes it (vendor_a_meridian_switchgear.pdf p.1).",
+        "source": null
+      },
+      {
+        "bid_id": "vendor_d_solstice_grid",
+        "clause_type": "controls_bms_integration",
+        "question": "Dear Solstice Grid Technologies Inc., your quotation does not mention Controls & BMS Integration. Please confirm whether Controls & BMS Integration is included. Meridian Power Assemblies LLC includes it (vendor_a_meridian_switchgear.pdf p.1). If excluded, please quote it as a separate line item.",
+        "why": "Scope item 'controls_bms_integration' is not mentioned with no peer itemized price, while Meridian Power Assemblies LLC includes it (vendor_a_meridian_switchgear.pdf p.1).",
+        "source": null
+      },
+      {
+        "bid_id": "vendor_b_kestrel_electrics",
+        "clause_type": "seismic_anchorage_isolation",
+        "question": "Dear Kestrel Electrics Corp., your quotation does not mention Seismic Anchorage & Isolation. Please confirm whether Seismic Anchorage & Isolation is included. Meridian Power Assemblies LLC includes it (vendor_a_meridian_switchgear.pdf p.3). If excluded, please quote it as a separate line item.",
+        "why": "Scope item 'seismic_anchorage_isolation' is not mentioned with no peer itemized price, while Meridian Power Assemblies LLC includes it (vendor_a_meridian_switchgear.pdf p.3).",
+        "source": null
+      },
+      {
+        "bid_id": "vendor_c_ironclad_power",
+        "clause_type": "seismic_anchorage_isolation",
+        "question": "Dear Ironclad Switchgear Systems Pvt. Ltd., your quotation excludes Seismic anchor kits (Ref: vendor_c_ironclad_power.pdf, p. 4, line 19 — \"Spare parts, special lifting beams, and seismic anchor kits are excluded.\"). Please confirm whether Seismic anchor kits is included. Meridian Power Assemblies LLC includes it (vendor_a_meridian_switchgear.pdf p.3). If excluded, please quote it as a separate line item.",
+        "why": "Scope item 'seismic_anchorage_isolation' is excluded with no peer itemized price, while Meridian Power Assemblies LLC includes it (vendor_a_meridian_switchgear.pdf p.3).",
+        "source": {
+          "doc_id": "vendor_c_ironclad_power.pdf",
+          "page": 4,
+          "line": 19,
+          "quote": "Spare parts, special lifting beams, and seismic anchor kits are excluded.",
+          "match": "exact",
+          "match_score": 1.0
+        }
+      },
+      {
+        "bid_id": "vendor_d_solstice_grid",
+        "clause_type": "seismic_anchorage_isolation",
+        "question": "Dear Solstice Grid Technologies Inc., your quotation does not mention Seismic Anchorage & Isolation. Please confirm whether Seismic Anchorage & Isolation is included. Meridian Power Assemblies LLC includes it (vendor_a_meridian_switchgear.pdf p.3). If excluded, please quote it as a separate line item.",
+        "why": "Scope item 'seismic_anchorage_isolation' is not mentioned with no peer itemized price, while Meridian Power Assemblies LLC includes it (vendor_a_meridian_switchgear.pdf p.3).",
+        "source": null
+      },
+      {
+        "bid_id": "vendor_a_meridian_switchgear",
+        "clause_type": "other:export_packing",
+        "question": "Dear Meridian Power Assemblies LLC, your quotation does not mention Export Packing. Please confirm whether Export Packing is included. Ironclad Switchgear Systems Pvt. Ltd. includes it (vendor_c_ironclad_power.pdf p.1). If excluded, please quote it as a separate line item.",
+        "why": "Scope item 'other:export_packing' is not mentioned with no peer itemized price, while Ironclad Switchgear Systems Pvt. Ltd. includes it (vendor_c_ironclad_power.pdf p.1).",
+        "source": null
+      },
+      {
+        "bid_id": "vendor_b_kestrel_electrics",
+        "clause_type": "other:export_packing",
+        "question": "Dear Kestrel Electrics Corp., your quotation does not mention Export Packing. Please confirm whether Export Packing is included. Ironclad Switchgear Systems Pvt. Ltd. includes it (vendor_c_ironclad_power.pdf p.1). If excluded, please quote it as a separate line item.",
+        "why": "Scope item 'other:export_packing' is not mentioned with no peer itemized price, while Ironclad Switchgear Systems Pvt. Ltd. includes it (vendor_c_ironclad_power.pdf p.1).",
+        "source": null
+      },
+      {
+        "bid_id": "vendor_d_solstice_grid",
+        "clause_type": "other:export_packing",
+        "question": "Dear Solstice Grid Technologies Inc., your quotation does not mention Export Packing. Please confirm whether Export Packing is included. Ironclad Switchgear Systems Pvt. Ltd. includes it (vendor_c_ironclad_power.pdf p.1). If excluded, please quote it as a separate line item.",
+        "why": "Scope item 'other:export_packing' is not mentioned with no peer itemized price, while Ironclad Switchgear Systems Pvt. Ltd. includes it (vendor_c_ironclad_power.pdf p.1).",
+        "source": null
+      },
+      {
+        "bid_id": "vendor_a_meridian_switchgear",
+        "clause_type": "other:federal_excise_taxes",
+        "question": "Dear Meridian Power Assemblies LLC, your quotation does not mention Federal Excise Taxes. Please confirm whether Federal Excise Taxes is included. Kestrel Electrics Corp. includes it (vendor_b_kestrel_electrics.pdf p.2). If excluded, please quote it as a separate line item.",
+        "why": "Scope item 'other:federal_excise_taxes' is not mentioned with no peer itemized price, while Kestrel Electrics Corp. includes it (vendor_b_kestrel_electrics.pdf p.2).",
+        "source": null
+      },
+      {
+        "bid_id": "vendor_c_ironclad_power",
+        "clause_type": "other:federal_excise_taxes",
+        "question": "Dear Ironclad Switchgear Systems Pvt. Ltd., your quotation does not mention Federal Excise Taxes. Please confirm whether Federal Excise Taxes is included. Kestrel Electrics Corp. includes it (vendor_b_kestrel_electrics.pdf p.2). If excluded, please quote it as a separate line item.",
+        "why": "Scope item 'other:federal_excise_taxes' is not mentioned with no peer itemized price, while Kestrel Electrics Corp. includes it (vendor_b_kestrel_electrics.pdf p.2).",
+        "source": null
+      },
+      {
+        "bid_id": "vendor_d_solstice_grid",
+        "clause_type": "other:federal_excise_taxes",
+        "question": "Dear Solstice Grid Technologies Inc., your quotation does not mention Federal Excise Taxes. Please confirm whether Federal Excise Taxes is included. Kestrel Electrics Corp. includes it (vendor_b_kestrel_electrics.pdf p.2). If excluded, please quote it as a separate line item.",
+        "why": "Scope item 'other:federal_excise_taxes' is not mentioned with no peer itemized price, while Kestrel Electrics Corp. includes it (vendor_b_kestrel_electrics.pdf p.2).",
+        "source": null
+      },
+      {
+        "bid_id": "vendor_a_meridian_switchgear",
+        "clause_type": "training",
+        "question": "Dear Meridian Power Assemblies LLC, your quotation does not mention Owner / Operator Training. Please confirm whether Owner / Operator Training is included. Kestrel Electrics Corp. includes it (vendor_b_kestrel_electrics.pdf p.1). If excluded, please quote it as a separate line item.",
+        "why": "Scope item 'training' is not mentioned with no peer itemized price, while Kestrel Electrics Corp. includes it (vendor_b_kestrel_electrics.pdf p.1).",
+        "source": null
+      },
+      {
+        "bid_id": "vendor_c_ironclad_power",
+        "clause_type": "training",
+        "question": "Dear Ironclad Switchgear Systems Pvt. Ltd., your quotation does not mention Owner / Operator Training. Please confirm whether Owner / Operator Training is included. Kestrel Electrics Corp. includes it (vendor_b_kestrel_electrics.pdf p.1). If excluded, please quote it as a separate line item.",
+        "why": "Scope item 'training' is not mentioned with no peer itemized price, while Kestrel Electrics Corp. includes it (vendor_b_kestrel_electrics.pdf p.1).",
+        "source": null
+      },
+      {
+        "bid_id": "vendor_d_solstice_grid",
+        "clause_type": "training",
+        "question": "Dear Solstice Grid Technologies Inc., your quotation does not mention Owner / Operator Training. Please confirm whether Owner / Operator Training is included. Kestrel Electrics Corp. includes it (vendor_b_kestrel_electrics.pdf p.1). If excluded, please quote it as a separate line item.",
+        "why": "Scope item 'training' is not mentioned with no peer itemized price, while Kestrel Electrics Corp. includes it (vendor_b_kestrel_electrics.pdf p.1).",
+        "source": null
+      }
+    ]
+  },
+  "scope_bids": [
+    {
+      "bid_id": "vendor_a_meridian_switchgear",
+      "vendor": "Meridian Power Assemblies LLC",
+      "doc_id": "vendor_a_meridian_switchgear.pdf",
+      "items": [
+        {
+          "category": "startup_commissioning",
+          "label": "On-site startup, functional testing, and commissioning support",
+          "status": "included",
+          "price": 75000.0,
+          "price_basis": "itemized lot",
+          "sources": [
+            {
+              "doc_id": "vendor_a_meridian_switchgear.pdf",
+              "page": 1,
+              "line": 20,
+              "quote": "04 On-Site Startup, Functional Testing, and Commissioning Support (Included) 1 Lot $75,000",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "vendor_a_meridian_switchgear.pdf",
+              "page": 1,
+              "line": 27,
+              "quote": "Field startup and commissioning services by a certified Meridian field\nengineer are included in the base price above.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "Includes on-site functional checks by Meridian; third-party NETA acceptance testing is separately excluded."
+        },
+        {
+          "category": "field_testing_neta",
+          "label": "Third-party NETA acceptance testing",
+          "status": "excluded",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "vendor_a_meridian_switchgear.pdf",
+              "page": 3,
+              "line": 24,
+              "quote": "Third-party NETA acceptance testing and utility interconnect fees are excluded.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "The exclusion applies to third-party NETA testing, not to the functional testing included with Meridian's startup services."
+        },
+        {
+          "category": "factory_testing",
+          "label": "Factory acceptance and witness testing",
+          "status": "included",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "vendor_a_meridian_switchgear.pdf",
+              "page": 1,
+              "line": 9,
+              "quote": "Meridian Power Assemblies LLC (\"Seller\") is pleased to submit this formal quotation for the design, manufacture, factory\nacceptance testing, and delivery of our QX-480 Series low-voltage metal-enclosed drawout switchgear lineups for Project\nAlpha (synthetic data center).",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "vendor_a_meridian_switchgear.pdf",
+              "page": 1,
+              "line": 19,
+              "quote": "03 Factory Witness Testing, Submittal Drawings, and O&M; Documentation 1 Lot $55,000",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "vendor_a_meridian_switchgear.pdf",
+              "page": 3,
+              "line": 25,
+              "quote": "Overtime or weekend factory witness testing is excluded unless authorized via written change order.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "Factory witness testing and documentation share a $55,000 lot with no separate pricing. Overtime or weekend witness testing requires a written change order."
+        },
+        {
+          "category": "freight_delivery",
+          "label": "Standard flatbed freight to the jobsite",
+          "status": "included",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "vendor_a_meridian_switchgear.pdf",
+              "page": 2,
+              "line": 12,
+              "quote": "Equipment shall be delivered FOB Destination (Project Alpha jobsite), with standard flatbed freight and transit insurance\nincluded in the quoted base price.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "FOB Destination at the Project Alpha jobsite; site offloading and rigging are the buyer's responsibility."
+        },
+        {
+          "category": "offloading_rigging",
+          "label": "Jobsite offloading and rigging",
+          "status": "by_others",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "vendor_a_meridian_switchgear.pdf",
+              "page": 2,
+              "line": 13,
+              "quote": "Offloading and rigging at site remain Buyer's responsibility.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "Assigned to the buyer."
+        },
+        {
+          "category": "installation_anchoring",
+          "label": "Anchor bolts",
+          "status": "excluded",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "vendor_a_meridian_switchgear.pdf",
+              "page": 3,
+              "line": 23,
+              "quote": "Concrete housekeeping pads, anchor bolts, and inter-section power cabling are excluded.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "The stated exclusion is for anchor bolts; the quote does not expressly address installation labor."
+        },
+        {
+          "category": "housekeeping_pads",
+          "label": "Concrete housekeeping pads",
+          "status": "excluded",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "vendor_a_meridian_switchgear.pdf",
+              "page": 3,
+              "line": 23,
+              "quote": "Concrete housekeeping pads, anchor bolts, and inter-section power cabling are excluded.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "The seller does not furnish concrete housekeeping pads."
+        },
+        {
+          "category": "interconnect_cabling",
+          "label": "Inter-section power cabling",
+          "status": "excluded",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "vendor_a_meridian_switchgear.pdf",
+              "page": 3,
+              "line": 23,
+              "quote": "Concrete housekeeping pads, anchor bolts, and inter-section power cabling are excluded.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "The stated exclusion is for power cabling between switchgear sections."
+        },
+        {
+          "category": "seismic_anchorage_isolation",
+          "label": "IBC Seismic Design Category C certification",
+          "status": "included",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "vendor_a_meridian_switchgear.pdf",
+              "page": 3,
+              "line": 28,
+              "quote": "Footnote 2: Seismic qualification is certified to IBC Seismic Design Category C.",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "vendor_a_meridian_switchgear.pdf",
+              "page": 3,
+              "line": 23,
+              "quote": "Concrete housekeeping pads, anchor bolts, and inter-section power cabling are excluded.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "The included scope is seismic qualification; anchor bolts are expressly excluded."
+        },
+        {
+          "category": "documentation_om",
+          "label": "Submittal drawings and O&M documentation",
+          "status": "included",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "vendor_a_meridian_switchgear.pdf",
+              "page": 1,
+              "line": 19,
+              "quote": "03 Factory Witness Testing, Submittal Drawings, and O&M; Documentation 1 Lot $55,000",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "vendor_a_meridian_switchgear.pdf",
+              "page": 2,
+              "line": 10,
+              "quote": "Submittal drawings will be issued within four (4) weeks ARO.",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "vendor_a_meridian_switchgear.pdf",
+              "page": 3,
+              "line": 27,
+              "quote": "Footnote 1: All submittals are provided in electronic PDF and AutoCAD format; hardcopy binders upon request.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "Documentation shares a $55,000 lot with factory witness testing, with no separate pricing. Submittal drawings are due within four weeks ARO; hardcopy binders are available on request."
+        },
+        {
+          "category": "permits_fees",
+          "label": "Utility interconnect fees",
+          "status": "excluded",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "vendor_a_meridian_switchgear.pdf",
+              "page": 3,
+              "line": 24,
+              "quote": "Third-party NETA acceptance testing and utility interconnect fees are excluded.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "The stated fee exclusion is for utility interconnection."
+        },
+        {
+          "category": "customs_duties",
+          "label": "Customs duties and import tariffs",
+          "status": "qualified",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "vendor_a_meridian_switchgear.pdf",
+              "page": 3,
+              "line": 8,
+              "quote": "Quoted pricing reflects customs duties and tariffs in effect on the quotation date. Buyer shall reimburse Seller at actual\ndocumented cost for any newly enacted or increased import tariffs, countervailing duties, or border taxes imposed on\nimported sub-components after the quotation date.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "Quotation-date duties and tariffs are included. The buyer reimburses actual documented costs for new or increased import tariffs, countervailing duties, or border taxes on imported sub-components."
+        },
+        {
+          "category": "insurance_transit",
+          "label": "Transit insurance",
+          "status": "included",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "vendor_a_meridian_switchgear.pdf",
+              "page": 2,
+              "line": 12,
+              "quote": "Equipment shall be delivered FOB Destination (Project Alpha jobsite), with standard flatbed freight and transit insurance\nincluded in the quoted base price.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "Transit insurance is included in the base price with jobsite delivery."
+        },
+        {
+          "category": "controls_bms_integration",
+          "label": "Modbus TCP metering interfaces",
+          "status": "included",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "vendor_a_meridian_switchgear.pdf",
+              "page": 1,
+              "line": 25,
+              "quote": "All QX-480 Series switchgear assemblies are UL 1558 listed, rated 480V AC, 3-phase, 4-wire, 60 Hz, with silver-plated\nelectrolytic copper main busbars, NEMA 1 indoor enclosures, insulated-case drawout circuit breakers with microprocessor\ntrip units, and Modbus TCP metering interfaces.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "The quote includes the metering interfaces; it does not state that external BMS or SCADA integration is included."
+        }
+      ],
+      "dropped_claims": [],
+      "model": "gpt-6.2-sol",
+      "cost_usd": 0.023618,
+      "latency_s": 20.716,
+      "cached": false
+    },
+    {
+      "bid_id": "vendor_b_kestrel_electrics",
+      "vendor": "Kestrel Electrics Corp.",
+      "doc_id": "vendor_b_kestrel_electrics.pdf",
+      "items": [
+        {
+          "category": "startup_commissioning",
+          "label": "Factory-authorized on-site startup and commissioning",
+          "status": "qualified",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "vendor_b_kestrel_electrics.pdf",
+              "page": 1,
+              "line": 16,
+              "quote": "4 Field Startup, Commissioning & Operator Training (Included) 1 Lot $68,000",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "vendor_b_kestrel_electrics.pdf",
+              "page": 1,
+              "line": 18,
+              "quote": "Lump-Sum Base Price: $1,680,000 USD (One Million Six Hundred Eighty Thousand US Dollars), inclusive of freight, factory\nwitness testing, and on-site startup and commissioning.",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "vendor_b_kestrel_electrics.pdf",
+              "page": 1,
+              "line": 22,
+              "quote": "Full factory-authorized startup\nand commissioning (up to ten (10) engineer-days on site) is included in the base contract price.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "Base coverage is capped at 10 on-site engineer-days. The $68,000 lot includes operator training, with no separate price for startup and commissioning."
+        },
+        {
+          "category": "training",
+          "label": "Operator training",
+          "status": "included",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "vendor_b_kestrel_electrics.pdf",
+              "page": 1,
+              "line": 16,
+              "quote": "4 Field Startup, Commissioning & Operator Training (Included) 1 Lot $68,000",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "Training is bundled with startup and commissioning in the $68,000 lot, with no separate training price."
+        },
+        {
+          "category": "factory_testing",
+          "label": "Factory witness testing",
+          "status": "included",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "vendor_b_kestrel_electrics.pdf",
+              "page": 1,
+              "line": 15,
+              "quote": "3 Submittals, Short-Circuit Coordination Study & Factory Witness Test 1 Lot $52,000",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "vendor_b_kestrel_electrics.pdf",
+              "page": 1,
+              "line": 18,
+              "quote": "Lump-Sum Base Price: $1,680,000 USD (One Million Six Hundred Eighty Thousand US Dollars), inclusive of freight, factory\nwitness testing, and on-site startup and commissioning.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "Witness testing is bundled with submittals and the short-circuit coordination study in the $52,000 lot, with no separate testing price."
+        },
+        {
+          "category": "documentation_om",
+          "label": "Submittals",
+          "status": "included",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "vendor_b_kestrel_electrics.pdf",
+              "page": 1,
+              "line": 15,
+              "quote": "3 Submittals, Short-Circuit Coordination Study & Factory Witness Test 1 Lot $52,000",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "Submittals are bundled with the study and factory witness testing in the $52,000 lot, with no separate submittal price."
+        },
+        {
+          "category": "arc_flash_study",
+          "label": "Short-circuit coordination study",
+          "status": "included",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "vendor_b_kestrel_electrics.pdf",
+              "page": 1,
+              "line": 15,
+              "quote": "3 Submittals, Short-Circuit Coordination Study & Factory Witness Test 1 Lot $52,000",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "The study is bundled with submittals and factory witness testing in the $52,000 lot, with no separate study price. An arc-flash hazard study is not expressly stated."
+        },
+        {
+          "category": "freight_delivery",
+          "label": "Dedicated air-ride freight to the jobsite",
+          "status": "included",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "vendor_b_kestrel_electrics.pdf",
+              "page": 1,
+              "line": 18,
+              "quote": "Lump-Sum Base Price: $1,680,000 USD (One Million Six Hundred Eighty Thousand US Dollars), inclusive of freight, factory\nwitness testing, and on-site startup and commissioning.",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "vendor_b_kestrel_electrics.pdf",
+              "page": 2,
+              "line": 19,
+              "quote": "Equipment is quoted DDP (Delivered Duty Paid) Project Alpha Jobsite, with dedicated air-ride freight and full replacement\ntransit insurance included.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "Delivery is DDP to the Project Alpha jobsite. The site offloading crane is by Buyer."
+        },
+        {
+          "category": "customs_duties",
+          "label": "Customs duties and import tariffs",
+          "status": "included",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "vendor_b_kestrel_electrics.pdf",
+              "page": 2,
+              "line": 16,
+              "quote": "All applicable customs duties, import tariffs, and federal excise taxes are included in the quoted price. No tariff pass-through\nor duty surcharge applies to this contract.",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "vendor_b_kestrel_electrics.pdf",
+              "page": 2,
+              "line": 19,
+              "quote": "Equipment is quoted DDP (Delivered Duty Paid) Project Alpha Jobsite, with dedicated air-ride freight and full replacement\ntransit insurance included.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "No tariff pass-through or duty surcharge applies."
+        },
+        {
+          "category": "other:federal_excise_taxes",
+          "label": "Federal excise taxes",
+          "status": "included",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "vendor_b_kestrel_electrics.pdf",
+              "page": 2,
+              "line": 16,
+              "quote": "All applicable customs duties, import tariffs, and federal excise taxes are included in the quoted price.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "All applicable federal excise taxes are included; this statement does not address sales or use tax."
+        },
+        {
+          "category": "insurance_transit",
+          "label": "Full replacement transit insurance",
+          "status": "included",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "vendor_b_kestrel_electrics.pdf",
+              "page": 2,
+              "line": 19,
+              "quote": "Equipment is quoted DDP (Delivered Duty Paid) Project Alpha Jobsite, with dedicated air-ride freight and full replacement\ntransit insurance included.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "Included with jobsite delivery at no separately stated price."
+        },
+        {
+          "category": "controls_bms_integration",
+          "label": "Native BACnet/Modbus telemetry",
+          "status": "included",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "vendor_b_kestrel_electrics.pdf",
+              "page": 1,
+              "line": 21,
+              "quote": "The KE-4800 ProLine assembly is UL 1558 / ANSI C37.20.1 certified, featuring tin-plated copper busbars, front-accessible\ndrawout air circuit breakers, optical arc-flash relays, and native BACnet/Modbus telemetry.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "Native telemetry is included; field integration or programming is not expressly stated."
+        },
+        {
+          "category": "offloading_rigging",
+          "label": "Site offloading crane",
+          "status": "by_others",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "vendor_b_kestrel_electrics.pdf",
+              "page": 3,
+              "line": 20,
+              "quote": "Site offloading crane, housekeeping pads, and external conduit/cable terminations are by Buyer.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "The Buyer provides the site offloading crane."
+        },
+        {
+          "category": "housekeeping_pads",
+          "label": "Housekeeping pads",
+          "status": "by_others",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "vendor_b_kestrel_electrics.pdf",
+              "page": 3,
+              "line": 20,
+              "quote": "Site offloading crane, housekeeping pads, and external conduit/cable terminations are by Buyer.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "The Buyer provides the housekeeping pads."
+        },
+        {
+          "category": "interconnect_cabling",
+          "label": "External conduit/cable terminations",
+          "status": "by_others",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "vendor_b_kestrel_electrics.pdf",
+              "page": 3,
+              "line": 20,
+              "quote": "Site offloading crane, housekeeping pads, and external conduit/cable terminations are by Buyer.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "The Buyer is responsible for the stated external conduit/cable terminations."
+        },
+        {
+          "category": "permits_fees",
+          "label": "Local electrical permits and utility inspection fees",
+          "status": "excluded",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "vendor_b_kestrel_electrics.pdf",
+              "page": 3,
+              "line": 21,
+              "quote": "Local electrical permits and utility inspection fees are excluded.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "Both are excluded; the quote does not assign responsibility for them."
+        },
+        {
+          "category": "spare_parts",
+          "label": "Spare circuit breakers beyond the bill of materials",
+          "status": "optional",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "vendor_b_kestrel_electrics.pdf",
+              "page": 3,
+              "line": 22,
+              "quote": "Spare circuit breakers beyond the BOM are quoted separately upon request.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "Additional spare breakers are outside the base scope and available by separate quotation. No adder price is stated."
+        }
+      ],
+      "dropped_claims": [],
+      "model": "gpt-6.2-sol",
+      "cost_usd": 0.025656,
+      "latency_s": 23.323,
+      "cached": false
+    },
+    {
+      "bid_id": "vendor_c_ironclad_power",
+      "vendor": "Ironclad Switchgear Systems Pvt. Ltd.",
+      "doc_id": "vendor_c_ironclad_power.pdf",
+      "items": [
+        {
+          "category": "factory_testing",
+          "label": "Routine factory testing",
+          "status": "included",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "vendor_c_ironclad_power.pdf",
+              "page": 1,
+              "line": 16,
+              "quote": "3 Standard Routine Factory Tests & Export Seaworthy Packing 1 Lot $60,000",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "vendor_c_ironclad_power.pdf",
+              "page": 2,
+              "line": 5,
+              "quote": "Routine factory tests will be conducted at our Pune works prior to crating.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "The $60,000 base-price line combines routine factory testing and export packing. No separate testing price is stated."
+        },
+        {
+          "category": "other:export_packing",
+          "label": "Export seaworthy packing",
+          "status": "included",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "vendor_c_ironclad_power.pdf",
+              "page": 1,
+              "line": 16,
+              "quote": "3 Standard Routine Factory Tests & Export Seaworthy Packing 1 Lot $60,000",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "The $60,000 base-price line combines export packing and routine factory testing. No separate packing price is stated."
+        },
+        {
+          "category": "startup_commissioning",
+          "label": "Site startup and commissioning",
+          "status": "excluded",
+          "price": 2800.0,
+          "price_basis": "per day",
+          "sources": [
+            {
+              "doc_id": "vendor_c_ironclad_power.pdf",
+              "page": 1,
+              "line": 21,
+              "quote": "customs clearance, site commissioning, and metal price variations per Page 3.",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "vendor_c_ironclad_power.pdf",
+              "page": 2,
+              "line": 13,
+              "quote": "2.3 Startup & Commissioning Services (Excluded)",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "vendor_c_ironclad_power.pdf",
+              "page": 2,
+              "line": 14,
+              "quote": "Site erection, testing, startup, and commissioning are strictly excluded from the base equipment price. If requested by Buyer, Vendor can\ndepute a commissioning specialist on a per-diem basis at $2,800 per day plus round-trip business airfare, visa, lodging, and local\ntransport.",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "vendor_c_ironclad_power.pdf",
+              "page": 4,
+              "line": 18,
+              "quote": "On-site commissioning, NETA testing, and field supervision are excluded.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "Startup and commissioning are outside the base scope. A commissioning specialist is available on request at the stated daily rate, plus round-trip business airfare, visa, lodging, and local transport."
+        },
+        {
+          "category": "field_testing_neta",
+          "label": "Site testing and NETA testing",
+          "status": "excluded",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "vendor_c_ironclad_power.pdf",
+              "page": 2,
+              "line": 14,
+              "quote": "Site erection, testing, startup, and commissioning are strictly excluded from the base equipment price.",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "vendor_c_ironclad_power.pdf",
+              "page": 4,
+              "line": 18,
+              "quote": "On-site commissioning, NETA testing, and field supervision are excluded.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "Routine factory testing does not cover site or NETA testing."
+        },
+        {
+          "category": "freight_delivery",
+          "label": "Factory pickup, ocean freight, port handling, drayage, and inland transport",
+          "status": "by_others",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "vendor_c_ironclad_power.pdf",
+              "page": 1,
+              "line": 20,
+              "quote": "exclusive of ocean/inland freight",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "vendor_c_ironclad_power.pdf",
+              "page": 3,
+              "line": 5,
+              "quote": "All equipment is quoted FOB Factory (Pune Works); freight is excluded. Risk of loss transfers to Buyer upon readiness for loading at\nVendor's factory gate. Ocean shipping, marine insurance, port handling, and US inland transport are entirely for Buyer's account.",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "vendor_c_ironclad_power.pdf",
+              "page": 3,
+              "line": 18,
+              "quote": "Buyer must arrange pickup within fourteen (14) calendar days of Vendor's Notice of Readiness for Dispatch.",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "vendor_c_ironclad_power.pdf",
+              "page": 4,
+              "line": 17,
+              "quote": "Freight, marine insurance, import customs duties, and drayage are excluded.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "Buyer arranges factory pickup and bears onward freight and port handling costs. The quote states that risk transfers when the equipment is ready for loading at the Pune factory gate."
+        },
+        {
+          "category": "insurance_transit",
+          "label": "Marine transit insurance",
+          "status": "by_others",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "vendor_c_ironclad_power.pdf",
+              "page": 3,
+              "line": 6,
+              "quote": "Ocean shipping, marine insurance, port handling, and US inland transport are entirely for Buyer's account.",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "vendor_c_ironclad_power.pdf",
+              "page": 4,
+              "line": 17,
+              "quote": "Freight, marine insurance, import customs duties, and drayage are excluded.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "Marine transit insurance is for Buyer's account and excluded from the base price."
+        },
+        {
+          "category": "customs_duties",
+          "label": "Customs clearance, import duties, tariffs, levies, and brokerage",
+          "status": "by_others",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "vendor_c_ironclad_power.pdf",
+              "page": 1,
+              "line": 20,
+              "quote": "exclusive of ocean/inland freight,\ncustoms clearance, site commissioning, and metal price variations per Page 3.",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "vendor_c_ironclad_power.pdf",
+              "page": 3,
+              "line": 15,
+              "quote": "All US import tariffs, Section 301/232 duties, anti-dumping levies, and customs brokerage fees—whether currently enacted or introduced\nafter quotation date—shall be passed through to and paid by Buyer.",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "vendor_c_ironclad_power.pdf",
+              "page": 4,
+              "line": 17,
+              "quote": "Freight, marine insurance, import customs duties, and drayage are excluded.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "Customs clearance is outside the base price. Buyer pays the listed import charges, including those introduced after the quotation date."
+        },
+        {
+          "category": "installation_anchoring",
+          "label": "Site erection, field supervision, and field removal or reinstallation labor",
+          "status": "excluded",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "vendor_c_ironclad_power.pdf",
+              "page": 2,
+              "line": 14,
+              "quote": "Site erection, testing, startup, and commissioning are strictly excluded from the base equipment price.",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "vendor_c_ironclad_power.pdf",
+              "page": 4,
+              "line": 18,
+              "quote": "On-site commissioning, NETA testing, and field supervision are excluded.",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "vendor_c_ironclad_power.pdf",
+              "page": 4,
+              "line": 9,
+              "quote": "Repair or replacement is strictly Ex-Works Pune; field removal and reinstallation labor are excluded.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "Site erection and field supervision are excluded. Field removal and reinstallation labor are also excluded for warranty repairs or replacements."
+        },
+        {
+          "category": "spare_parts",
+          "label": "Spare parts",
+          "status": "excluded",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "vendor_c_ironclad_power.pdf",
+              "page": 4,
+              "line": 19,
+              "quote": "Spare parts, special lifting beams, and seismic anchor kits are excluded.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": ""
+        },
+        {
+          "category": "special_tools",
+          "label": "Special lifting beams",
+          "status": "excluded",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "vendor_c_ironclad_power.pdf",
+              "page": 4,
+              "line": 19,
+              "quote": "Spare parts, special lifting beams, and seismic anchor kits are excluded.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "The exclusion applies to the lifting beams; it does not state who performs site rigging."
+        },
+        {
+          "category": "seismic_anchorage_isolation",
+          "label": "Seismic anchor kits",
+          "status": "excluded",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "vendor_c_ironclad_power.pdf",
+              "page": 4,
+              "line": 19,
+              "quote": "Spare parts, special lifting beams, and seismic anchor kits are excluded.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "The exclusion applies to the anchor kits; seismic certification is not addressed."
+        }
+      ],
+      "dropped_claims": [],
+      "model": "gpt-6.2-sol",
+      "cost_usd": 0.025336,
+      "latency_s": 22.876,
+      "cached": false
+    },
+    {
+      "bid_id": "vendor_d_solstice_grid",
+      "vendor": "Solstice Grid Technologies Inc.",
+      "doc_id": "vendor_d_solstice_grid.pdf",
+      "items": [
+        {
+          "category": "documentation_om",
+          "label": "Engineering submittals",
+          "status": "included",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "vendor_d_solstice_grid.pdf",
+              "page": 1,
+              "line": 15,
+              "quote": "C Engineering Submittals & Factory Acceptance Testing 1 Lot $60,000",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "Engineering submittals and factory acceptance testing share a $60,000 base-price lot with no separate prices."
+        },
+        {
+          "category": "factory_testing",
+          "label": "Factory acceptance testing",
+          "status": "included",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "vendor_d_solstice_grid.pdf",
+              "page": 1,
+              "line": 15,
+              "quote": "C Engineering Submittals & Factory Acceptance Testing 1 Lot $60,000",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "Factory acceptance testing and engineering submittals share a $60,000 base-price lot with no separate prices."
+        },
+        {
+          "category": "startup_commissioning",
+          "label": "On-site startup and commissioning",
+          "status": "included",
+          "price": 75000.0,
+          "price_basis": "itemized lot",
+          "sources": [
+            {
+              "doc_id": "vendor_d_solstice_grid.pdf",
+              "page": 1,
+              "line": 16,
+              "quote": "D On-Site Startup & Commissioning Package (Included) 1 Lot $75,000",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "vendor_d_solstice_grid.pdf",
+              "page": 1,
+              "line": 21,
+              "quote": "Startup and commissioning by Solstice field\nservice technicians is included in the lump-sum price.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "Solstice field service technicians perform the work; the itemized lot is part of the base price."
+        },
+        {
+          "category": "freight_delivery",
+          "label": "Domestic overland freight to project site",
+          "status": "included",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "vendor_d_solstice_grid.pdf",
+              "page": 2,
+              "line": 9,
+              "quote": "Pricing is FOB Destination (Project Alpha site) with domestic overland freight included.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "Delivery is quoted FOB Destination at the Project Alpha site."
+        },
+        {
+          "category": "customs_duties",
+          "label": "Import tariff pass-through",
+          "status": "excluded",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "vendor_d_solstice_grid.pdf",
+              "page": 2,
+              "line": 18,
+              "quote": "All SG-480X enclosures and bus assemblies are domestically fabricated; no import tariff pass-through applies to this\nquotation.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "The quote states that no import tariff pass-through applies; it does not separately address customs clearance or brokerage."
+        },
+        {
+          "category": "offloading_rigging",
+          "label": "Offloading and rigging",
+          "status": "by_others",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "vendor_d_solstice_grid.pdf",
+              "page": 3,
+              "line": 14,
+              "quote": "Offloading, rigging, and final anchoring to concrete pads are by Buyer's electrical contractor.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "Assigned to the buyer's electrical contractor."
+        },
+        {
+          "category": "installation_anchoring",
+          "label": "Final anchoring to concrete pads",
+          "status": "by_others",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "vendor_d_solstice_grid.pdf",
+              "page": 3,
+              "line": 14,
+              "quote": "Offloading, rigging, and final anchoring to concrete pads are by Buyer's electrical contractor.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "Final anchoring is assigned to the buyer's electrical contractor. The quote does not assign supply of the concrete pads."
+        },
+        {
+          "category": "arc_flash_study",
+          "label": "Third-party arc-flash study",
+          "status": "excluded",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "vendor_d_solstice_grid.pdf",
+              "page": 3,
+              "line": 15,
+              "quote": "Third-party arc-flash study and NETA field acceptance testing are excluded.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": ""
+        },
+        {
+          "category": "field_testing_neta",
+          "label": "NETA field acceptance testing",
+          "status": "excluded",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "vendor_d_solstice_grid.pdf",
+              "page": 3,
+              "line": 15,
+              "quote": "Third-party arc-flash study and NETA field acceptance testing are excluded.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "The included startup and commissioning package does not include NETA field acceptance testing."
+        },
+        {
+          "category": "sales_tax",
+          "label": "Applicable state and local sales taxes",
+          "status": "excluded",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "vendor_d_solstice_grid.pdf",
+              "page": 3,
+              "line": 16,
+              "quote": "Applicable state and local sales taxes are excluded and will be billed as required by law.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "Excluded from the quoted price and billed as required by law."
+        }
+      ],
+      "dropped_claims": [],
+      "model": "gpt-6.2-sol",
+      "cost_usd": 0.015906,
+      "latency_s": 13.216,
+      "cached": false
+    }
+  ]
 }

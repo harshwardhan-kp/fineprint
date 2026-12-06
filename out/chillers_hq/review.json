@@ -71,14 +71,6 @@
             {
               "doc_id": "chiller_1_borealis_thermal.pdf",
               "page": 1,
-              "line": 13,
-              "quote": "SUM Total Lump-Sum Proposal Price (USD) $2,210,000",
-              "match": "exact",
-              "match_score": 1.0
-            },
-            {
-              "doc_id": "chiller_1_borealis_thermal.pdf",
-              "page": 1,
               "line": 14,
               "quote": "Total Contract Price: USD $2,210,000 (Two Million Two Hundred Ten Thousand US Dollars), inclusive of freight to site and\nfactory-authorized startup and commissioning.",
               "match": "exact",
@@ -88,7 +80,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "The lump sum includes freight to site and factory-authorized startup and commissioning.",
+          "note": "The lump-sum price includes freight to site and factory-authorized startup and commissioning.",
           "dropped_claims": []
         },
         {
@@ -105,7 +97,7 @@
               "doc_id": "chiller_1_borealis_thermal.pdf",
               "page": 2,
               "line": 6,
-              "quote": "Proposal Validity Firm for ninety (90) calendar days from November 10, 2026 (through February 8, 2027).",
+              "quote": "Firm for ninety (90) calendar days from November 10, 2026 (through February 8, 2027).",
               "match": "exact",
               "match_score": 1.0
             }
@@ -113,7 +105,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "Validity is measured in calendar days from the issue date.",
+          "note": "The proposal remains valid through the stated expiry date. The separate metals escalation clause applies through delivery.",
           "dropped_claims": []
         },
         {
@@ -133,7 +125,7 @@
               "doc_id": "chiller_1_borealis_thermal.pdf",
               "page": 2,
               "line": 12,
-              "quote": "Metals Escalation Applies to 20% of base price tied to CRU Steel & Copper index through delivery; 4% trigger\ndeadband; hard cap of 2.5%.",
+              "quote": "Applies to 20% of base price tied to CRU Steel & Copper index through delivery; 4% trigger\ndeadband; hard cap of 2.5%.",
               "match": "exact",
               "match_score": 1.0
             }
@@ -141,7 +133,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "Only the stated share of the base price is exposed to metals escalation.",
+          "note": "Metals escalation applies only to the stated share of the base price and is subject to a deadband and hard cap.",
           "dropped_claims": []
         },
         {
@@ -158,7 +150,7 @@
               "doc_id": "chiller_1_borealis_thermal.pdf",
               "page": 2,
               "line": 14,
-              "quote": "Import Tariffs All customs duties and tariffs are absorbed by Borealis; no tariff pass-through applies.",
+              "quote": "All customs duties and tariffs are absorbed by Borealis; no tariff pass-through applies.",
               "match": "exact",
               "match_score": 1.0
             }
@@ -166,7 +158,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "No tariff pass-through to the buyer.",
+          "note": "No tariff pass-through applies.",
           "dropped_claims": []
         },
         {
@@ -177,7 +169,7 @@
           "params": {
             "deposit_pct": 10.0,
             "milestones": [
-              "10% deposit with PO",
+              "10% deposit with purchase order",
               "80% upon delivery to jobsite",
               "10% retention due 45 days after commissioning"
             ],
@@ -188,7 +180,7 @@
               "doc_id": "chiller_1_borealis_thermal.pdf",
               "page": 2,
               "line": 10,
-              "quote": "Payment Milestones 10% deposit with PO; 80% upon delivery to jobsite; 10% retention net forty-five (45) days after\ncommissioning.",
+              "quote": "10% deposit with PO; 80% upon delivery to jobsite; 10% retention net forty-five (45) days after\ncommissioning.",
               "match": "exact",
               "match_score": 1.0
             }
@@ -214,7 +206,7 @@
               "doc_id": "chiller_1_borealis_thermal.pdf",
               "page": 2,
               "line": 15,
-              "quote": "Schedule Liquidated Damages 0.5% of delayed equipment value per full week of unexcused delay, capped at 10% of total contract\nvalue.",
+              "quote": "0.5% of delayed equipment value per full week of unexcused delay, capped at 10% of total contract\nvalue.",
               "match": "exact",
               "match_score": 1.0
             }
@@ -222,7 +214,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "The weekly rate is based on delayed equipment value; the cap is based on total contract value.",
+          "note": "The weekly rate uses the delayed equipment value; the cap uses the total contract value.",
           "dropped_claims": []
         },
         {
@@ -239,7 +231,7 @@
               "doc_id": "chiller_1_borealis_thermal.pdf",
               "page": 2,
               "line": 17,
-              "quote": "Warranty Coverage Twenty-four (24) months parts and labor commencing upon substantial completion of the central\nplant.",
+              "quote": "Twenty-four (24) months parts and labor commencing upon substantial completion of the central\nplant.",
               "match": "exact",
               "match_score": 1.0
             }
@@ -247,7 +239,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "Parts and labor coverage begins at substantial completion of the central plant. No alternate shipment-based period is stated.",
+          "note": "Parts and labor coverage starts at substantial completion of the central plant. No shipment-based alternative is stated.",
           "dropped_claims": []
         },
         {
@@ -264,7 +256,7 @@
               "doc_id": "chiller_1_borealis_thermal.pdf",
               "page": 2,
               "line": 8,
-              "quote": "Delivery / Incoterm DDP (Delivered Duty Paid) Northgate Campus jobsite; heavy-haul freight and transit insurance\nincluded.",
+              "quote": "DDP (Delivered Duty Paid) Northgate Campus jobsite; heavy-haul freight and transit insurance\nincluded.",
               "match": "exact",
               "match_score": 1.0
             },
@@ -280,7 +272,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "Heavy-haul freight and transit insurance are included to the jobsite; the buyer handles rigging from the flatbed.",
+          "note": "Delivery is to the Northgate Campus jobsite. Heavy-haul freight and transit insurance are included; the buyer handles rigging from the flatbed onto the pads.",
           "dropped_claims": []
         },
         {
@@ -297,7 +289,7 @@
               "doc_id": "chiller_1_borealis_thermal.pdf",
               "page": 3,
               "line": 10,
-              "quote": "† Yard Storage & Holding Policy: If the central plant is not ready to accept delivery on the scheduled ship date, Borealis will store completed chillers\nin our climate-protected Milwaukee warehouse for forty-five (45) calendar days at zero cost; thereafter a storage fee of $2,200 per month shall be\ninvoiced until dispatch.",
+              "quote": "If the central plant is not ready to accept delivery on the scheduled ship date, Borealis will store completed chillers\nin our climate-protected Milwaukee warehouse for forty-five (45) calendar days at zero cost; thereafter a storage fee of $2,200 per month shall be\ninvoiced until dispatch.",
               "match": "exact",
               "match_score": 1.0
             }
@@ -305,7 +297,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "Storage applies if the site cannot accept delivery on the scheduled ship date. After the free period, the monthly fee runs until dispatch.",
+          "note": "If the site cannot accept delivery on the scheduled ship date, the monthly fee begins after the free storage period and continues until dispatch.",
           "dropped_claims": []
         },
         {
@@ -315,14 +307,14 @@
           "status": "present",
           "params": {
             "fee_pct": 12.0,
-            "schedule_note": "Applies to buyer convenience termination before shipment."
+            "schedule_note": "Applies to termination for buyer convenience before shipment."
           },
           "sources": [
             {
               "doc_id": "chiller_1_borealis_thermal.pdf",
               "page": 2,
               "line": 21,
-              "quote": "Cancellation Terms 12% cancellation fee if terminated for Buyer convenience prior to shipment.",
+              "quote": "12% cancellation fee if terminated for Buyer convenience prior to shipment.",
               "match": "exact",
               "match_score": 1.0
             }
@@ -347,7 +339,7 @@
               "doc_id": "chiller_1_borealis_thermal.pdf",
               "page": 2,
               "line": 22,
-              "quote": "Change Order Schedule Authorized post-release modifications billed at $165 per hour labor plus 10% material markup.",
+              "quote": "Authorized post-release modifications billed at $165 per hour labor plus 10% material markup.",
               "match": "exact",
               "match_score": 1.0
             }
@@ -355,7 +347,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "Rates apply to authorized post-release modifications; the markup applies to materials.",
+          "note": "The rates apply to authorized post-release modifications. The markup applies to materials.",
           "dropped_claims": []
         },
         {
@@ -373,7 +365,7 @@
               "doc_id": "chiller_1_borealis_thermal.pdf",
               "page": 2,
               "line": 7,
-              "quote": "Production Lead Time Twenty-six (26) to thirty (30) weeks ARO (after receipt of Purchase Order).",
+              "quote": "Twenty-six (26) to thirty (30) weeks ARO (after receipt of Purchase Order).",
               "match": "exact",
               "match_score": 1.0
             }
@@ -381,7 +373,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "The range is for production and is measured from receipt of the purchase order.",
+          "note": "The stated range is for production lead time, measured from receipt of the purchase order.",
           "dropped_claims": []
         },
         {
@@ -405,7 +397,7 @@
               "doc_id": "chiller_1_borealis_thermal.pdf",
               "page": 2,
               "line": 19,
-              "quote": "Startup & Commissioning Included in lump-sum price (factory technicians for pre-start inspection, initial run, and controls\nhandoff).",
+              "quote": "Included in lump-sum price (factory technicians for pre-start inspection, initial run, and controls\nhandoff).",
               "match": "exact",
               "match_score": 1.0
             }
@@ -413,13 +405,13 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "The lump sum includes refrigerant trim and factory technicians for pre-start inspection, initial run, and controls handoff. No daily rate is stated.",
+          "note": "The lump sum includes refrigerant trim and factory technician services for pre-start inspection, initial run, and controls handoff. No daily rate is stated.",
           "dropped_claims": []
         }
       ],
       "model": "gpt-6.2-sol",
-      "cost_usd": 0.019824,
-      "latency_s": 17.694,
+      "cost_usd": 0.019464,
+      "latency_s": 18.076,
       "cached": false
     },
     {
@@ -449,7 +441,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "The lump-sum base price covers the chillers, factory run-test certificates, and standard export crating. The commercial rider separately allows escalation and tariff pass-through.",
+          "note": "Base price covers three chiller units, factory run-test certificates, and standard export crating.",
           "dropped_claims": []
         },
         {
@@ -483,7 +475,7 @@
           "type": "escalation",
           "status": "present",
           "params": {
-            "index": "LME Metals & HRC Steel",
+            "index": "LME Metals & HRC Steel indices",
             "share_pct": 40.0,
             "until": "shipment",
             "trigger_pct": 0.0,
@@ -494,15 +486,7 @@
               "doc_id": "chiller_2_veridian_cooling.pdf",
               "page": 2,
               "line": 6,
-              "quote": "Equipment pricing is subject to uncapped escalation until shipment tied to LME Metals &\nHRC Steel indices.",
-              "match": "exact",
-              "match_score": 1.0
-            },
-            {
-              "doc_id": "chiller_2_veridian_cooling.pdf",
-              "page": 2,
-              "line": 7,
-              "quote": "Escalation applies to forty percent (40%) of the base contract price with a zero percent (0%) trigger\nthreshold and no cap or ceiling.",
+              "quote": "Equipment pricing is subject to uncapped escalation until shipment tied to LME Metals &\nHRC Steel indices. Escalation applies to forty percent (40%) of the base contract price with a zero percent (0%) trigger\nthreshold and no cap or ceiling.",
               "match": "exact",
               "match_score": 1.0
             }
@@ -510,7 +494,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "Escalation is uncapped and applies to the stated share of the base contract price.",
+          "note": "The 40% is the share of the base contract price exposed to escalation, not a cap. The rider does not specify how the two indices are weighted.",
           "dropped_claims": []
         },
         {
@@ -520,7 +504,7 @@
           "status": "present",
           "params": {
             "applies": true,
-            "note": "New or increased US import tariffs, border adjustment taxes, and customs duties on units or sub-assemblies are passed through to the buyer at actual cost."
+            "note": "New or increased US import tariffs, border adjustment taxes, or customs duties on units or sub-assemblies are passed through to Buyer at actual cost."
           },
           "sources": [
             {
@@ -535,7 +519,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "The buyer bears qualifying new or increased charges at actual cost.",
+          "note": "The clause covers new or increased charges.",
           "dropped_claims": []
         },
         {
@@ -546,9 +530,9 @@
           "params": {
             "deposit_pct": 30.0,
             "milestones": [
-              "30% non-refundable deposit with purchase order",
+              "30% non-refundable deposit with Purchase Order",
               "60% prior to factory release",
-              "10% net 15 days from shipment date"
+              "10% payable net 15 days from shipment date"
             ],
             "net_days": 15
           },
@@ -565,7 +549,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "Net 15 applies only to the final installment and is measured from shipment.",
+          "note": "Net 15 applies only to the final installment.",
           "dropped_claims": []
         },
         {
@@ -589,7 +573,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "Liquidated damages, delay penalties, and consequential damages are expressly excluded.",
+          "note": "The exclusion also covers delay penalties and consequential damages; delivery dates are non-binding.",
           "dropped_claims": []
         },
         {
@@ -631,7 +615,7 @@
               "doc_id": "chiller_2_veridian_cooling.pdf",
               "page": 1,
               "line": 15,
-              "quote": "this price is EXW Factory (Monterrey plant), meaning freight, heavy-haul transport, and insurance are excluded and\narranged by Buyer.",
+              "quote": "EXW Factory (Monterrey plant), meaning freight, heavy-haul transport, and insurance are excluded and\narranged by Buyer.",
               "match": "exact",
               "match_score": 1.0
             },
@@ -647,7 +631,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "The buyer arranges freight, heavy-haul transport, and insurance from the Monterrey plant. Rigging, cranes, and customs brokerage are also excluded.",
+          "note": "Buyer arranges freight, heavy-haul transport, and insurance from the Monterrey factory. Rigging, cranes, and customs brokerage are also excluded.",
           "dropped_claims": []
         },
         {
@@ -672,7 +656,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "The free pickup period starts at readiness notice. The monthly storage charge is prorated weekly.",
+          "note": "The pickup window runs from the readiness notice. The monthly fee is prorated weekly.",
           "dropped_claims": []
         },
         {
@@ -682,7 +666,7 @@
           "status": "present",
           "params": {
             "fee_pct": 30.0,
-            "schedule_note": "Fee applies to buyer cancellation after order acknowledgement."
+            "schedule_note": "Buyer cancellation after order acknowledgement incurs a 30% fee."
           },
           "sources": [
             {
@@ -705,7 +689,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "The rider does not state whether the non-refundable deposit is credited against the cancellation fee.",
+          "note": "The rider does not state the fee calculation base or whether the non-refundable deposit is credited against the fee.",
           "dropped_claims": []
         },
         {
@@ -730,7 +714,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "The hourly rate applies to post-PO engineering or fabrication changes. The markup applies to materials.",
+          "note": "The hourly rate applies to post-PO engineering or fabrication changes; the markup applies to materials.",
           "dropped_claims": []
         },
         {
@@ -764,7 +748,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "The clock starts only after receipt of both final signed submittal approval and the initial deposit. The quoted range is a factory estimate, not a binding delivery commitment.",
+          "note": "The factory lead-time clock starts only after Veridian receives both final signed submittal approval and the initial deposit.",
           "dropped_claims": []
         },
         {
@@ -781,15 +765,7 @@
               "doc_id": "chiller_2_veridian_cooling.pdf",
               "page": 1,
               "line": 20,
-              "quote": "On-site startup and commissioning are excluded from the $2,145,000 price.",
-              "match": "exact",
-              "match_score": 1.0
-            },
-            {
-              "doc_id": "chiller_2_veridian_cooling.pdf",
-              "page": 1,
-              "line": 20,
-              "quote": "We can provide a factory\ncommissioning technician on a T&M; basis at $3,200 per day plus travel expenses.",
+              "quote": "On-site startup and commissioning are excluded from the $2,145,000 price. We can provide a factory\ncommissioning technician on a T&M; basis at $3,200 per day plus travel expenses.",
               "match": "exact",
               "match_score": 1.0
             },
@@ -805,13 +781,13 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "A factory commissioning technician is available separately on a time-and-materials basis, with travel expenses additional. Refrigerant field charging is also excluded.",
+          "note": "A factory commissioning technician is available separately on a time-and-materials basis, with travel expenses extra. Refrigerant field charging is also excluded.",
           "dropped_claims": []
         }
       ],
       "model": "gpt-6.2-sol",
-      "cost_usd": 0.02092,
-      "latency_s": 19.002,
+      "cost_usd": 0.02074,
+      "latency_s": 19.391,
       "cached": false
     },
     {
@@ -832,8 +808,24 @@
             {
               "doc_id": "chiller_3_alpenglow_hvac.pdf",
               "page": 1,
+              "line": 9,
+              "quote": "Base Bid Three (3) AG-1100W 1,200-Ton Water-Cooled Centrifugal Chillers w/ VFDs $2,190,000",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "chiller_3_alpenglow_hvac.pdf",
+              "page": 1,
               "line": 12,
               "quote": "TOTAL BID Total Lump-Sum Bid Price (USD) $2,340,000",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "chiller_3_alpenglow_hvac.pdf",
+              "page": 1,
+              "line": 14,
+              "quote": "lump-sum base price of $2,340,000 USD (Two Million Three Hundred Forty Thousand US Dollars).",
               "match": "exact",
               "match_score": 1.0
             }
@@ -841,7 +833,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "The total lump-sum bid includes equipment, factory testing, and field startup, commissioning, and owner training.",
+          "note": "The quoted lump sum includes factory testing and field services. The lower Base Bid line is for equipment only.",
           "dropped_claims": []
         },
         {
@@ -858,7 +850,7 @@
               "doc_id": "chiller_3_alpenglow_hvac.pdf",
               "page": 2,
               "line": 4,
-              "quote": "This bid shall remain firm for acceptance for sixty (60) calendar days from November 10, 2026 (expiring January 9,\n2027).",
+              "quote": "§1. Bid Validity. This bid shall remain firm for acceptance for sixty (60) calendar days from November 10, 2026 (expiring January 9,\n2027).",
               "match": "exact",
               "match_score": 1.0
             }
@@ -886,7 +878,7 @@
               "doc_id": "chiller_3_alpenglow_hvac.pdf",
               "page": 2,
               "line": 11,
-              "quote": "Escalation indexed to the Steel & Copper Index applies to twenty-five percent (25%) of base price through\nshipment, subject to a two percent (2%) deadband trigger and a maximum cap of five percent (5%) of total contract value.",
+              "quote": "§5. Commodity Escalation. Escalation indexed to the Steel & Copper Index applies to twenty-five percent (25%) of base price through\nshipment, subject to a two percent (2%) deadband trigger and a maximum cap of five percent (5%) of total contract value.",
               "match": "exact",
               "match_score": 1.0
             }
@@ -894,7 +886,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "The indexed share is based on the base price; the cap is based on total contract value.",
+          "note": "The adjustable share is calculated on the base price, while the cap is calculated on total contract value.",
           "dropped_claims": []
         },
         {
@@ -911,7 +903,7 @@
               "doc_id": "chiller_3_alpenglow_hvac.pdf",
               "page": 2,
               "line": 17,
-              "quote": "Any newly enacted or increased import tariffs or duties on foreign-sourced compressors or VFD semiconductors\nimposed after November 10, 2026 shall be reimbursed by Buyer at documented cost.",
+              "quote": "§8. Import Tariffs. Any newly enacted or increased import tariffs or duties on foreign-sourced compressors or VFD semiconductors\nimposed after November 10, 2026 shall be reimbursed by Buyer at documented cost.",
               "match": "exact",
               "match_score": 1.0
             }
@@ -919,7 +911,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "No separate tariff reimbursement cap is stated.",
+          "note": "No cap is stated for tariff reimbursement.",
           "dropped_claims": []
         },
         {
@@ -941,7 +933,7 @@
               "doc_id": "chiller_3_alpenglow_hvac.pdf",
               "page": 2,
               "line": 9,
-              "quote": "Twenty percent (20%) mobilization deposit upon Purchase Order; seventy percent (70%) upon delivery to jobsite;\nand ten percent (10%) net thirty (30) days after delivery.",
+              "quote": "§4. Payment Terms. Twenty percent (20%) mobilization deposit upon Purchase Order; seventy percent (70%) upon delivery to jobsite;\nand ten percent (10%) net thirty (30) days after delivery.",
               "match": "exact",
               "match_score": 1.0
             }
@@ -949,7 +941,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "Net 30 applies only to the final installment.",
+          "note": "The net payment period applies only to the final installment.",
           "dropped_claims": []
         },
         {
@@ -967,7 +959,7 @@
               "doc_id": "chiller_3_alpenglow_hvac.pdf",
               "page": 2,
               "line": 15,
-              "quote": "For unexcused late delivery beyond a ten (10) day grace period, Seller accepts liquidated damages at zero\npoint two five percent (0.25%) per week of delay, up to an aggregate cap of five percent (5%) of the delayed equipment price.",
+              "quote": "§7. Liquidated Damages. For unexcused late delivery beyond a ten (10) day grace period, Seller accepts liquidated damages at zero\npoint two five percent (0.25%) per week of delay, up to an aggregate cap of five percent (5%) of the delayed equipment price.",
               "match": "exact",
               "match_score": 1.0
             }
@@ -975,7 +967,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "Applies to unexcused late delivery after a 10-day grace period. The aggregate cap is based on the delayed equipment price.",
+          "note": "Applies to unexcused late delivery after a 10-day grace period. The cap is based on the delayed equipment price, not total contract value.",
           "dropped_claims": []
         },
         {
@@ -993,7 +985,15 @@
               "doc_id": "chiller_3_alpenglow_hvac.pdf",
               "page": 2,
               "line": 13,
-              "quote": "Alpenglow warrants the AG-1100W chillers against defects in material and\nworkmanship for eighteen (18) months from substantial completion of the central plant.",
+              "quote": "§6. Equipment Warranty (See Addendum Note B). Alpenglow warrants the AG-1100W chillers against defects in material and\nworkmanship for eighteen (18) months from substantial completion of the central plant.",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "chiller_3_alpenglow_hvac.pdf",
+              "page": 3,
+              "line": 7,
+              "quote": "ADDENDUM NOTES (SUPERSEDING CLARIFICATIONS)",
               "match": "exact",
               "match_score": 1.0
             },
@@ -1009,7 +1009,7 @@
           "confidence": 0.5,
           "needs_human": true,
           "critical": false,
-          "note": "The fields capture both warranty statements. Addendum Note B expressly supersedes the 18-month term in §6 and limits the warranty to 12 months from factory shipment, with no extension to substantial completion.",
+          "note": "The fields record both conflicting provisions. Addendum Note B expressly supersedes §6, so the quoted controlling warranty is 12 months from factory shipment, with no extension to substantial completion.",
           "dropped_claims": []
         },
         {
@@ -1026,7 +1026,7 @@
               "doc_id": "chiller_3_alpenglow_hvac.pdf",
               "page": 2,
               "line": 7,
-              "quote": "Equipment is furnished FOB Destination (Northgate Campus Central Plant), with flatbed freight and\ntransit insurance included.",
+              "quote": "§3. Freight & Title Transfer. Equipment is furnished FOB Destination (Northgate Campus Central Plant), with flatbed freight and\ntransit insurance included.",
               "match": "exact",
               "match_score": 1.0
             },
@@ -1042,7 +1042,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "Flatbed freight and transit insurance are included. Offloading, rigging, and isolation pad installation are the buyer's responsibility.",
+          "note": "Flatbed freight and transit insurance are included. The buyer handles offloading, rigging, and isolation pad installation.",
           "dropped_claims": []
         },
         {
@@ -1085,7 +1085,7 @@
               "doc_id": "chiller_3_alpenglow_hvac.pdf",
               "page": 2,
               "line": 19,
-              "quote": "Post-award engineering or shop modifications shall be billed at $190 per hour labor plus a fifteen percent\n(15%) markup on materials.",
+              "quote": "§9. Change Order Rates. Post-award engineering or shop modifications shall be billed at $190 per hour labor plus a fifteen percent\n(15%) markup on materials.",
               "match": "exact",
               "match_score": 1.0
             }
@@ -1111,7 +1111,7 @@
               "doc_id": "chiller_3_alpenglow_hvac.pdf",
               "page": 2,
               "line": 6,
-              "quote": "Estimated manufacturing lead time is thirty (30) to thirty-four (34) weeks ARO (after receipt of Purchase Order).",
+              "quote": "§2. Delivery Schedule. Estimated manufacturing lead time is thirty (30) to thirty-four (34) weeks ARO (after receipt of Purchase Order).",
               "match": "exact",
               "match_score": 1.0
             }
@@ -1119,7 +1119,7 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": true,
-          "note": "This is an estimated manufacturing lead time, not a guaranteed jobsite delivery date.",
+          "note": "This is an estimated manufacturing lead time, not a guaranteed jobsite delivery interval.",
           "dropped_claims": []
         },
         {
@@ -1159,13 +1159,13 @@
           "confidence": 0.95,
           "needs_human": false,
           "critical": false,
-          "note": "The bid lists on-site startup, commissioning, and owner training as included and separately confirms factory startup and commissioning. No daily rate is stated.",
+          "note": "The bid includes factory startup and commissioning, on-site startup and commissioning, and owner training. Final refrigerant trim charge is performed during commissioning. No daily rate is stated.",
           "dropped_claims": []
         }
       ],
       "model": "gpt-6.2-sol",
-      "cost_usd": 0.021302,
-      "latency_s": 19.309,
+      "cost_usd": 0.022492,
+      "latency_s": 21.222,
       "cached": false
     }
   ],
@@ -1189,8 +1189,8 @@
               "source": {
                 "doc_id": "chiller_1_borealis_thermal.pdf",
                 "page": 1,
-                "line": 13,
-                "quote": "SUM Total Lump-Sum Proposal Price (USD) $2,210,000",
+                "line": 14,
+                "quote": "Total Contract Price: USD $2,210,000 (Two Million Two Hundred Ten Thousand US Dollars), inclusive of freight to site and\nfactory-authorized startup and commissioning.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -1203,7 +1203,7 @@
                 "doc_id": "chiller_1_borealis_thermal.pdf",
                 "page": 2,
                 "line": 12,
-                "quote": "Metals Escalation Applies to 20% of base price tied to CRU Steel & Copper index through delivery; 4% trigger\ndeadband; hard cap of 2.5%.",
+                "quote": "Applies to 20% of base price tied to CRU Steel & Copper index through delivery; 4% trigger\ndeadband; hard cap of 2.5%.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -1216,7 +1216,7 @@
                 "doc_id": "chiller_1_borealis_thermal.pdf",
                 "page": 2,
                 "line": 12,
-                "quote": "Metals Escalation Applies to 20% of base price tied to CRU Steel & Copper index through delivery; 4% trigger\ndeadband; hard cap of 2.5%.",
+                "quote": "Applies to 20% of base price tied to CRU Steel & Copper index through delivery; 4% trigger\ndeadband; hard cap of 2.5%.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -1229,7 +1229,7 @@
                 "doc_id": "chiller_1_borealis_thermal.pdf",
                 "page": 2,
                 "line": 12,
-                "quote": "Metals Escalation Applies to 20% of base price tied to CRU Steel & Copper index through delivery; 4% trigger\ndeadband; hard cap of 2.5%.",
+                "quote": "Applies to 20% of base price tied to CRU Steel & Copper index through delivery; 4% trigger\ndeadband; hard cap of 2.5%.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -1242,7 +1242,7 @@
                 "doc_id": "chiller_1_borealis_thermal.pdf",
                 "page": 2,
                 "line": 12,
-                "quote": "Metals Escalation Applies to 20% of base price tied to CRU Steel & Copper index through delivery; 4% trigger\ndeadband; hard cap of 2.5%.",
+                "quote": "Applies to 20% of base price tied to CRU Steel & Copper index through delivery; 4% trigger\ndeadband; hard cap of 2.5%.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -1255,7 +1255,7 @@
                 "doc_id": "chiller_1_borealis_thermal.pdf",
                 "page": 2,
                 "line": 12,
-                "quote": "Metals Escalation Applies to 20% of base price tied to CRU Steel & Copper index through delivery; 4% trigger\ndeadband; hard cap of 2.5%.",
+                "quote": "Applies to 20% of base price tied to CRU Steel & Copper index through delivery; 4% trigger\ndeadband; hard cap of 2.5%.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -1301,8 +1301,8 @@
               "source": {
                 "doc_id": "chiller_1_borealis_thermal.pdf",
                 "page": 1,
-                "line": 13,
-                "quote": "SUM Total Lump-Sum Proposal Price (USD) $2,210,000",
+                "line": 14,
+                "quote": "Total Contract Price: USD $2,210,000 (Two Million Two Hundred Ten Thousand US Dollars), inclusive of freight to site and\nfactory-authorized startup and commissioning.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -1333,7 +1333,7 @@
                 "doc_id": "chiller_1_borealis_thermal.pdf",
                 "page": 2,
                 "line": 6,
-                "quote": "Proposal Validity Firm for ninety (90) calendar days from November 10, 2026 (through February 8, 2027).",
+                "quote": "Firm for ninety (90) calendar days from November 10, 2026 (through February 8, 2027).",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -1366,8 +1366,8 @@
               "source": {
                 "doc_id": "chiller_1_borealis_thermal.pdf",
                 "page": 1,
-                "line": 13,
-                "quote": "SUM Total Lump-Sum Proposal Price (USD) $2,210,000",
+                "line": 14,
+                "quote": "Total Contract Price: USD $2,210,000 (Two Million Two Hundred Ten Thousand US Dollars), inclusive of freight to site and\nfactory-authorized startup and commissioning.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -1414,7 +1414,7 @@
                 "doc_id": "chiller_1_borealis_thermal.pdf",
                 "page": 2,
                 "line": 15,
-                "quote": "Schedule Liquidated Damages 0.5% of delayed equipment value per full week of unexcused delay, capped at 10% of total contract\nvalue.",
+                "quote": "0.5% of delayed equipment value per full week of unexcused delay, capped at 10% of total contract\nvalue.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -1427,7 +1427,7 @@
                 "doc_id": "chiller_1_borealis_thermal.pdf",
                 "page": 2,
                 "line": 15,
-                "quote": "Schedule Liquidated Damages 0.5% of delayed equipment value per full week of unexcused delay, capped at 10% of total contract\nvalue.",
+                "quote": "0.5% of delayed equipment value per full week of unexcused delay, capped at 10% of total contract\nvalue.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -1451,8 +1451,8 @@
               "source": {
                 "doc_id": "chiller_1_borealis_thermal.pdf",
                 "page": 1,
-                "line": 13,
-                "quote": "SUM Total Lump-Sum Proposal Price (USD) $2,210,000",
+                "line": 14,
+                "quote": "Total Contract Price: USD $2,210,000 (Two Million Two Hundred Ten Thousand US Dollars), inclusive of freight to site and\nfactory-authorized startup and commissioning.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -1465,7 +1465,7 @@
                 "doc_id": "chiller_1_borealis_thermal.pdf",
                 "page": 2,
                 "line": 17,
-                "quote": "Warranty Coverage Twenty-four (24) months parts and labor commencing upon substantial completion of the central\nplant.",
+                "quote": "Twenty-four (24) months parts and labor commencing upon substantial completion of the central\nplant.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -1490,7 +1490,7 @@
                 "doc_id": "chiller_1_borealis_thermal.pdf",
                 "page": 2,
                 "line": 17,
-                "quote": "Warranty Coverage Twenty-four (24) months parts and labor commencing upon substantial completion of the central\nplant.",
+                "quote": "Twenty-four (24) months parts and labor commencing upon substantial completion of the central\nplant.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -1528,7 +1528,7 @@
                 "doc_id": "chiller_1_borealis_thermal.pdf",
                 "page": 2,
                 "line": 8,
-                "quote": "Delivery / Incoterm DDP (Delivered Duty Paid) Northgate Campus jobsite; heavy-haul freight and transit insurance\nincluded.",
+                "quote": "DDP (Delivered Duty Paid) Northgate Campus jobsite; heavy-haul freight and transit insurance\nincluded.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -1568,7 +1568,7 @@
                 "doc_id": "chiller_1_borealis_thermal.pdf",
                 "page": 3,
                 "line": 10,
-                "quote": "† Yard Storage & Holding Policy: If the central plant is not ready to accept delivery on the scheduled ship date, Borealis will store completed chillers\nin our climate-protected Milwaukee warehouse for forty-five (45) calendar days at zero cost; thereafter a storage fee of $2,200 per month shall be\ninvoiced until dispatch.",
+                "quote": "If the central plant is not ready to accept delivery on the scheduled ship date, Borealis will store completed chillers\nin our climate-protected Milwaukee warehouse for forty-five (45) calendar days at zero cost; thereafter a storage fee of $2,200 per month shall be\ninvoiced until dispatch.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -1581,7 +1581,7 @@
                 "doc_id": "chiller_1_borealis_thermal.pdf",
                 "page": 3,
                 "line": 10,
-                "quote": "† Yard Storage & Holding Policy: If the central plant is not ready to accept delivery on the scheduled ship date, Borealis will store completed chillers\nin our climate-protected Milwaukee warehouse for forty-five (45) calendar days at zero cost; thereafter a storage fee of $2,200 per month shall be\ninvoiced until dispatch.",
+                "quote": "If the central plant is not ready to accept delivery on the scheduled ship date, Borealis will store completed chillers\nin our climate-protected Milwaukee warehouse for forty-five (45) calendar days at zero cost; thereafter a storage fee of $2,200 per month shall be\ninvoiced until dispatch.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -1605,8 +1605,8 @@
               "source": {
                 "doc_id": "chiller_1_borealis_thermal.pdf",
                 "page": 1,
-                "line": 13,
-                "quote": "SUM Total Lump-Sum Proposal Price (USD) $2,210,000",
+                "line": 14,
+                "quote": "Total Contract Price: USD $2,210,000 (Two Million Two Hundred Ten Thousand US Dollars), inclusive of freight to site and\nfactory-authorized startup and commissioning.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -1619,7 +1619,7 @@
                 "doc_id": "chiller_1_borealis_thermal.pdf",
                 "page": 2,
                 "line": 10,
-                "quote": "Payment Milestones 10% deposit with PO; 80% upon delivery to jobsite; 10% retention net forty-five (45) days after\ncommissioning.",
+                "quote": "10% deposit with PO; 80% upon delivery to jobsite; 10% retention net forty-five (45) days after\ncommissioning.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -1659,8 +1659,8 @@
               "source": {
                 "doc_id": "chiller_1_borealis_thermal.pdf",
                 "page": 1,
-                "line": 13,
-                "quote": "SUM Total Lump-Sum Proposal Price (USD) $2,210,000",
+                "line": 14,
+                "quote": "Total Contract Price: USD $2,210,000 (Two Million Two Hundred Ten Thousand US Dollars), inclusive of freight to site and\nfactory-authorized startup and commissioning.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -1673,7 +1673,7 @@
                 "doc_id": "chiller_1_borealis_thermal.pdf",
                 "page": 2,
                 "line": 21,
-                "quote": "Cancellation Terms 12% cancellation fee if terminated for Buyer convenience prior to shipment.",
+                "quote": "12% cancellation fee if terminated for Buyer convenience prior to shipment.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -1704,7 +1704,7 @@
                 "doc_id": "chiller_1_borealis_thermal.pdf",
                 "page": 2,
                 "line": 22,
-                "quote": "Change Order Schedule Authorized post-release modifications billed at $165 per hour labor plus 10% material markup.",
+                "quote": "Authorized post-release modifications billed at $165 per hour labor plus 10% material markup.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -1770,7 +1770,7 @@
                 "doc_id": "chiller_1_borealis_thermal.pdf",
                 "page": 2,
                 "line": 7,
-                "quote": "Production Lead Time Twenty-six (26) to thirty (30) weeks ARO (after receipt of Purchase Order).",
+                "quote": "Twenty-six (26) to thirty (30) weeks ARO (after receipt of Purchase Order).",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -1820,7 +1820,10 @@
           "lead_time_history.csv (84 historical chiller orders)"
         ]
       },
-      "unpriced_risks": []
+      "unpriced_risks": [
+        "scope: other:export_crating",
+        "scope: training"
+      ]
     },
     {
       "bid_id": "chiller_2_veridian_cooling",
@@ -1849,13 +1852,13 @@
             },
             {
               "name": "index",
-              "value": "LME Metals & HRC Steel",
+              "value": "LME Metals & HRC Steel indices",
               "origin": "document",
               "source": {
                 "doc_id": "chiller_2_veridian_cooling.pdf",
                 "page": 2,
                 "line": 6,
-                "quote": "Equipment pricing is subject to uncapped escalation until shipment tied to LME Metals &\nHRC Steel indices.",
+                "quote": "Equipment pricing is subject to uncapped escalation until shipment tied to LME Metals &\nHRC Steel indices. Escalation applies to forty percent (40%) of the base contract price with a zero percent (0%) trigger\nthreshold and no cap or ceiling.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -1868,7 +1871,7 @@
                 "doc_id": "chiller_2_veridian_cooling.pdf",
                 "page": 2,
                 "line": 6,
-                "quote": "Equipment pricing is subject to uncapped escalation until shipment tied to LME Metals &\nHRC Steel indices.",
+                "quote": "Equipment pricing is subject to uncapped escalation until shipment tied to LME Metals &\nHRC Steel indices. Escalation applies to forty percent (40%) of the base contract price with a zero percent (0%) trigger\nthreshold and no cap or ceiling.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -1881,7 +1884,7 @@
                 "doc_id": "chiller_2_veridian_cooling.pdf",
                 "page": 2,
                 "line": 6,
-                "quote": "Equipment pricing is subject to uncapped escalation until shipment tied to LME Metals &\nHRC Steel indices.",
+                "quote": "Equipment pricing is subject to uncapped escalation until shipment tied to LME Metals &\nHRC Steel indices. Escalation applies to forty percent (40%) of the base contract price with a zero percent (0%) trigger\nthreshold and no cap or ceiling.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -1894,7 +1897,7 @@
                 "doc_id": "chiller_2_veridian_cooling.pdf",
                 "page": 2,
                 "line": 6,
-                "quote": "Equipment pricing is subject to uncapped escalation until shipment tied to LME Metals &\nHRC Steel indices.",
+                "quote": "Equipment pricing is subject to uncapped escalation until shipment tied to LME Metals &\nHRC Steel indices. Escalation applies to forty percent (40%) of the base contract price with a zero percent (0%) trigger\nthreshold and no cap or ceiling.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -1907,7 +1910,7 @@
                 "doc_id": "chiller_2_veridian_cooling.pdf",
                 "page": 2,
                 "line": 6,
-                "quote": "Equipment pricing is subject to uncapped escalation until shipment tied to LME Metals &\nHRC Steel indices.",
+                "quote": "Equipment pricing is subject to uncapped escalation until shipment tied to LME Metals &\nHRC Steel indices. Escalation applies to forty percent (40%) of the base contract price with a zero percent (0%) trigger\nthreshold and no cap or ceiling.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -2177,7 +2180,7 @@
                 "doc_id": "chiller_2_veridian_cooling.pdf",
                 "page": 1,
                 "line": 15,
-                "quote": "this price is EXW Factory (Monterrey plant), meaning freight, heavy-haul transport, and insurance are excluded and\narranged by Buyer.",
+                "quote": "EXW Factory (Monterrey plant), meaning freight, heavy-haul transport, and insurance are excluded and\narranged by Buyer.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -2461,7 +2464,7 @@
                 "doc_id": "chiller_2_veridian_cooling.pdf",
                 "page": 1,
                 "line": 20,
-                "quote": "On-site startup and commissioning are excluded from the $2,145,000 price.",
+                "quote": "On-site startup and commissioning are excluded from the $2,145,000 price. We can provide a factory\ncommissioning technician on a T&M; basis at $3,200 per day plus travel expenses.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -2474,7 +2477,7 @@
                 "doc_id": "chiller_2_veridian_cooling.pdf",
                 "page": 1,
                 "line": 20,
-                "quote": "On-site startup and commissioning are excluded from the $2,145,000 price.",
+                "quote": "On-site startup and commissioning are excluded from the $2,145,000 price. We can provide a factory\ncommissioning technician on a T&M; basis at $3,200 per day plus travel expenses.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -2563,7 +2566,10 @@
           "lead_time_history.csv (84 historical chiller orders)"
         ]
       },
-      "unpriced_risks": []
+      "unpriced_risks": [
+        "scope: refrigerant_charge",
+        "scope: training"
+      ]
     },
     {
       "bid_id": "chiller_3_alpenglow_hvac",
@@ -2584,8 +2590,8 @@
               "source": {
                 "doc_id": "chiller_3_alpenglow_hvac.pdf",
                 "page": 1,
-                "line": 12,
-                "quote": "TOTAL BID Total Lump-Sum Bid Price (USD) $2,340,000",
+                "line": 9,
+                "quote": "Base Bid Three (3) AG-1100W 1,200-Ton Water-Cooled Centrifugal Chillers w/ VFDs $2,190,000",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -2598,7 +2604,7 @@
                 "doc_id": "chiller_3_alpenglow_hvac.pdf",
                 "page": 2,
                 "line": 11,
-                "quote": "Escalation indexed to the Steel & Copper Index applies to twenty-five percent (25%) of base price through\nshipment, subject to a two percent (2%) deadband trigger and a maximum cap of five percent (5%) of total contract value.",
+                "quote": "§5. Commodity Escalation. Escalation indexed to the Steel & Copper Index applies to twenty-five percent (25%) of base price through\nshipment, subject to a two percent (2%) deadband trigger and a maximum cap of five percent (5%) of total contract value.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -2611,7 +2617,7 @@
                 "doc_id": "chiller_3_alpenglow_hvac.pdf",
                 "page": 2,
                 "line": 11,
-                "quote": "Escalation indexed to the Steel & Copper Index applies to twenty-five percent (25%) of base price through\nshipment, subject to a two percent (2%) deadband trigger and a maximum cap of five percent (5%) of total contract value.",
+                "quote": "§5. Commodity Escalation. Escalation indexed to the Steel & Copper Index applies to twenty-five percent (25%) of base price through\nshipment, subject to a two percent (2%) deadband trigger and a maximum cap of five percent (5%) of total contract value.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -2624,7 +2630,7 @@
                 "doc_id": "chiller_3_alpenglow_hvac.pdf",
                 "page": 2,
                 "line": 11,
-                "quote": "Escalation indexed to the Steel & Copper Index applies to twenty-five percent (25%) of base price through\nshipment, subject to a two percent (2%) deadband trigger and a maximum cap of five percent (5%) of total contract value.",
+                "quote": "§5. Commodity Escalation. Escalation indexed to the Steel & Copper Index applies to twenty-five percent (25%) of base price through\nshipment, subject to a two percent (2%) deadband trigger and a maximum cap of five percent (5%) of total contract value.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -2637,7 +2643,7 @@
                 "doc_id": "chiller_3_alpenglow_hvac.pdf",
                 "page": 2,
                 "line": 11,
-                "quote": "Escalation indexed to the Steel & Copper Index applies to twenty-five percent (25%) of base price through\nshipment, subject to a two percent (2%) deadband trigger and a maximum cap of five percent (5%) of total contract value.",
+                "quote": "§5. Commodity Escalation. Escalation indexed to the Steel & Copper Index applies to twenty-five percent (25%) of base price through\nshipment, subject to a two percent (2%) deadband trigger and a maximum cap of five percent (5%) of total contract value.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -2650,7 +2656,7 @@
                 "doc_id": "chiller_3_alpenglow_hvac.pdf",
                 "page": 2,
                 "line": 11,
-                "quote": "Escalation indexed to the Steel & Copper Index applies to twenty-five percent (25%) of base price through\nshipment, subject to a two percent (2%) deadband trigger and a maximum cap of five percent (5%) of total contract value.",
+                "quote": "§5. Commodity Escalation. Escalation indexed to the Steel & Copper Index applies to twenty-five percent (25%) of base price through\nshipment, subject to a two percent (2%) deadband trigger and a maximum cap of five percent (5%) of total contract value.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -2696,8 +2702,8 @@
               "source": {
                 "doc_id": "chiller_3_alpenglow_hvac.pdf",
                 "page": 1,
-                "line": 12,
-                "quote": "TOTAL BID Total Lump-Sum Bid Price (USD) $2,340,000",
+                "line": 9,
+                "quote": "Base Bid Three (3) AG-1100W 1,200-Ton Water-Cooled Centrifugal Chillers w/ VFDs $2,190,000",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -2728,7 +2734,7 @@
                 "doc_id": "chiller_3_alpenglow_hvac.pdf",
                 "page": 2,
                 "line": 4,
-                "quote": "This bid shall remain firm for acceptance for sixty (60) calendar days from November 10, 2026 (expiring January 9,\n2027).",
+                "quote": "§1. Bid Validity. This bid shall remain firm for acceptance for sixty (60) calendar days from November 10, 2026 (expiring January 9,\n2027).",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -2761,8 +2767,8 @@
               "source": {
                 "doc_id": "chiller_3_alpenglow_hvac.pdf",
                 "page": 1,
-                "line": 12,
-                "quote": "TOTAL BID Total Lump-Sum Bid Price (USD) $2,340,000",
+                "line": 9,
+                "quote": "Base Bid Three (3) AG-1100W 1,200-Ton Water-Cooled Centrifugal Chillers w/ VFDs $2,190,000",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -2809,7 +2815,7 @@
                 "doc_id": "chiller_3_alpenglow_hvac.pdf",
                 "page": 2,
                 "line": 15,
-                "quote": "For unexcused late delivery beyond a ten (10) day grace period, Seller accepts liquidated damages at zero\npoint two five percent (0.25%) per week of delay, up to an aggregate cap of five percent (5%) of the delayed equipment price.",
+                "quote": "§7. Liquidated Damages. For unexcused late delivery beyond a ten (10) day grace period, Seller accepts liquidated damages at zero\npoint two five percent (0.25%) per week of delay, up to an aggregate cap of five percent (5%) of the delayed equipment price.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -2822,7 +2828,7 @@
                 "doc_id": "chiller_3_alpenglow_hvac.pdf",
                 "page": 2,
                 "line": 15,
-                "quote": "For unexcused late delivery beyond a ten (10) day grace period, Seller accepts liquidated damages at zero\npoint two five percent (0.25%) per week of delay, up to an aggregate cap of five percent (5%) of the delayed equipment price.",
+                "quote": "§7. Liquidated Damages. For unexcused late delivery beyond a ten (10) day grace period, Seller accepts liquidated damages at zero\npoint two five percent (0.25%) per week of delay, up to an aggregate cap of five percent (5%) of the delayed equipment price.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -2846,8 +2852,8 @@
               "source": {
                 "doc_id": "chiller_3_alpenglow_hvac.pdf",
                 "page": 1,
-                "line": 12,
-                "quote": "TOTAL BID Total Lump-Sum Bid Price (USD) $2,340,000",
+                "line": 9,
+                "quote": "Base Bid Three (3) AG-1100W 1,200-Ton Water-Cooled Centrifugal Chillers w/ VFDs $2,190,000",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -2860,7 +2866,7 @@
                 "doc_id": "chiller_3_alpenglow_hvac.pdf",
                 "page": 2,
                 "line": 13,
-                "quote": "Alpenglow warrants the AG-1100W chillers against defects in material and\nworkmanship for eighteen (18) months from substantial completion of the central plant.",
+                "quote": "§6. Equipment Warranty (See Addendum Note B). Alpenglow warrants the AG-1100W chillers against defects in material and\nworkmanship for eighteen (18) months from substantial completion of the central plant.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -2885,7 +2891,7 @@
                 "doc_id": "chiller_3_alpenglow_hvac.pdf",
                 "page": 2,
                 "line": 13,
-                "quote": "Alpenglow warrants the AG-1100W chillers against defects in material and\nworkmanship for eighteen (18) months from substantial completion of the central plant.",
+                "quote": "§6. Equipment Warranty (See Addendum Note B). Alpenglow warrants the AG-1100W chillers against defects in material and\nworkmanship for eighteen (18) months from substantial completion of the central plant.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -2898,7 +2904,7 @@
                 "doc_id": "chiller_3_alpenglow_hvac.pdf",
                 "page": 2,
                 "line": 13,
-                "quote": "Alpenglow warrants the AG-1100W chillers against defects in material and\nworkmanship for eighteen (18) months from substantial completion of the central plant.",
+                "quote": "§6. Equipment Warranty (See Addendum Note B). Alpenglow warrants the AG-1100W chillers against defects in material and\nworkmanship for eighteen (18) months from substantial completion of the central plant.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -2936,7 +2942,7 @@
                 "doc_id": "chiller_3_alpenglow_hvac.pdf",
                 "page": 2,
                 "line": 7,
-                "quote": "Equipment is furnished FOB Destination (Northgate Campus Central Plant), with flatbed freight and\ntransit insurance included.",
+                "quote": "§3. Freight & Title Transfer. Equipment is furnished FOB Destination (Northgate Campus Central Plant), with flatbed freight and\ntransit insurance included.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -2971,8 +2977,8 @@
               "source": {
                 "doc_id": "chiller_3_alpenglow_hvac.pdf",
                 "page": 1,
-                "line": 12,
-                "quote": "TOTAL BID Total Lump-Sum Bid Price (USD) $2,340,000",
+                "line": 9,
+                "quote": "Base Bid Three (3) AG-1100W 1,200-Ton Water-Cooled Centrifugal Chillers w/ VFDs $2,190,000",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -2985,7 +2991,7 @@
                 "doc_id": "chiller_3_alpenglow_hvac.pdf",
                 "page": 2,
                 "line": 9,
-                "quote": "Twenty percent (20%) mobilization deposit upon Purchase Order; seventy percent (70%) upon delivery to jobsite;\nand ten percent (10%) net thirty (30) days after delivery.",
+                "quote": "§4. Payment Terms. Twenty percent (20%) mobilization deposit upon Purchase Order; seventy percent (70%) upon delivery to jobsite;\nand ten percent (10%) net thirty (30) days after delivery.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -3037,7 +3043,7 @@
                 "doc_id": "chiller_3_alpenglow_hvac.pdf",
                 "page": 2,
                 "line": 19,
-                "quote": "Post-award engineering or shop modifications shall be billed at $190 per hour labor plus a fifteen percent\n(15%) markup on materials.",
+                "quote": "§9. Change Order Rates. Post-award engineering or shop modifications shall be billed at $190 per hour labor plus a fifteen percent\n(15%) markup on materials.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -3076,8 +3082,8 @@
               "source": {
                 "doc_id": "chiller_3_alpenglow_hvac.pdf",
                 "page": 1,
-                "line": 12,
-                "quote": "TOTAL BID Total Lump-Sum Bid Price (USD) $2,340,000",
+                "line": 9,
+                "quote": "Base Bid Three (3) AG-1100W 1,200-Ton Water-Cooled Centrifugal Chillers w/ VFDs $2,190,000",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -3090,7 +3096,7 @@
                 "doc_id": "chiller_3_alpenglow_hvac.pdf",
                 "page": 2,
                 "line": 17,
-                "quote": "Any newly enacted or increased import tariffs or duties on foreign-sourced compressors or VFD semiconductors\nimposed after November 10, 2026 shall be reimbursed by Buyer at documented cost.",
+                "quote": "§8. Import Tariffs. Any newly enacted or increased import tariffs or duties on foreign-sourced compressors or VFD semiconductors\nimposed after November 10, 2026 shall be reimbursed by Buyer at documented cost.",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -3151,7 +3157,7 @@
                 "doc_id": "chiller_3_alpenglow_hvac.pdf",
                 "page": 2,
                 "line": 6,
-                "quote": "Estimated manufacturing lead time is thirty (30) to thirty-four (34) weeks ARO (after receipt of Purchase Order).",
+                "quote": "§2. Delivery Schedule. Estimated manufacturing lead time is thirty (30) to thirty-four (34) weeks ARO (after receipt of Purchase Order).",
                 "match": "exact",
                 "match_score": 1.0
               }
@@ -3201,7 +3207,9 @@
           "lead_time_history.csv (84 historical chiller orders)"
         ]
       },
-      "unpriced_risks": []
+      "unpriced_risks": [
+        "scope: other:export_crating"
+      ]
     }
   ],
   "level": {
@@ -3245,13 +3253,13 @@
       {
         "bid_id": "chiller_2_veridian_cooling",
         "clause_type": "escalation",
-        "question": "Dear Veridian Industrial Cooling Ltd., your quotation includes an uncapped LME Metals & HRC Steel escalation clause (Ref: chiller_2_veridian_cooling.pdf, p. 2, line 6 — \"Equipment pricing is subject to uncapped escalation until shipment tied to LME Metals & HRC Steel indices.\"). Please provide either (a) a firm-fixed price option with escalation removed, or (b) a hard maximum escalation cap (e.g., 3%–5% of base price) and explicit material share percentage.",
+        "question": "Dear Veridian Industrial Cooling Ltd., your quotation includes an uncapped LME Metals & HRC Steel indices escalation clause (Ref: chiller_2_veridian_cooling.pdf, p. 2, line 6 — \"Equipment pricing is subject to uncapped escalation until shipment tied to LME Metals & HRC Steel indices. Escalation applies to forty percent (40%) of the b...\"). Please provide either (a) a firm-fixed price option with escalation removed, or (b) a hard maximum escalation cap (e.g., 3%–5% of base price) and explicit material share percentage.",
         "why": "Uncapped escalation exposes buyer to open-ended commodity price risk through shipment.",
         "source": {
           "doc_id": "chiller_2_veridian_cooling.pdf",
           "page": 2,
           "line": 6,
-          "quote": "Equipment pricing is subject to uncapped escalation until shipment tied to LME Metals &\nHRC Steel indices.",
+          "quote": "Equipment pricing is subject to uncapped escalation until shipment tied to LME Metals &\nHRC Steel indices. Escalation applies to forty percent (40%) of the base contract price with a zero percent (0%) trigger\nthreshold and no cap or ceiling.",
           "match": "exact",
           "match_score": 1.0
         }
@@ -3277,13 +3285,1941 @@
   },
   "run": {
     "model": "gpt-6.2-sol",
-    "cost_usd": 0.062046,
-    "latency_s": 19.553,
-    "llm_latency_s": 56.005,
-    "started_at": "2026-12-06T14:52:27.610253+00:00",
-    "finished_at": "2026-12-06T14:52:47.163217+00:00",
+    "cost_usd": 0.123284,
+    "terms_cost_usd": 0.062696,
+    "scope_cost_usd": 0.060588,
+    "latency_s": 21.929,
+    "llm_latency_s": 114.393,
+    "scope_llm_latency_s": 55.704,
+    "started_at": "2026-12-06T15:21:41.156385+00:00",
+    "finished_at": "2026-12-06T15:22:03.085640+00:00",
     "bids_total": 3,
     "bids_cached": 0,
+    "scope_bids_cached": 0,
     "offline": false
-  }
+  },
+  "scope": {
+    "package_id": "CHLR-HQ-01",
+    "categories": [
+      "customs_duties",
+      "factory_testing",
+      "freight_delivery",
+      "insurance_transit",
+      "offloading_rigging",
+      "refrigerant_charge",
+      "startup_commissioning",
+      "interconnect_cabling",
+      "piping_valves",
+      "seismic_anchorage_isolation",
+      "controls_bms_integration",
+      "other:export_crating",
+      "sound_attenuation",
+      "temporary_equipment",
+      "training",
+      "water_treatment_fill"
+    ],
+    "matrix": {
+      "customs_duties": [
+        {
+          "bid_id": "chiller_1_borealis_thermal",
+          "status": "included",
+          "item": {
+            "category": "customs_duties",
+            "label": "Customs duties and import tariffs",
+            "status": "included",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "chiller_1_borealis_thermal.pdf",
+                "page": 2,
+                "line": 8,
+                "quote": "Delivery / Incoterm DDP (Delivered Duty Paid) Northgate Campus jobsite; heavy-haul freight and transit insurance\nincluded.",
+                "match": "exact",
+                "match_score": 1.0
+              },
+              {
+                "doc_id": "chiller_1_borealis_thermal.pdf",
+                "page": 2,
+                "line": 14,
+                "quote": "Import Tariffs All customs duties and tariffs are absorbed by Borealis; no tariff pass-through applies.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "Borealis absorbs customs duties and tariffs without passing them through to the buyer."
+          }
+        },
+        {
+          "bid_id": "chiller_2_veridian_cooling",
+          "status": "qualified",
+          "item": {
+            "category": "customs_duties",
+            "label": "Import tariffs, customs duties, and brokerage",
+            "status": "qualified",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "chiller_2_veridian_cooling.pdf",
+                "page": 2,
+                "line": 9,
+                "quote": "3. Tariffs & Cross-Border Duties: Any new or increased US import tariffs, border adjustment taxes, or customs duties\nlevied on units or sub-assemblies shall be passed through to Buyer at actual cost.",
+                "match": "exact",
+                "match_score": 1.0
+              },
+              {
+                "doc_id": "chiller_2_veridian_cooling.pdf",
+                "page": 2,
+                "line": 21,
+                "quote": "Freight, rigging, cranes, customs brokerage, and transit insurance are excluded.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "Customs brokerage is excluded. New or increased U.S. import tariffs, border adjustment taxes, or customs duties are passed through to Buyer at actual cost. The quote does not state how existing duties are treated."
+          }
+        },
+        {
+          "bid_id": "chiller_3_alpenglow_hvac",
+          "status": "qualified",
+          "item": {
+            "category": "customs_duties",
+            "label": "New or increased import tariffs and duties on specified foreign-sourced components",
+            "status": "qualified",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "chiller_3_alpenglow_hvac.pdf",
+                "page": 2,
+                "line": 17,
+                "quote": "§8. Import Tariffs. Any newly enacted or increased import tariffs or duties on foreign-sourced compressors or VFD semiconductors\nimposed after November 10, 2026 shall be reimbursed by Buyer at documented cost.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "Buyer reimburses documented costs for the specified new or increased charges imposed after November 10, 2026. Treatment of existing duties is not stated."
+          }
+        }
+      ],
+      "factory_testing": [
+        {
+          "bid_id": "chiller_1_borealis_thermal",
+          "status": "included",
+          "item": {
+            "category": "factory_testing",
+            "label": "Witnessed factory performance test",
+            "status": "included",
+            "price": 65000.0,
+            "price_basis": "itemized lot",
+            "sources": [
+              {
+                "doc_id": "chiller_1_borealis_thermal.pdf",
+                "page": 1,
+                "line": 11,
+                "quote": "TST-01 AHRI 550/590 Witnessed Factory Performance Run-Test (1 Unit) 1 $65,000",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "The AHRI 550/590 witnessed performance test covers one chiller, not all three."
+          }
+        },
+        {
+          "bid_id": "chiller_2_veridian_cooling",
+          "status": "included",
+          "item": {
+            "category": "factory_testing",
+            "label": "Factory run testing and certificates",
+            "status": "included",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "chiller_2_veridian_cooling.pdf",
+                "page": 1,
+                "line": 14,
+                "quote": "for the three chiller units, factory run-test certificates, and standard export crating.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "Factory run-test certificates are included in the lump-sum base price; no separate price is stated."
+          }
+        },
+        {
+          "bid_id": "chiller_3_alpenglow_hvac",
+          "status": "included",
+          "item": {
+            "category": "factory_testing",
+            "label": "Factory AHRI performance verification and controls integration testing",
+            "status": "included",
+            "price": 58000.0,
+            "price_basis": "itemized lot",
+            "sources": [
+              {
+                "doc_id": "chiller_3_alpenglow_hvac.pdf",
+                "page": 1,
+                "line": 10,
+                "quote": "Testing Factory AHRI Performance Verification & Controls Integration Test $58,000",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "The lot covers factory testing. It does not separately state that site controls integration is furnished."
+          }
+        }
+      ],
+      "freight_delivery": [
+        {
+          "bid_id": "chiller_1_borealis_thermal",
+          "status": "included",
+          "item": {
+            "category": "freight_delivery",
+            "label": "Heavy-haul delivery to the jobsite",
+            "status": "included",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "chiller_1_borealis_thermal.pdf",
+                "page": 1,
+                "line": 14,
+                "quote": "Total Contract Price: USD $2,210,000 (Two Million Two Hundred Ten Thousand US Dollars), inclusive of freight to site and\nfactory-authorized startup and commissioning.",
+                "match": "exact",
+                "match_score": 1.0
+              },
+              {
+                "doc_id": "chiller_1_borealis_thermal.pdf",
+                "page": 2,
+                "line": 8,
+                "quote": "Delivery / Incoterm DDP (Delivered Duty Paid) Northgate Campus jobsite; heavy-haul freight and transit insurance\nincluded.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "Delivery is DDP to the Northgate Campus jobsite. Buyer rigging from the flatbed is separate."
+          }
+        },
+        {
+          "bid_id": "chiller_2_veridian_cooling",
+          "status": "by_others",
+          "item": {
+            "category": "freight_delivery",
+            "label": "Freight and heavy-haul transport",
+            "status": "by_others",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "chiller_2_veridian_cooling.pdf",
+                "page": 1,
+                "line": 15,
+                "quote": "note this price is EXW Factory (Monterrey plant), meaning freight, heavy-haul transport, and insurance are excluded and\narranged by Buyer.",
+                "match": "exact",
+                "match_score": 1.0
+              },
+              {
+                "doc_id": "chiller_2_veridian_cooling.pdf",
+                "page": 2,
+                "line": 21,
+                "quote": "Freight, rigging, cranes, customs brokerage, and transit insurance are excluded.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "The price is EXW Monterrey. Buyer arranges freight and heavy-haul transport."
+          }
+        },
+        {
+          "bid_id": "chiller_3_alpenglow_hvac",
+          "status": "included",
+          "item": {
+            "category": "freight_delivery",
+            "label": "Flatbed freight to Northgate Campus Central Plant",
+            "status": "included",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "chiller_3_alpenglow_hvac.pdf",
+                "page": 2,
+                "line": 7,
+                "quote": "§3. Freight & Title Transfer. Equipment is furnished FOB Destination (Northgate Campus Central Plant), with flatbed freight and\ntransit insurance included.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "Delivery is FOB Destination. Offloading and rigging are assigned separately to the Buyer."
+          }
+        }
+      ],
+      "insurance_transit": [
+        {
+          "bid_id": "chiller_1_borealis_thermal",
+          "status": "included",
+          "item": {
+            "category": "insurance_transit",
+            "label": "Transit insurance",
+            "status": "included",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "chiller_1_borealis_thermal.pdf",
+                "page": 2,
+                "line": 8,
+                "quote": "Delivery / Incoterm DDP (Delivered Duty Paid) Northgate Campus jobsite; heavy-haul freight and transit insurance\nincluded.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "Transit insurance is included with jobsite delivery."
+          }
+        },
+        {
+          "bid_id": "chiller_2_veridian_cooling",
+          "status": "by_others",
+          "item": {
+            "category": "insurance_transit",
+            "label": "Transit insurance",
+            "status": "by_others",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "chiller_2_veridian_cooling.pdf",
+                "page": 1,
+                "line": 15,
+                "quote": "note this price is EXW Factory (Monterrey plant), meaning freight, heavy-haul transport, and insurance are excluded and\narranged by Buyer.",
+                "match": "exact",
+                "match_score": 1.0
+              },
+              {
+                "doc_id": "chiller_2_veridian_cooling.pdf",
+                "page": 2,
+                "line": 21,
+                "quote": "Freight, rigging, cranes, customs brokerage, and transit insurance are excluded.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "Transit insurance is excluded from the base price and arranged by Buyer."
+          }
+        },
+        {
+          "bid_id": "chiller_3_alpenglow_hvac",
+          "status": "included",
+          "item": {
+            "category": "insurance_transit",
+            "label": "Transit insurance",
+            "status": "included",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "chiller_3_alpenglow_hvac.pdf",
+                "page": 2,
+                "line": 7,
+                "quote": "§3. Freight & Title Transfer. Equipment is furnished FOB Destination (Northgate Campus Central Plant), with flatbed freight and\ntransit insurance included.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": ""
+          }
+        }
+      ],
+      "offloading_rigging": [
+        {
+          "bid_id": "chiller_1_borealis_thermal",
+          "status": "by_others",
+          "item": {
+            "category": "offloading_rigging",
+            "label": "Rigging from flatbed to housekeeping pads",
+            "status": "by_others",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "chiller_1_borealis_thermal.pdf",
+                "page": 3,
+                "line": 6,
+                "quote": "Rigging from flatbed onto central plant housekeeping pads and chilled/condenser water piping are by Buyer.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "The buyer handles rigging and placement on the pads. The quotation does not assign responsibility for supplying the pads themselves."
+          }
+        },
+        {
+          "bid_id": "chiller_2_veridian_cooling",
+          "status": "excluded",
+          "item": {
+            "category": "offloading_rigging",
+            "label": "Rigging and cranes",
+            "status": "excluded",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "chiller_2_veridian_cooling.pdf",
+                "page": 2,
+                "line": 21,
+                "quote": "Freight, rigging, cranes, customs brokerage, and transit insurance are excluded.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "Rigging and cranes are expressly excluded."
+          }
+        },
+        {
+          "bid_id": "chiller_3_alpenglow_hvac",
+          "status": "by_others",
+          "item": {
+            "category": "offloading_rigging",
+            "label": "Crane offloading and rigging into the mechanical room",
+            "status": "by_others",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "chiller_3_alpenglow_hvac.pdf",
+                "page": 3,
+                "line": 4,
+                "quote": "Crane offloading, rigging into mechanical room, and isolation pad installation are by Buyer.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "Assigned to the Buyer."
+          }
+        }
+      ],
+      "refrigerant_charge": [
+        {
+          "bid_id": "chiller_1_borealis_thermal",
+          "status": "included",
+          "item": {
+            "category": "refrigerant_charge",
+            "label": "Refrigerant trim",
+            "status": "included",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "chiller_1_borealis_thermal.pdf",
+                "page": 1,
+                "line": 12,
+                "quote": "COM-01 Factory Startup, Refrigerant Trim & Commissioning Package (Included) 1 Lot $105,000",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "Refrigerant trim is included in the $105,000 startup and commissioning lot. No separate trim price or refrigerant quantity is stated."
+          }
+        },
+        {
+          "bid_id": "chiller_2_veridian_cooling",
+          "status": "excluded",
+          "item": {
+            "category": "refrigerant_charge",
+            "label": "Field refrigerant charging",
+            "status": "excluded",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "chiller_2_veridian_cooling.pdf",
+                "page": 2,
+                "line": 22,
+                "quote": "Site startup, commissioning, and refrigerant field charging are excluded.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "The exclusion applies to field charging; the quote does not state whether a factory charge is included."
+          }
+        },
+        {
+          "bid_id": "chiller_3_alpenglow_hvac",
+          "status": "included",
+          "item": {
+            "category": "refrigerant_charge",
+            "label": "R-1234ze factory holding charge and final trim charge",
+            "status": "included",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "chiller_3_alpenglow_hvac.pdf",
+                "page": 3,
+                "line": 8,
+                "quote": "Addendum Note A: Refrigerant R-1234ze factory holding charge is included; final trim charge is performed during included commissioning.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "Final trim is performed during included commissioning."
+          }
+        }
+      ],
+      "startup_commissioning": [
+        {
+          "bid_id": "chiller_1_borealis_thermal",
+          "status": "included",
+          "item": {
+            "category": "startup_commissioning",
+            "label": "Factory-authorized startup and commissioning",
+            "status": "included",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "chiller_1_borealis_thermal.pdf",
+                "page": 1,
+                "line": 12,
+                "quote": "COM-01 Factory Startup, Refrigerant Trim & Commissioning Package (Included) 1 Lot $105,000",
+                "match": "exact",
+                "match_score": 1.0
+              },
+              {
+                "doc_id": "chiller_1_borealis_thermal.pdf",
+                "page": 1,
+                "line": 14,
+                "quote": "Total Contract Price: USD $2,210,000 (Two Million Two Hundred Ten Thousand US Dollars), inclusive of freight to site and\nfactory-authorized startup and commissioning.",
+                "match": "exact",
+                "match_score": 1.0
+              },
+              {
+                "doc_id": "chiller_1_borealis_thermal.pdf",
+                "page": 2,
+                "line": 19,
+                "quote": "Startup & Commissioning Included in lump-sum price (factory technicians for pre-start inspection, initial run, and controls\nhandoff).",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "Factory technicians perform the pre-start inspection, initial run, and controls handoff. The $105,000 lot also covers refrigerant trim; no separate startup and commissioning price is stated."
+          }
+        },
+        {
+          "bid_id": "chiller_2_veridian_cooling",
+          "status": "excluded",
+          "item": {
+            "category": "startup_commissioning",
+            "label": "On-site startup and commissioning",
+            "status": "excluded",
+            "price": 3200.0,
+            "price_basis": "per day",
+            "sources": [
+              {
+                "doc_id": "chiller_2_veridian_cooling.pdf",
+                "page": 1,
+                "line": 20,
+                "quote": "Startup Note: On-site startup and commissioning are excluded from the $2,145,000 price. We can provide a factory\ncommissioning technician on a T&M; basis at $3,200 per day plus travel expenses.",
+                "match": "exact",
+                "match_score": 1.0
+              },
+              {
+                "doc_id": "chiller_2_veridian_cooling.pdf",
+                "page": 2,
+                "line": 22,
+                "quote": "Site startup, commissioning, and refrigerant field charging are excluded.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "A factory commissioning technician is available separately on a time-and-materials basis at the stated daily rate, plus travel expenses."
+          }
+        },
+        {
+          "bid_id": "chiller_3_alpenglow_hvac",
+          "status": "included",
+          "item": {
+            "category": "startup_commissioning",
+            "label": "Factory startup and commissioning; on-site startup and commissioning",
+            "status": "included",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "chiller_3_alpenglow_hvac.pdf",
+                "page": 1,
+                "line": 11,
+                "quote": "Field On-Site Startup, Commissioning & Owner Training (Included) $92,000",
+                "match": "exact",
+                "match_score": 1.0
+              },
+              {
+                "doc_id": "chiller_3_alpenglow_hvac.pdf",
+                "page": 1,
+                "line": 14,
+                "quote": "Factory startup and commissioning\nare included in the bid price.",
+                "match": "exact",
+                "match_score": 1.0
+              },
+              {
+                "doc_id": "chiller_3_alpenglow_hvac.pdf",
+                "page": 3,
+                "line": 8,
+                "quote": "Addendum Note A: Refrigerant R-1234ze factory holding charge is included; final trim charge is performed during included commissioning.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "The $92,000 field lot bundles on-site startup, commissioning, and owner training without a price split. Final refrigerant trim is performed during included commissioning."
+          }
+        }
+      ],
+      "interconnect_cabling": [
+        {
+          "bid_id": "chiller_1_borealis_thermal",
+          "status": "excluded",
+          "item": {
+            "category": "interconnect_cabling",
+            "label": "Building automation wiring beyond the chiller panel",
+            "status": "excluded",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "chiller_1_borealis_thermal.pdf",
+                "page": 3,
+                "line": 7,
+                "quote": "Glycol fill, chemical water treatment, and building automation wiring beyond chiller panel are excluded.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "The wiring exclusion specifically addresses building automation wiring beyond the chiller panel."
+          }
+        },
+        {
+          "bid_id": "chiller_2_veridian_cooling",
+          "status": "not_mentioned",
+          "item": null
+        },
+        {
+          "bid_id": "chiller_3_alpenglow_hvac",
+          "status": "excluded",
+          "item": {
+            "category": "interconnect_cabling",
+            "label": "Electrical feeder wiring",
+            "status": "excluded",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "chiller_3_alpenglow_hvac.pdf",
+                "page": 3,
+                "line": 5,
+                "quote": "Chilled water and condenser water piping, valves, and electrical feeder wiring are excluded.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": ""
+          }
+        }
+      ],
+      "piping_valves": [
+        {
+          "bid_id": "chiller_1_borealis_thermal",
+          "status": "by_others",
+          "item": {
+            "category": "piping_valves",
+            "label": "Chilled-water and condenser-water piping",
+            "status": "by_others",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "chiller_1_borealis_thermal.pdf",
+                "page": 3,
+                "line": 6,
+                "quote": "Rigging from flatbed onto central plant housekeeping pads and chilled/condenser water piping are by Buyer.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "The buyer is responsible for both chilled-water and condenser-water piping."
+          }
+        },
+        {
+          "bid_id": "chiller_2_veridian_cooling",
+          "status": "not_mentioned",
+          "item": null
+        },
+        {
+          "bid_id": "chiller_3_alpenglow_hvac",
+          "status": "excluded",
+          "item": {
+            "category": "piping_valves",
+            "label": "Chilled-water and condenser-water piping and valves",
+            "status": "excluded",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "chiller_3_alpenglow_hvac.pdf",
+                "page": 3,
+                "line": 5,
+                "quote": "Chilled water and condenser water piping, valves, and electrical feeder wiring are excluded.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": ""
+          }
+        }
+      ],
+      "seismic_anchorage_isolation": [
+        {
+          "bid_id": "chiller_1_borealis_thermal",
+          "status": "not_mentioned",
+          "item": null
+        },
+        {
+          "bid_id": "chiller_2_veridian_cooling",
+          "status": "excluded",
+          "item": {
+            "category": "seismic_anchorage_isolation",
+            "label": "Seismic spring isolators",
+            "status": "excluded",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "chiller_2_veridian_cooling.pdf",
+                "page": 2,
+                "line": 23,
+                "quote": "Sound attenuation enclosures and seismic spring isolators are excluded.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "The stated exclusion is for seismic spring isolators."
+          }
+        },
+        {
+          "bid_id": "chiller_3_alpenglow_hvac",
+          "status": "by_others",
+          "item": {
+            "category": "seismic_anchorage_isolation",
+            "label": "Isolation pad installation",
+            "status": "by_others",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "chiller_3_alpenglow_hvac.pdf",
+                "page": 3,
+                "line": 4,
+                "quote": "Crane offloading, rigging into mechanical room, and isolation pad installation are by Buyer.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "Buyer is responsible for installation; pad supply is not stated."
+          }
+        }
+      ],
+      "controls_bms_integration": [
+        {
+          "bid_id": "chiller_1_borealis_thermal",
+          "status": "qualified",
+          "item": {
+            "category": "controls_bms_integration",
+            "label": "Controls handoff and building automation scope",
+            "status": "qualified",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "chiller_1_borealis_thermal.pdf",
+                "page": 2,
+                "line": 19,
+                "quote": "Startup & Commissioning Included in lump-sum price (factory technicians for pre-start inspection, initial run, and controls\nhandoff).",
+                "match": "exact",
+                "match_score": 1.0
+              },
+              {
+                "doc_id": "chiller_1_borealis_thermal.pdf",
+                "page": 3,
+                "line": 7,
+                "quote": "Glycol fill, chemical water treatment, and building automation wiring beyond chiller panel are excluded.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "Factory technicians provide controls handoff during startup. Building automation wiring beyond the chiller panel is excluded, and full BMS integration is not stated."
+          }
+        },
+        {
+          "bid_id": "chiller_2_veridian_cooling",
+          "status": "not_mentioned",
+          "item": null
+        },
+        {
+          "bid_id": "chiller_3_alpenglow_hvac",
+          "status": "not_mentioned",
+          "item": null
+        }
+      ],
+      "other:export_crating": [
+        {
+          "bid_id": "chiller_1_borealis_thermal",
+          "status": "not_mentioned",
+          "item": null
+        },
+        {
+          "bid_id": "chiller_2_veridian_cooling",
+          "status": "included",
+          "item": {
+            "category": "other:export_crating",
+            "label": "Standard export crating",
+            "status": "included",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "chiller_2_veridian_cooling.pdf",
+                "page": 1,
+                "line": 14,
+                "quote": "for the three chiller units, factory run-test certificates, and standard export crating.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "Standard export crating is included in the lump-sum base price; no separate price is stated."
+          }
+        },
+        {
+          "bid_id": "chiller_3_alpenglow_hvac",
+          "status": "not_mentioned",
+          "item": null
+        }
+      ],
+      "sound_attenuation": [
+        {
+          "bid_id": "chiller_1_borealis_thermal",
+          "status": "not_mentioned",
+          "item": null
+        },
+        {
+          "bid_id": "chiller_2_veridian_cooling",
+          "status": "excluded",
+          "item": {
+            "category": "sound_attenuation",
+            "label": "Sound attenuation enclosures",
+            "status": "excluded",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "chiller_2_veridian_cooling.pdf",
+                "page": 2,
+                "line": 23,
+                "quote": "Sound attenuation enclosures and seismic spring isolators are excluded.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "Sound attenuation enclosures are expressly excluded."
+          }
+        },
+        {
+          "bid_id": "chiller_3_alpenglow_hvac",
+          "status": "not_mentioned",
+          "item": null
+        }
+      ],
+      "temporary_equipment": [
+        {
+          "bid_id": "chiller_1_borealis_thermal",
+          "status": "not_mentioned",
+          "item": null
+        },
+        {
+          "bid_id": "chiller_2_veridian_cooling",
+          "status": "not_mentioned",
+          "item": null
+        },
+        {
+          "bid_id": "chiller_3_alpenglow_hvac",
+          "status": "excluded",
+          "item": {
+            "category": "temporary_equipment",
+            "label": "Temporary cooling and rental chillers during construction",
+            "status": "excluded",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "chiller_3_alpenglow_hvac.pdf",
+                "page": 3,
+                "line": 6,
+                "quote": "Temporary cooling or rental chillers during construction are excluded.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": ""
+          }
+        }
+      ],
+      "training": [
+        {
+          "bid_id": "chiller_1_borealis_thermal",
+          "status": "not_mentioned",
+          "item": null
+        },
+        {
+          "bid_id": "chiller_2_veridian_cooling",
+          "status": "not_mentioned",
+          "item": null
+        },
+        {
+          "bid_id": "chiller_3_alpenglow_hvac",
+          "status": "included",
+          "item": {
+            "category": "training",
+            "label": "On-site owner training",
+            "status": "included",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "chiller_3_alpenglow_hvac.pdf",
+                "page": 1,
+                "line": 11,
+                "quote": "Field On-Site Startup, Commissioning & Owner Training (Included) $92,000",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "Owner training is part of the $92,000 field lot, with no separate price stated."
+          }
+        }
+      ],
+      "water_treatment_fill": [
+        {
+          "bid_id": "chiller_1_borealis_thermal",
+          "status": "excluded",
+          "item": {
+            "category": "water_treatment_fill",
+            "label": "Glycol fill and chemical water treatment",
+            "status": "excluded",
+            "price": null,
+            "price_basis": null,
+            "sources": [
+              {
+                "doc_id": "chiller_1_borealis_thermal.pdf",
+                "page": 3,
+                "line": 7,
+                "quote": "Glycol fill, chemical water treatment, and building automation wiring beyond chiller panel are excluded.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            ],
+            "confidence": 0.95,
+            "note": "Neither glycol fill nor chemical water treatment is included."
+          }
+        },
+        {
+          "bid_id": "chiller_2_veridian_cooling",
+          "status": "not_mentioned",
+          "item": null
+        },
+        {
+          "bid_id": "chiller_3_alpenglow_hvac",
+          "status": "not_mentioned",
+          "item": null
+        }
+      ]
+    },
+    "gaps": [
+      {
+        "bid_id": "chiller_2_veridian_cooling",
+        "category": "customs_duties",
+        "status": "qualified",
+        "priced": false,
+        "usd_low": null,
+        "usd_mid": null,
+        "usd_high": null,
+        "basis": "covered by commercial terms (tariff_passthrough)",
+        "peer_sources": [],
+        "overlaps_term": "tariff_passthrough"
+      },
+      {
+        "bid_id": "chiller_3_alpenglow_hvac",
+        "category": "customs_duties",
+        "status": "qualified",
+        "priced": false,
+        "usd_low": null,
+        "usd_mid": null,
+        "usd_high": null,
+        "basis": "covered by commercial terms (tariff_passthrough)",
+        "peer_sources": [],
+        "overlaps_term": "tariff_passthrough"
+      },
+      {
+        "bid_id": "chiller_2_veridian_cooling",
+        "category": "freight_delivery",
+        "status": "by_others",
+        "priced": false,
+        "usd_low": null,
+        "usd_mid": null,
+        "usd_high": null,
+        "basis": "covered by commercial terms (delivery_terms)",
+        "peer_sources": [],
+        "overlaps_term": "delivery_terms"
+      },
+      {
+        "bid_id": "chiller_2_veridian_cooling",
+        "category": "insurance_transit",
+        "status": "by_others",
+        "priced": false,
+        "usd_low": null,
+        "usd_mid": null,
+        "usd_high": null,
+        "basis": "covered by commercial terms (delivery_terms)",
+        "peer_sources": [],
+        "overlaps_term": "delivery_terms"
+      },
+      {
+        "bid_id": "chiller_2_veridian_cooling",
+        "category": "refrigerant_charge",
+        "status": "excluded",
+        "priced": false,
+        "usd_low": null,
+        "usd_mid": null,
+        "usd_high": null,
+        "basis": "no peer price: unpriced",
+        "peer_sources": [],
+        "overlaps_term": null
+      },
+      {
+        "bid_id": "chiller_2_veridian_cooling",
+        "category": "startup_commissioning",
+        "status": "excluded",
+        "priced": false,
+        "usd_low": null,
+        "usd_mid": null,
+        "usd_high": null,
+        "basis": "covered by commercial terms (startup_commissioning)",
+        "peer_sources": [],
+        "overlaps_term": "startup_commissioning"
+      },
+      {
+        "bid_id": "chiller_1_borealis_thermal",
+        "category": "other:export_crating",
+        "status": "not_mentioned",
+        "priced": false,
+        "usd_low": null,
+        "usd_mid": null,
+        "usd_high": null,
+        "basis": "no peer price: unpriced",
+        "peer_sources": [],
+        "overlaps_term": null
+      },
+      {
+        "bid_id": "chiller_3_alpenglow_hvac",
+        "category": "other:export_crating",
+        "status": "not_mentioned",
+        "priced": false,
+        "usd_low": null,
+        "usd_mid": null,
+        "usd_high": null,
+        "basis": "no peer price: unpriced",
+        "peer_sources": [],
+        "overlaps_term": null
+      },
+      {
+        "bid_id": "chiller_1_borealis_thermal",
+        "category": "training",
+        "status": "not_mentioned",
+        "priced": false,
+        "usd_low": null,
+        "usd_mid": null,
+        "usd_high": null,
+        "basis": "no peer price: unpriced",
+        "peer_sources": [],
+        "overlaps_term": null
+      },
+      {
+        "bid_id": "chiller_2_veridian_cooling",
+        "category": "training",
+        "status": "not_mentioned",
+        "priced": false,
+        "usd_low": null,
+        "usd_mid": null,
+        "usd_high": null,
+        "basis": "no peer price: unpriced",
+        "peer_sources": [],
+        "overlaps_term": null
+      }
+    ],
+    "per_bid": {
+      "chiller_1_borealis_thermal": {
+        "priced_gap_low": 0.0,
+        "priced_gap_mid": 0.0,
+        "priced_gap_high": 0.0,
+        "unpriced_gaps": [
+          "other:export_crating",
+          "training"
+        ]
+      },
+      "chiller_2_veridian_cooling": {
+        "priced_gap_low": 0.0,
+        "priced_gap_mid": 0.0,
+        "priced_gap_high": 0.0,
+        "unpriced_gaps": [
+          "refrigerant_charge",
+          "training"
+        ]
+      },
+      "chiller_3_alpenglow_hvac": {
+        "priced_gap_low": 0.0,
+        "priced_gap_mid": 0.0,
+        "priced_gap_high": 0.0,
+        "unpriced_gaps": [
+          "other:export_crating"
+        ]
+      }
+    },
+    "clarifications": [
+      {
+        "bid_id": "chiller_2_veridian_cooling",
+        "clause_type": "refrigerant_charge",
+        "question": "Dear Veridian Industrial Cooling Ltd., your quotation excludes Field refrigerant charging (Ref: chiller_2_veridian_cooling.pdf, p. 2, line 22 — \"Site startup, commissioning, and refrigerant field charging are excluded.\"). Please confirm whether Field refrigerant charging is included. Borealis Thermal Systems Inc. includes it (chiller_1_borealis_thermal.pdf p.1). If excluded, please quote it as a separate line item.",
+        "why": "Scope item 'refrigerant_charge' is excluded with no peer itemized price, while Borealis Thermal Systems Inc. includes it (chiller_1_borealis_thermal.pdf p.1).",
+        "source": {
+          "doc_id": "chiller_2_veridian_cooling.pdf",
+          "page": 2,
+          "line": 22,
+          "quote": "Site startup, commissioning, and refrigerant field charging are excluded.",
+          "match": "exact",
+          "match_score": 1.0
+        }
+      },
+      {
+        "bid_id": "chiller_1_borealis_thermal",
+        "clause_type": "other:export_crating",
+        "question": "Dear Borealis Thermal Systems Inc., your quotation does not mention Export Crating. Please confirm whether Export Crating is included. Veridian Industrial Cooling Ltd. includes it (chiller_2_veridian_cooling.pdf p.1). If excluded, please quote it as a separate line item.",
+        "why": "Scope item 'other:export_crating' is not mentioned with no peer itemized price, while Veridian Industrial Cooling Ltd. includes it (chiller_2_veridian_cooling.pdf p.1).",
+        "source": null
+      },
+      {
+        "bid_id": "chiller_3_alpenglow_hvac",
+        "clause_type": "other:export_crating",
+        "question": "Dear Alpenglow Mechanical & HVAC Corp., your quotation does not mention Export Crating. Please confirm whether Export Crating is included. Veridian Industrial Cooling Ltd. includes it (chiller_2_veridian_cooling.pdf p.1). If excluded, please quote it as a separate line item.",
+        "why": "Scope item 'other:export_crating' is not mentioned with no peer itemized price, while Veridian Industrial Cooling Ltd. includes it (chiller_2_veridian_cooling.pdf p.1).",
+        "source": null
+      },
+      {
+        "bid_id": "chiller_1_borealis_thermal",
+        "clause_type": "training",
+        "question": "Dear Borealis Thermal Systems Inc., your quotation does not mention Owner / Operator Training. Please confirm whether Owner / Operator Training is included. Alpenglow Mechanical & HVAC Corp. includes it (chiller_3_alpenglow_hvac.pdf p.1). If excluded, please quote it as a separate line item.",
+        "why": "Scope item 'training' is not mentioned with no peer itemized price, while Alpenglow Mechanical & HVAC Corp. includes it (chiller_3_alpenglow_hvac.pdf p.1).",
+        "source": null
+      },
+      {
+        "bid_id": "chiller_2_veridian_cooling",
+        "clause_type": "training",
+        "question": "Dear Veridian Industrial Cooling Ltd., your quotation does not mention Owner / Operator Training. Please confirm whether Owner / Operator Training is included. Alpenglow Mechanical & HVAC Corp. includes it (chiller_3_alpenglow_hvac.pdf p.1). If excluded, please quote it as a separate line item.",
+        "why": "Scope item 'training' is not mentioned with no peer itemized price, while Alpenglow Mechanical & HVAC Corp. includes it (chiller_3_alpenglow_hvac.pdf p.1).",
+        "source": null
+      }
+    ]
+  },
+  "scope_bids": [
+    {
+      "bid_id": "chiller_1_borealis_thermal",
+      "vendor": "Borealis Thermal Systems Inc.",
+      "doc_id": "chiller_1_borealis_thermal.pdf",
+      "items": [
+        {
+          "category": "factory_testing",
+          "label": "Witnessed factory performance test",
+          "status": "included",
+          "price": 65000.0,
+          "price_basis": "itemized lot",
+          "sources": [
+            {
+              "doc_id": "chiller_1_borealis_thermal.pdf",
+              "page": 1,
+              "line": 11,
+              "quote": "TST-01 AHRI 550/590 Witnessed Factory Performance Run-Test (1 Unit) 1 $65,000",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "The AHRI 550/590 witnessed performance test covers one chiller, not all three."
+        },
+        {
+          "category": "startup_commissioning",
+          "label": "Factory-authorized startup and commissioning",
+          "status": "included",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "chiller_1_borealis_thermal.pdf",
+              "page": 1,
+              "line": 12,
+              "quote": "COM-01 Factory Startup, Refrigerant Trim & Commissioning Package (Included) 1 Lot $105,000",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "chiller_1_borealis_thermal.pdf",
+              "page": 1,
+              "line": 14,
+              "quote": "Total Contract Price: USD $2,210,000 (Two Million Two Hundred Ten Thousand US Dollars), inclusive of freight to site and\nfactory-authorized startup and commissioning.",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "chiller_1_borealis_thermal.pdf",
+              "page": 2,
+              "line": 19,
+              "quote": "Startup & Commissioning Included in lump-sum price (factory technicians for pre-start inspection, initial run, and controls\nhandoff).",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "Factory technicians perform the pre-start inspection, initial run, and controls handoff. The $105,000 lot also covers refrigerant trim; no separate startup and commissioning price is stated."
+        },
+        {
+          "category": "refrigerant_charge",
+          "label": "Refrigerant trim",
+          "status": "included",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "chiller_1_borealis_thermal.pdf",
+              "page": 1,
+              "line": 12,
+              "quote": "COM-01 Factory Startup, Refrigerant Trim & Commissioning Package (Included) 1 Lot $105,000",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "Refrigerant trim is included in the $105,000 startup and commissioning lot. No separate trim price or refrigerant quantity is stated."
+        },
+        {
+          "category": "freight_delivery",
+          "label": "Heavy-haul delivery to the jobsite",
+          "status": "included",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "chiller_1_borealis_thermal.pdf",
+              "page": 1,
+              "line": 14,
+              "quote": "Total Contract Price: USD $2,210,000 (Two Million Two Hundred Ten Thousand US Dollars), inclusive of freight to site and\nfactory-authorized startup and commissioning.",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "chiller_1_borealis_thermal.pdf",
+              "page": 2,
+              "line": 8,
+              "quote": "Delivery / Incoterm DDP (Delivered Duty Paid) Northgate Campus jobsite; heavy-haul freight and transit insurance\nincluded.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "Delivery is DDP to the Northgate Campus jobsite. Buyer rigging from the flatbed is separate."
+        },
+        {
+          "category": "insurance_transit",
+          "label": "Transit insurance",
+          "status": "included",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "chiller_1_borealis_thermal.pdf",
+              "page": 2,
+              "line": 8,
+              "quote": "Delivery / Incoterm DDP (Delivered Duty Paid) Northgate Campus jobsite; heavy-haul freight and transit insurance\nincluded.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "Transit insurance is included with jobsite delivery."
+        },
+        {
+          "category": "customs_duties",
+          "label": "Customs duties and import tariffs",
+          "status": "included",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "chiller_1_borealis_thermal.pdf",
+              "page": 2,
+              "line": 8,
+              "quote": "Delivery / Incoterm DDP (Delivered Duty Paid) Northgate Campus jobsite; heavy-haul freight and transit insurance\nincluded.",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "chiller_1_borealis_thermal.pdf",
+              "page": 2,
+              "line": 14,
+              "quote": "Import Tariffs All customs duties and tariffs are absorbed by Borealis; no tariff pass-through applies.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "Borealis absorbs customs duties and tariffs without passing them through to the buyer."
+        },
+        {
+          "category": "offloading_rigging",
+          "label": "Rigging from flatbed to housekeeping pads",
+          "status": "by_others",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "chiller_1_borealis_thermal.pdf",
+              "page": 3,
+              "line": 6,
+              "quote": "Rigging from flatbed onto central plant housekeeping pads and chilled/condenser water piping are by Buyer.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "The buyer handles rigging and placement on the pads. The quotation does not assign responsibility for supplying the pads themselves."
+        },
+        {
+          "category": "piping_valves",
+          "label": "Chilled-water and condenser-water piping",
+          "status": "by_others",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "chiller_1_borealis_thermal.pdf",
+              "page": 3,
+              "line": 6,
+              "quote": "Rigging from flatbed onto central plant housekeeping pads and chilled/condenser water piping are by Buyer.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "The buyer is responsible for both chilled-water and condenser-water piping."
+        },
+        {
+          "category": "water_treatment_fill",
+          "label": "Glycol fill and chemical water treatment",
+          "status": "excluded",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "chiller_1_borealis_thermal.pdf",
+              "page": 3,
+              "line": 7,
+              "quote": "Glycol fill, chemical water treatment, and building automation wiring beyond chiller panel are excluded.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "Neither glycol fill nor chemical water treatment is included."
+        },
+        {
+          "category": "interconnect_cabling",
+          "label": "Building automation wiring beyond the chiller panel",
+          "status": "excluded",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "chiller_1_borealis_thermal.pdf",
+              "page": 3,
+              "line": 7,
+              "quote": "Glycol fill, chemical water treatment, and building automation wiring beyond chiller panel are excluded.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "The wiring exclusion specifically addresses building automation wiring beyond the chiller panel."
+        },
+        {
+          "category": "controls_bms_integration",
+          "label": "Controls handoff and building automation scope",
+          "status": "qualified",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "chiller_1_borealis_thermal.pdf",
+              "page": 2,
+              "line": 19,
+              "quote": "Startup & Commissioning Included in lump-sum price (factory technicians for pre-start inspection, initial run, and controls\nhandoff).",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "chiller_1_borealis_thermal.pdf",
+              "page": 3,
+              "line": 7,
+              "quote": "Glycol fill, chemical water treatment, and building automation wiring beyond chiller panel are excluded.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "Factory technicians provide controls handoff during startup. Building automation wiring beyond the chiller panel is excluded, and full BMS integration is not stated."
+        }
+      ],
+      "dropped_claims": [],
+      "model": "gpt-6.2-sol",
+      "cost_usd": 0.022798,
+      "latency_s": 21.646,
+      "cached": false
+    },
+    {
+      "bid_id": "chiller_2_veridian_cooling",
+      "vendor": "Veridian Industrial Cooling Ltd.",
+      "doc_id": "chiller_2_veridian_cooling.pdf",
+      "items": [
+        {
+          "category": "factory_testing",
+          "label": "Factory run testing and certificates",
+          "status": "included",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "chiller_2_veridian_cooling.pdf",
+              "page": 1,
+              "line": 14,
+              "quote": "for the three chiller units, factory run-test certificates, and standard export crating.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "Factory run-test certificates are included in the lump-sum base price; no separate price is stated."
+        },
+        {
+          "category": "other:export_crating",
+          "label": "Standard export crating",
+          "status": "included",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "chiller_2_veridian_cooling.pdf",
+              "page": 1,
+              "line": 14,
+              "quote": "for the three chiller units, factory run-test certificates, and standard export crating.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "Standard export crating is included in the lump-sum base price; no separate price is stated."
+        },
+        {
+          "category": "freight_delivery",
+          "label": "Freight and heavy-haul transport",
+          "status": "by_others",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "chiller_2_veridian_cooling.pdf",
+              "page": 1,
+              "line": 15,
+              "quote": "note this price is EXW Factory (Monterrey plant), meaning freight, heavy-haul transport, and insurance are excluded and\narranged by Buyer.",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "chiller_2_veridian_cooling.pdf",
+              "page": 2,
+              "line": 21,
+              "quote": "Freight, rigging, cranes, customs brokerage, and transit insurance are excluded.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "The price is EXW Monterrey. Buyer arranges freight and heavy-haul transport."
+        },
+        {
+          "category": "insurance_transit",
+          "label": "Transit insurance",
+          "status": "by_others",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "chiller_2_veridian_cooling.pdf",
+              "page": 1,
+              "line": 15,
+              "quote": "note this price is EXW Factory (Monterrey plant), meaning freight, heavy-haul transport, and insurance are excluded and\narranged by Buyer.",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "chiller_2_veridian_cooling.pdf",
+              "page": 2,
+              "line": 21,
+              "quote": "Freight, rigging, cranes, customs brokerage, and transit insurance are excluded.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "Transit insurance is excluded from the base price and arranged by Buyer."
+        },
+        {
+          "category": "startup_commissioning",
+          "label": "On-site startup and commissioning",
+          "status": "excluded",
+          "price": 3200.0,
+          "price_basis": "per day",
+          "sources": [
+            {
+              "doc_id": "chiller_2_veridian_cooling.pdf",
+              "page": 1,
+              "line": 20,
+              "quote": "Startup Note: On-site startup and commissioning are excluded from the $2,145,000 price. We can provide a factory\ncommissioning technician on a T&M; basis at $3,200 per day plus travel expenses.",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "chiller_2_veridian_cooling.pdf",
+              "page": 2,
+              "line": 22,
+              "quote": "Site startup, commissioning, and refrigerant field charging are excluded.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "A factory commissioning technician is available separately on a time-and-materials basis at the stated daily rate, plus travel expenses."
+        },
+        {
+          "category": "customs_duties",
+          "label": "Import tariffs, customs duties, and brokerage",
+          "status": "qualified",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "chiller_2_veridian_cooling.pdf",
+              "page": 2,
+              "line": 9,
+              "quote": "3. Tariffs & Cross-Border Duties: Any new or increased US import tariffs, border adjustment taxes, or customs duties\nlevied on units or sub-assemblies shall be passed through to Buyer at actual cost.",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "chiller_2_veridian_cooling.pdf",
+              "page": 2,
+              "line": 21,
+              "quote": "Freight, rigging, cranes, customs brokerage, and transit insurance are excluded.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "Customs brokerage is excluded. New or increased U.S. import tariffs, border adjustment taxes, or customs duties are passed through to Buyer at actual cost. The quote does not state how existing duties are treated."
+        },
+        {
+          "category": "offloading_rigging",
+          "label": "Rigging and cranes",
+          "status": "excluded",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "chiller_2_veridian_cooling.pdf",
+              "page": 2,
+              "line": 21,
+              "quote": "Freight, rigging, cranes, customs brokerage, and transit insurance are excluded.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "Rigging and cranes are expressly excluded."
+        },
+        {
+          "category": "refrigerant_charge",
+          "label": "Field refrigerant charging",
+          "status": "excluded",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "chiller_2_veridian_cooling.pdf",
+              "page": 2,
+              "line": 22,
+              "quote": "Site startup, commissioning, and refrigerant field charging are excluded.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "The exclusion applies to field charging; the quote does not state whether a factory charge is included."
+        },
+        {
+          "category": "sound_attenuation",
+          "label": "Sound attenuation enclosures",
+          "status": "excluded",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "chiller_2_veridian_cooling.pdf",
+              "page": 2,
+              "line": 23,
+              "quote": "Sound attenuation enclosures and seismic spring isolators are excluded.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "Sound attenuation enclosures are expressly excluded."
+        },
+        {
+          "category": "seismic_anchorage_isolation",
+          "label": "Seismic spring isolators",
+          "status": "excluded",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "chiller_2_veridian_cooling.pdf",
+              "page": 2,
+              "line": 23,
+              "quote": "Sound attenuation enclosures and seismic spring isolators are excluded.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "The stated exclusion is for seismic spring isolators."
+        }
+      ],
+      "dropped_claims": [],
+      "model": "gpt-6.2-sol",
+      "cost_usd": 0.017634,
+      "latency_s": 15.763,
+      "cached": false
+    },
+    {
+      "bid_id": "chiller_3_alpenglow_hvac",
+      "vendor": "Alpenglow Mechanical & HVAC Corp.",
+      "doc_id": "chiller_3_alpenglow_hvac.pdf",
+      "items": [
+        {
+          "category": "factory_testing",
+          "label": "Factory AHRI performance verification and controls integration testing",
+          "status": "included",
+          "price": 58000.0,
+          "price_basis": "itemized lot",
+          "sources": [
+            {
+              "doc_id": "chiller_3_alpenglow_hvac.pdf",
+              "page": 1,
+              "line": 10,
+              "quote": "Testing Factory AHRI Performance Verification & Controls Integration Test $58,000",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "The lot covers factory testing. It does not separately state that site controls integration is furnished."
+        },
+        {
+          "category": "startup_commissioning",
+          "label": "Factory startup and commissioning; on-site startup and commissioning",
+          "status": "included",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "chiller_3_alpenglow_hvac.pdf",
+              "page": 1,
+              "line": 11,
+              "quote": "Field On-Site Startup, Commissioning & Owner Training (Included) $92,000",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "chiller_3_alpenglow_hvac.pdf",
+              "page": 1,
+              "line": 14,
+              "quote": "Factory startup and commissioning\nare included in the bid price.",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "chiller_3_alpenglow_hvac.pdf",
+              "page": 3,
+              "line": 8,
+              "quote": "Addendum Note A: Refrigerant R-1234ze factory holding charge is included; final trim charge is performed during included commissioning.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "The $92,000 field lot bundles on-site startup, commissioning, and owner training without a price split. Final refrigerant trim is performed during included commissioning."
+        },
+        {
+          "category": "training",
+          "label": "On-site owner training",
+          "status": "included",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "chiller_3_alpenglow_hvac.pdf",
+              "page": 1,
+              "line": 11,
+              "quote": "Field On-Site Startup, Commissioning & Owner Training (Included) $92,000",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "Owner training is part of the $92,000 field lot, with no separate price stated."
+        },
+        {
+          "category": "freight_delivery",
+          "label": "Flatbed freight to Northgate Campus Central Plant",
+          "status": "included",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "chiller_3_alpenglow_hvac.pdf",
+              "page": 2,
+              "line": 7,
+              "quote": "§3. Freight & Title Transfer. Equipment is furnished FOB Destination (Northgate Campus Central Plant), with flatbed freight and\ntransit insurance included.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "Delivery is FOB Destination. Offloading and rigging are assigned separately to the Buyer."
+        },
+        {
+          "category": "insurance_transit",
+          "label": "Transit insurance",
+          "status": "included",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "chiller_3_alpenglow_hvac.pdf",
+              "page": 2,
+              "line": 7,
+              "quote": "§3. Freight & Title Transfer. Equipment is furnished FOB Destination (Northgate Campus Central Plant), with flatbed freight and\ntransit insurance included.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": ""
+        },
+        {
+          "category": "customs_duties",
+          "label": "New or increased import tariffs and duties on specified foreign-sourced components",
+          "status": "qualified",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "chiller_3_alpenglow_hvac.pdf",
+              "page": 2,
+              "line": 17,
+              "quote": "§8. Import Tariffs. Any newly enacted or increased import tariffs or duties on foreign-sourced compressors or VFD semiconductors\nimposed after November 10, 2026 shall be reimbursed by Buyer at documented cost.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "Buyer reimburses documented costs for the specified new or increased charges imposed after November 10, 2026. Treatment of existing duties is not stated."
+        },
+        {
+          "category": "offloading_rigging",
+          "label": "Crane offloading and rigging into the mechanical room",
+          "status": "by_others",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "chiller_3_alpenglow_hvac.pdf",
+              "page": 3,
+              "line": 4,
+              "quote": "Crane offloading, rigging into mechanical room, and isolation pad installation are by Buyer.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "Assigned to the Buyer."
+        },
+        {
+          "category": "seismic_anchorage_isolation",
+          "label": "Isolation pad installation",
+          "status": "by_others",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "chiller_3_alpenglow_hvac.pdf",
+              "page": 3,
+              "line": 4,
+              "quote": "Crane offloading, rigging into mechanical room, and isolation pad installation are by Buyer.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "Buyer is responsible for installation; pad supply is not stated."
+        },
+        {
+          "category": "piping_valves",
+          "label": "Chilled-water and condenser-water piping and valves",
+          "status": "excluded",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "chiller_3_alpenglow_hvac.pdf",
+              "page": 3,
+              "line": 5,
+              "quote": "Chilled water and condenser water piping, valves, and electrical feeder wiring are excluded.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": ""
+        },
+        {
+          "category": "interconnect_cabling",
+          "label": "Electrical feeder wiring",
+          "status": "excluded",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "chiller_3_alpenglow_hvac.pdf",
+              "page": 3,
+              "line": 5,
+              "quote": "Chilled water and condenser water piping, valves, and electrical feeder wiring are excluded.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": ""
+        },
+        {
+          "category": "temporary_equipment",
+          "label": "Temporary cooling and rental chillers during construction",
+          "status": "excluded",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "chiller_3_alpenglow_hvac.pdf",
+              "page": 3,
+              "line": 6,
+              "quote": "Temporary cooling or rental chillers during construction are excluded.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": ""
+        },
+        {
+          "category": "refrigerant_charge",
+          "label": "R-1234ze factory holding charge and final trim charge",
+          "status": "included",
+          "price": null,
+          "price_basis": null,
+          "sources": [
+            {
+              "doc_id": "chiller_3_alpenglow_hvac.pdf",
+              "page": 3,
+              "line": 8,
+              "quote": "Addendum Note A: Refrigerant R-1234ze factory holding charge is included; final trim charge is performed during included commissioning.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "note": "Final trim is performed during included commissioning."
+        }
+      ],
+      "dropped_claims": [],
+      "model": "gpt-6.2-sol",
+      "cost_usd": 0.020156,
+      "latency_s": 18.295,
+      "cached": false
+    }
+  ]
 }
