@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fine Print — CHLR-HQ-01 Commercial Review</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #f8fafc;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --ink: #0f172a;
+    --ink-2: #334155;
+    --muted: #64748b;
+    --accent: #1d4ed8;
+    --accent-soft: #dbeafe;
+    --ok-ink: #166534;
+    --ok-bg: #dcfce7;
+    --warn-ink: #92400e;
+    --warn-bg: #fef3c7;
+    --bad-ink: #991b1b;
+    --bad-bg: #fee2e2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 28px 32px 56px;
+  }
+  .mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .muted { color: var(--muted); }
+
+  /* Header */
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 14px;
+    margin-bottom: 22px;
+  }
+  .brand {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .pkg-title {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 2px 0 0;
+    color: var(--ink);
+  }
+  .topbar-meta {
+    font-size: 12px;
+    color: var(--muted);
+    text-align: right;
+  }
+
+  /* Hero Verdict Banner */
+  .verdict {
+    border: 1px solid var(--border-strong);
+    border-left-width: 5px;
+    border-radius: 6px;
+    padding: 20px 24px;
+    margin-bottom: 28px;
+    background: var(--surface);
+  }
+  .verdict-award { border-left-color: var(--ok-ink); }
+  .verdict-hold { border-left-color: var(--warn-ink); }
+  .verdict-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .verdict-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 3px 9px;
+    border-radius: 3px;
+    margin-bottom: 8px;
+  }
+  .verdict-award .verdict-badge { background: var(--ok-bg); color: var(--ok-ink); }
+  .verdict-hold .verdict-badge { background: var(--warn-bg); color: var(--warn-ink); }
+  .verdict h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .verdict-compare {
+    display: flex;
+    gap: 16px;
+    align-items: stretch;
+  }
+  .cmp-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 10px 14px;
+    min-width: 220px;
+  }
+  .cmp-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+  .cmp-val {
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 3px;
+    font-variant-numeric: tabular-nums;
+  }
+  .flip-pill {
+    display: inline-block;
+    margin-left: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 3px 8px;
+    border-radius: 3px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    vertical-align: middle;
+  }
+  .same-pill {
+    display: inline-block;
+    margin-left: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 3px;
+    background: var(--border);
+    color: var(--ink-2);
+    vertical-align: middle;
+  }
+  .verdict-reasons {
+    margin: 14px 0 0;
+    padding-left: 18px;
+    color: var(--ink-2);
+  }
+  .verdict-reasons li { margin: 4px 0; }
+
+  /* Section Headings */
+  section { margin-bottom: 34px; }
+  h2 {
+    font-size: 15px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+    margin: 0 0 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  h2 .h2-sub {
+    font-size: 12px;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--muted);
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  th, td {
+    padding: 10px 10px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+    text-align: left;
+  }
+  thead th {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+
+  /* Range Bar Hero Chart */
+  .legend {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    font-size: 12px;
+    color: var(--ink-2);
+    margin-bottom: 10px;
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+  .lg-base {
+    width: 9px; height: 9px;
+    border: 2px solid var(--ink);
+    background: var(--bg);
+    transform: rotate(45deg);
+    display: inline-block;
+  }
+  .lg-range {
+    width: 24px; height: 10px;
+    background: var(--accent-soft);
+    border: 1.5px solid var(--accent);
+    border-radius: 2px;
+    display: inline-block;
+  }
+  .lg-p50 {
+    width: 3px; height: 14px;
+    background: var(--accent);
+    display: inline-block;
+  }
+  .axis-header {
+    position: relative;
+    height: 18px;
+    min-width: 360px;
+  }
+  .axis-tick {
+    position: absolute;
+    top: 0;
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .tick-left { transform: translateX(0); }
+  .tick-mid { transform: translateX(-50%); }
+  .tick-right { transform: translateX(-100%); }
+  .bar-cell { width: 38%; min-width: 360px; padding: 10px 14px; }
+  .bar-track {
+    position: relative;
+    height: 28px;
+    width: 100%;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+  }
+  .grid-line {
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: var(--border);
+  }
+  .base-connector {
+    position: absolute;
+    top: 50%;
+    height: 1px;
+    border-top: 1px dashed var(--border-strong);
+  }
+  .range-bar, .range-bar-best {
+    position: absolute;
+    top: 6px;
+    height: 14px;
+    background: var(--accent-soft);
+    border: 1.5px solid var(--accent);
+    border-radius: 2px;
+  }
+  .range-bar-best {
+    background: #bfdbfe;
+    border-width: 2px;
+  }
+  .p50-tick {
+    position: absolute;
+    top: 3px;
+    height: 20px;
+    width: 3px;
+    background: var(--accent);
+    transform: translateX(-1.5px);
+    border-radius: 1px;
+  }
+  .base-marker {
+    position: absolute;
+    top: 9px;
+    width: 9px;
+    height: 9px;
+    background: var(--bg);
+    border: 2px solid var(--ink);
+    transform: translateX(-4.5px) rotate(45deg);
+    z-index: 2;
+  }
+  .rank-row-best td { background: #f8fafc; }
+  .rank-num { font-weight: 700; color: var(--ink); width: 44px; }
+  .vendor-name { font-weight: 600; color: var(--ink); }
+  .bid-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .p50-col { font-weight: 700; color: var(--ink); }
+  .delta { color: var(--ink-2); }
+
+  /* Tags & Pills */
+  .tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 1px 5px;
+    border-radius: 3px;
+    vertical-align: middle;
+  }
+  .tag-award { background: var(--ok-bg); color: var(--ok-ink); }
+  .tag-neutral { background: var(--border); color: var(--ink-2); }
+  .tag-critical { background: var(--accent-soft); color: var(--accent); }
+  .tag-warn { background: var(--warn-bg); color: var(--warn-ink); }
+  .tag-silent { background: var(--bad-bg); color: var(--bad-ink); }
+
+  /* Clause Matrix */
+  .matrix-table th.row-label {
+    width: 200px;
+    font-weight: 600;
+    background: var(--bg);
+    color: var(--ink);
+    border-right: 1px solid var(--border);
+  }
+  .th-vendor { font-size: 12px; color: var(--ink); text-transform: none; letter-spacing: 0; }
+  .th-sub { font-size: 11px; color: var(--muted); font-weight: 400; text-transform: none; }
+  .crit-dot {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 0 4px;
+    border-radius: 2px;
+    margin-left: 5px;
+    vertical-align: middle;
+  }
+  .review-dot {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 700;
+    background: var(--warn-bg);
+    color: var(--warn-ink);
+    padding: 1px 4px;
+    border-radius: 2px;
+    margin-left: 4px;
+  }
+  .matrix-cell {
+    cursor: pointer;
+    border-right: 1px solid var(--border);
+    vertical-align: top;
+    transition: background-color 0.1s ease;
+  }
+  .matrix-cell:hover { background: #f1f5f9; }
+  .matrix-cell.active-cell {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+    background: #eff6ff;
+  }
+  .cell-top { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+  .status-pill {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+  .status-present { background: var(--ok-bg); color: var(--ok-ink); }
+  .status-ambiguous { background: var(--warn-bg); color: var(--warn-ink); }
+  .status-silent { background: var(--bad-bg); color: var(--bad-ink); }
+  .cell-conf { font-size: 11px; color: var(--muted); }
+  .cell-summary { font-size: 12px; color: var(--ink); font-weight: 500; }
+  .cell-val { font-size: 12px; color: var(--ink-2); text-align: left; margin-top: 2px; }
+  .cell-p90 { font-size: 11px; color: var(--muted); }
+
+  /* Expanded Detail Drawer */
+  .detail-row td {
+    background: var(--surface);
+    padding: 16px 18px;
+    border-bottom: 2px solid var(--accent);
+  }
+  .detail-card {
+    background: var(--bg);
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    padding: 16px 18px;
+  }
+  .detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 12px;
+    gap: 12px;
+  }
+  .detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .detail-subhead {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .detail-note { font-size: 13px; color: var(--ink-2); margin: 0 0 10px; }
+  .quote-box {
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    background: var(--surface);
+    border-radius: 4px;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+  }
+  .quote-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .quote-box blockquote {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--ink);
+    white-space: pre-wrap;
+  }
+  .formula-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 8px 10px;
+    margin-bottom: 10px;
+    color: var(--ink);
+    word-break: break-word;
+  }
+  .mini-table th, .mini-table td {
+    padding: 5px 8px;
+    font-size: 12px;
+  }
+  .orig-pill {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+  .orig-doc { background: var(--ok-bg); color: var(--ok-ink); }
+  .orig-assump { background: var(--warn-bg); color: var(--warn-ink); }
+  .orig-forecast { background: var(--accent-soft); color: var(--accent); }
+  .dropped-box {
+    margin-top: 10px;
+    padding: 8px 10px;
+    background: var(--bad-bg);
+    color: var(--bad-ink);
+    border-radius: 4px;
+    font-size: 12px;
+  }
+  .dropped-box ul { margin: 4px 0 0; padding-left: 18px; }
+  .muted-box {
+    padding: 10px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .close-btn, .copy-btn {
+    background: var(--bg);
+    border: 1px solid var(--border-strong);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .close-btn:hover, .copy-btn:hover { background: var(--surface); }
+
+  /* Clarifications */
+  .clar-card {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    background: var(--bg);
+  }
+  .clar-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .clar-why { font-size: 12.5px; color: var(--ink-2); margin-bottom: 6px; }
+  .clar-source {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--surface);
+    border-left: 2px solid var(--border-strong);
+    padding: 5px 10px;
+    margin-bottom: 8px;
+  }
+  .clar-body {
+    font-size: 13px;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 10px 12px;
+  }
+
+  /* Two-column assumptions layout */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 24px;
+  }
+  .drivers-list {
+    margin: 10px 0 0;
+    padding-left: 18px;
+    font-size: 12.5px;
+    color: var(--ink-2);
+  }
+  .drivers-list li { margin: 3px 0; }
+
+  /* Footer */
+  .run-footer {
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+    margin-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 980px) {
+    .detail-grid, .two-col { grid-template-columns: 1fr; }
+  }
+  @media print {
+    .page { padding: 0; max-width: none; }
+    .close-btn, .copy-btn { display: none; }
+    .verdict { break-inside: avoid; }
+    .clar-card { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="topbar">
+    <div>
+      <div class="brand">Fine Print · Commercial Terms Risk Review</div>
+      <div class="pkg-title">CHLR-HQ-01 — Northgate Campus Central Plant (synthetic headquarters)</div>
+    </div>
+    <div class="topbar-meta">
+      <div>Equipment Class: <strong>CHILLER</strong> · Currency: <strong>USD</strong></div>
+      <div>Quote Date: 2026-11-10 · Expected Award: 2026-12-15 · Need on Site: 2027-09-15</div>
+    </div>
+  </header>
+
+  <section class="verdict verdict-award">
+    <div class="verdict-top">
+      <div>
+        <div class="verdict-badge">RECOMMEND AWARD</div>
+        <h1>Award to Borealis Thermal Systems Inc. <span class="flip-pill">RANKING FLIPPED FROM COVER SHEET</span></h1>
+      </div>
+      <div class="verdict-compare">
+        <div class="cmp-box">
+          <div class="cmp-label">Paper-Lowest (Cover Sheet)</div>
+          <div class="cmp-val">Veridian Industrial Cooling Ltd. ($2,145,000)</div>
+        </div>
+        <div class="cmp-box">
+          <div class="cmp-label">Risk-Adjusted #1 (P50)</div>
+          <div class="cmp-val">Borealis Thermal Systems Inc. ($2,233,130 P50)</div>
+        </div>
+      </div>
+    </div>
+    <ul class="verdict-reasons"><li>Borealis Thermal Systems Inc. clears runner-up Alpenglow Mechanical &amp; HVAC Corp.: best P90 ($2,285,678) &lt; runner-up P50 ($2,489,953) by $204,275.</li><li>Borealis Thermal Systems Inc. has no critical clauses flagged for human review.</li><li>Ranking flipped vs cover-sheet price: Veridian Industrial Cooling Ltd. was lowest on paper, but Borealis Thermal Systems Inc. is lowest on a risk-adjusted basis.</li></ul>
+  </section>
+
+  <section>
+    <h2>
+      Risk-Adjusted Bid Ranking
+      <span class="h2-sub">Base price + seeded Monte Carlo commercial exposure (N=4,000)</span>
+    </h2>
+    <div class="legend">
+      <span class="legend-item"><span class="lg-base"></span> Base Price (Cover Sheet)</span>
+      <span class="legend-item"><span class="lg-range"></span> Risk-Adjusted P10–P90 Range</span>
+      <span class="legend-item"><span class="lg-p50"></span> Risk-Adjusted P50 Median</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Rank</th>
+          <th>Vendor / Bid</th>
+          <th class="bar-cell" style="padding-top:6px;padding-bottom:6px;">
+            <div class="axis-header"><span class="axis-tick tick-left" style="left:0.00%">$2.00M</span><span class="axis-tick tick-mid" style="left:25.00%">$2.25M</span><span class="axis-tick tick-mid" style="left:50.00%">$2.50M</span><span class="axis-tick tick-mid" style="left:75.00%">$2.75M</span><span class="axis-tick tick-right" style="left:100.00%">$3.00M</span></div>
+          </th>
+          <th class="num">Base Price</th>
+          <th class="num">Exposure P50</th>
+          <th class="num">Adj. P10</th>
+          <th class="num">Adj. P50</th>
+          <th class="num">Adj. P90</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="rank-row-best">
+  <td class="num rank-num">#1</td>
+  <td>
+    <div class="vendor-name">Borealis Thermal Systems Inc.</div>
+    <div class="bid-sub mono">chiller_1_borealis_thermal <span class="tag tag-award">RECOMMENDED</span></div>
+  </td>
+  <td class="bar-cell">
+<div class="bar-track">
+  <div class="grid-line" style="left:0.00%"></div><div class="grid-line" style="left:25.00%"></div><div class="grid-line" style="left:50.00%"></div><div class="grid-line" style="left:75.00%"></div><div class="grid-line" style="left:100.00%"></div>
+  <div class="base-connector" style="left:21.00%;width:1.91%"></div>
+  <div class="range-bar-best" style="left:22.91%;width:5.66%" title="P10 $2,229,098 to P90 $2,285,678"></div>
+  <div class="p50-tick" style="left:23.31%" title="Adjusted P50: $2,233,130"></div>
+  <div class="base-marker" style="left:21.00%" title="Base Price: $2,210,000"></div>
+</div></td>
+  <td class="num">$2,210,000</td>
+  <td class="num delta">+$23,130</td>
+  <td class="num">$2,229,098</td>
+  <td class="num p50-col">$2,233,130</td>
+  <td class="num">$2,285,678</td>
+</tr><tr class="">
+  <td class="num rank-num">#2</td>
+  <td>
+    <div class="vendor-name">Alpenglow Mechanical &amp; HVAC Corp.</div>
+    <div class="bid-sub mono">chiller_3_alpenglow_hvac </div>
+  </td>
+  <td class="bar-cell">
+<div class="bar-track">
+  <div class="grid-line" style="left:0.00%"></div><div class="grid-line" style="left:25.00%"></div><div class="grid-line" style="left:50.00%"></div><div class="grid-line" style="left:75.00%"></div><div class="grid-line" style="left:100.00%"></div>
+  <div class="base-connector" style="left:34.00%;width:5.60%"></div>
+  <div class="range-bar" style="left:39.60%;width:20.56%" title="P10 $2,395,990 to P90 $2,601,567"></div>
+  <div class="p50-tick" style="left:49.00%" title="Adjusted P50: $2,489,953"></div>
+  <div class="base-marker" style="left:34.00%" title="Base Price: $2,340,000"></div>
+</div></td>
+  <td class="num">$2,340,000</td>
+  <td class="num delta">+$149,953</td>
+  <td class="num">$2,395,990</td>
+  <td class="num p50-col">$2,489,953</td>
+  <td class="num">$2,601,567</td>
+</tr><tr class="">
+  <td class="num rank-num">#3</td>
+  <td>
+    <div class="vendor-name">Veridian Industrial Cooling Ltd.</div>
+    <div class="bid-sub mono">chiller_2_veridian_cooling <span class="tag tag-neutral">PAPER LOWEST</span></div>
+  </td>
+  <td class="bar-cell">
+<div class="bar-track">
+  <div class="grid-line" style="left:0.00%"></div><div class="grid-line" style="left:25.00%"></div><div class="grid-line" style="left:50.00%"></div><div class="grid-line" style="left:75.00%"></div><div class="grid-line" style="left:100.00%"></div>
+  <div class="base-connector" style="left:14.50%;width:36.89%"></div>
+  <div class="range-bar" style="left:51.39%;width:38.11%" title="P10 $2,513,937 to P90 $2,895,058"></div>
+  <div class="p50-tick" style="left:62.88%" title="Adjusted P50: $2,628,847"></div>
+  <div class="base-marker" style="left:14.50%" title="Base Price: $2,145,000"></div>
+</div></td>
+  <td class="num">$2,145,000</td>
+  <td class="num delta">+$483,847</td>
+  <td class="num">$2,513,937</td>
+  <td class="num p50-col">$2,628,847</td>
+  <td class="num">$2,895,058</td>
+</tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>
+      Commercial-Terms Matrix
+      <span class="h2-sub">Click any cell to inspect verbatim quote, page citation, verified params, and exposure formula</span>
+    </h2>
+    <table class="matrix-table">
+      <thead>
+        <tr>
+          <th>Clause Type</th>
+          <th><div class='th-vendor'>Borealis Thermal Systems Inc.</div><div class='th-sub mono'>#1 · chiller_1_borealis_thermal</div></th><th><div class='th-vendor'>Alpenglow Mechanical &amp; HVAC Corp.</div><div class='th-sub mono'>#2 · chiller_3_alpenglow_hvac</div></th><th><div class='th-vendor'>Veridian Industrial Cooling Ltd.</div><div class='th-sub mono'>#3 · chiller_2_veridian_cooling</div></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-clause-row="base_price">
+  <th class="row-label">Base Price <span class="crit-dot" title="Critical commercial term">CRIT</span></th>
+  <td class="matrix-cell cell-present" data-detail-key="chiller_1_borealis_thermal__base_price" data-row-type="base_price" onclick="openDetail(this)">
+  <div class="cell-top">
+    <span class="status-pill status-present">PRESENT</span>
+    <span class="cell-conf mono">95%</span>
+    
+  </div>
+  <div class="cell-summary">$2,210,000</div>
+  <div class="cell-val num">$2,210,000</div>
+</td><td class="matrix-cell cell-present" data-detail-key="chiller_3_alpenglow_hvac__base_price" data-row-type="base_price" onclick="openDetail(this)">
+  <div class="cell-top">
+    <span class="status-pill status-present">PRESENT</span>
+    <span class="cell-conf mono">95%</span>
+    
+  </div>
+  <div class="cell-summary">$2,340,000</div>
+  <div class="cell-val num">$2,340,000</div>
+</td><td class="matrix-cell cell-present" data-detail-key="chiller_2_veridian_cooling__base_price" data-row-type="base_price" onclick="openDetail(this)">
+  <div class="cell-top">
+    <span class="status-pill status-present">PRESENT</span>
+    <span class="cell-conf mono">95%</span>
+    
+  </div>
+  <div class="cell-summary">$2,145,000</div>
+  <div class="cell-val num">$2,145,000</div>
+</td>
+</tr>
+<tr class="detail-row" id="detail-row-base_price" style="display:none;">
+  <td colspan="4" id="detail-slot-base_price"></td>
+</tr><tr data-clause-row="price_validity">
+  <th class="row-label">Price Validity <span class="crit-dot" title="Critical commercial term">CRIT</span></th>
+  <td class="matrix-cell cell-present" data-detail-key="chiller_1_borealis_thermal__price_validity" data-row-type="price_validity" onclick="openDetail(this)">
+  <div class="cell-top">
+    <span class="status-pill status-present">PRESENT</span>
+    <span class="cell-conf mono">95%</span>
+    
+  </div>
+  <div class="cell-summary">90d validity</div>
+  <div class="cell-val num">$0</div>
+</td><td class="matrix-cell cell-present" data-detail-key="chiller_3_alpenglow_hvac__price_validity" data-row-type="price_validity" onclick="openDetail(this)">
+  <div class="cell-top">
+    <span class="status-pill status-present">PRESENT</span>
+    <span class="cell-conf mono">95%</span>
+    
+  </div>
+  <div class="cell-summary">60d validity</div>
+  <div class="cell-val num">$0 <span class='cell-p90'>(P90 +$117,412)</span></div>
+</td><td class="matrix-cell cell-present" data-detail-key="chiller_2_veridian_cooling__price_validity" data-row-type="price_validity" onclick="openDetail(this)">
+  <div class="cell-top">
+    <span class="status-pill status-present">PRESENT</span>
+    <span class="cell-conf mono">95%</span>
+    
+  </div>
+  <div class="cell-summary">21d validity</div>
+  <div class="cell-val num">+$86,558 <span class='cell-p90'>(P90 +$120,031)</span></div>
+</td>
+</tr>
+<tr class="detail-row" id="detail-row-price_validity" style="display:none;">
+  <td colspan="4" id="detail-slot-price_validity"></td>
+</tr><tr data-clause-row="escalation">
+  <th class="row-label">Price Escalation <span class="crit-dot" title="Critical commercial term">CRIT</span></th>
+  <td class="matrix-cell cell-present" data-detail-key="chiller_1_borealis_thermal__escalation" data-row-type="escalation" onclick="openDetail(this)">
+  <div class="cell-top">
+    <span class="status-pill status-present">PRESENT</span>
+    <span class="cell-conf mono">95%</span>
+    
+  </div>
+  <div class="cell-summary">20% of price · cap 2.5%</div>
+  <div class="cell-val num">$0 <span class='cell-p90'>(P90 +$55,250)</span></div>
+</td><td class="matrix-cell cell-present" data-detail-key="chiller_3_alpenglow_hvac__escalation" data-row-type="escalation" onclick="openDetail(this)">
+  <div class="cell-top">
+    <span class="status-pill status-present">PRESENT</span>
+    <span class="cell-conf mono">95%</span>
+    
+  </div>
+  <div class="cell-summary">25% of price · cap 5%</div>
+  <div class="cell-val num">$0 <span class='cell-p90'>(P90 +$117,000)</span></div>
+</td><td class="matrix-cell cell-present" data-detail-key="chiller_2_veridian_cooling__escalation" data-row-type="escalation" onclick="openDetail(this)">
+  <div class="cell-top">
+    <span class="status-pill status-present">PRESENT</span>
+    <span class="cell-conf mono">95%</span>
+    
+  </div>
+  <div class="cell-summary">40% of price · UNCAPPED</div>
+  <div class="cell-val num">+$23,813 <span class='cell-p90'>(P90 +$314,166)</span></div>
+</td>
+</tr>
+<tr class="detail-row" id="detail-row-escalation" style="display:none;">
+  <td colspan="4" id="detail-slot-escalation"></td>
+</tr><tr data-clause-row="tariff_passthrough">
+  <th class="row-label">Tariff Passthrough </th>
+  <td class="matrix-cell cell-present" data-detail-key="chiller_1_borealis_thermal__tariff_passthrough" data-row-type="tariff_passthrough" onclick="openDetail(this)">
+  <div class="cell-top">
+    <span class="status-pill status-present">PRESENT</span>
+    <span class="cell-conf mono">95%</span>
+    
+  </div>
+  <div class="cell-summary">Included</div>
+  <div class="cell-val num">$0</div>
+</td><td class="matrix-cell cell-present" data-detail-key="chiller_3_alpenglow_hvac__tariff_passthrough" data-row-type="tariff_passthrough" onclick="openDetail(this)">
+  <div class="cell-top">
+    <span class="status-pill status-present">PRESENT</span>
+    <span class="cell-conf mono">95%</span>
+    
+  </div>
+  <div class="cell-summary">Passthrough</div>
+  <div class="cell-val num">$0 <span class='cell-p90'>(P90 +$89,962)</span></div>
+</td><td class="matrix-cell cell-present" data-detail-key="chiller_2_veridian_cooling__tariff_passthrough" data-row-type="tariff_passthrough" onclick="openDetail(this)">
+  <div class="cell-top">
+    <span class="status-pill status-present">PRESENT</span>
+    <span class="cell-conf mono">95%</span>
+    
+  </div>
+  <div class="cell-summary">Passthrough</div>
+  <div class="cell-val num">$0 <span class='cell-p90'>(P90 +$80,272)</span></div>
+</td>
+</tr>
+<tr class="detail-row" id="detail-row-tariff_passthrough" style="display:none;">
+  <td colspan="4" id="detail-slot-tariff_passthrough"></td>
+</tr><tr data-clause-row="payment_terms">
+  <th class="row-label">Payment Terms </th>
+  <td class="matrix-cell cell-present" data-detail-key="chiller_1_borealis_thermal__payment_terms" data-row-type="payment_terms" onclick="openDetail(this)">
+  <div class="cell-top">
+    <span class="status-pill status-present">PRESENT</span>
+    <span class="cell-conf mono">95%</span>
+    
+  </div>
+  <div class="cell-summary">10% dep, Net 45</div>
+  <div class="cell-val num">+$11,735 <span class='cell-p90'>(P90 +$13,116)</span></div>
+</td><td class="matrix-cell cell-present" data-detail-key="chiller_3_alpenglow_hvac__payment_terms" data-row-type="payment_terms" onclick="openDetail(this)">
+  <div class="cell-top">
+    <span class="status-pill status-present">PRESENT</span>
+    <span class="cell-conf mono">95%</span>
+    
+  </div>
+  <div class="cell-summary">20% dep, Net 30</div>
+  <div class="cell-val num">+$28,368 <span class='cell-p90'>(P90 +$31,709)</span></div>
+</td><td class="matrix-cell cell-present" data-detail-key="chiller_2_veridian_cooling__payment_terms" data-row-type="payment_terms" onclick="openDetail(this)">
+  <div class="cell-top">
+    <span class="status-pill status-present">PRESENT</span>
+    <span class="cell-conf mono">95%</span>
+    
+  </div>
+  <div class="cell-summary">30% dep, Net 15</div>
+  <div class="cell-val num">+$56,673 <span class='cell-p90'>(P90 +$63,809)</span></div>
+</td>
+</tr>
+<tr class="detail-row" id="detail-row-payment_terms" style="display:none;">
+  <td colspan="4" id="detail-slot-payment_terms"></td>
+</tr><tr data-clause-row="liquidated_damages">
+  <th class="row-label">Liquidated Damages <span class="crit-dot" title="Critical commercial term">CRIT</span></th>
+  <td class="matrix-cell cell-present" data-detail-key="chiller_1_borealis_thermal__liquidated_damages" data-row-type="liquidated_damages" onclick="openDetail(this)">
+  <div class="cell-top">
+    <span class="status-pill status-present">PRESENT</span>
+    <span class="cell-conf mono">95%</span>
+    
+  </div>
+  <div class="cell-summary">0.5%/wk, 10% cap</div>
+  <div class="cell-val num">$0</div>
+</td><td class="matrix-cell cell-present" data-detail-key="chiller_3_alpenglow_hvac__liquidated_damages" data-row-type="liquidated_damages" onclick="openDetail(this)">
+  <div class="cell-top">
+    <span class="status-pill status-present">PRESENT</span>
+    <span class="cell-conf mono">95%</span>
+    
+  </div>
+  <div class="cell-summary">0.25%/wk, 5% cap</div>
+  <div class="cell-val num">$0 <span class='cell-p90'>(P90 +$11,700)</span></div>
+</td><td class="matrix-cell cell-present" data-detail-key="chiller_2_veridian_cooling__liquidated_damages" data-row-type="liquidated_damages" onclick="openDetail(this)">
+  <div class="cell-top">
+    <span class="status-pill status-present">PRESENT</span>
+    <span class="cell-conf mono">95%</span>
+    
+  </div>
+  <div class="cell-summary">Excluded</div>
+  <div class="cell-val num">+$148,618 <span class='cell-p90'>(P90 +$214,500)</span></div>
+</td>
+</tr>
+<tr class="detail-row" id="detail-row-liquidated_damages" style="display:none;">
+  <td colspan="4" id="detail-slot-liquidated_damages"></td>
+</tr><tr data-clause-row="warranty">
+  <th class="row-label">Warranty </th>
+  <td class="matrix-cell cell-present" data-detail-key="chiller_1_borealis_thermal__warranty" data-row-type="warranty" onclick="openDetail(this)">
+  <div class="cell-top">
+    <span class="status-pill status-present">PRESENT</span>
+    <span class="cell-conf mono">95%</span>
+    
+  </div>
+  <div class="cell-summary">24m (substantia)</div>
+  <div class="cell-val num">$0</div>
+</td><td class="matrix-cell cell-ambiguous" data-detail-key="chiller_3_alpenglow_hvac__warranty" data-row-type="warranty" onclick="openDetail(this)">
+  <div class="cell-top">
+    <span class="status-pill status-ambiguous">AMBIGUOUS</span>
+    <span class="cell-conf mono">50%</span>
+    <span class="review-dot" title="Requires human review">REVIEW</span>
+  </div>
+  <div class="cell-summary">18m (substantia)</div>
+  <div class="cell-val num">+$27,688 <span class='cell-p90'>(P90 +$29,562)</span></div>
+</td><td class="matrix-cell cell-present" data-detail-key="chiller_2_veridian_cooling__warranty" data-row-type="warranty" onclick="openDetail(this)">
+  <div class="cell-top">
+    <span class="status-pill status-present">PRESENT</span>
+    <span class="cell-conf mono">95%</span>
+    
+  </div>
+  <div class="cell-summary">12m (shipment)</div>
+  <div class="cell-val num">$0 <span class='cell-p90'>(P90 +$2,290)</span></div>
+</td>
+</tr>
+<tr class="detail-row" id="detail-row-warranty" style="display:none;">
+  <td colspan="4" id="detail-slot-warranty"></td>
+</tr><tr data-clause-row="delivery_terms">
+  <th class="row-label">Delivery / Freight </th>
+  <td class="matrix-cell cell-present" data-detail-key="chiller_1_borealis_thermal__delivery_terms" data-row-type="delivery_terms" onclick="openDetail(this)">
+  <div class="cell-top">
+    <span class="status-pill status-present">PRESENT</span>
+    <span class="cell-conf mono">95%</span>
+    
+  </div>
+  <div class="cell-summary">Freight incl.</div>
+  <div class="cell-val num">$0</div>
+</td><td class="matrix-cell cell-present" data-detail-key="chiller_3_alpenglow_hvac__delivery_terms" data-row-type="delivery_terms" onclick="openDetail(this)">
+  <div class="cell-top">
+    <span class="status-pill status-present">PRESENT</span>
+    <span class="cell-conf mono">95%</span>
+    
+  </div>
+  <div class="cell-summary">Freight incl.</div>
+  <div class="cell-val num">$0</div>
+</td><td class="matrix-cell cell-present" data-detail-key="chiller_2_veridian_cooling__delivery_terms" data-row-type="delivery_terms" onclick="openDetail(this)">
+  <div class="cell-top">
+    <span class="status-pill status-present">PRESENT</span>
+    <span class="cell-conf mono">95%</span>
+    
+  </div>
+  <div class="cell-summary">Freight excl.</div>
+  <div class="cell-val num">+$53,298 <span class='cell-p90'>(P90 +$70,441)</span></div>
+</td>
+</tr>
+<tr class="detail-row" id="detail-row-delivery_terms" style="display:none;">
+  <td colspan="4" id="detail-slot-delivery_terms"></td>
+</tr><tr data-clause-row="storage">
+  <th class="row-label">Storage Fees </th>
+  <td class="matrix-cell cell-present" data-detail-key="chiller_1_borealis_thermal__storage" data-row-type="storage" onclick="openDetail(this)">
+  <div class="cell-top">
+    <span class="status-pill status-present">PRESENT</span>
+    <span class="cell-conf mono">95%</span>
+    
+  </div>
+  <div class="cell-summary">$2,200/mo</div>
+  <div class="cell-val num">$0 <span class='cell-p90'>(P90 +$3,489)</span></div>
+</td><td class="matrix-cell cell-silent" data-detail-key="chiller_3_alpenglow_hvac__storage" data-row-type="storage" onclick="openDetail(this)">
+  <div class="cell-top">
+    <span class="status-pill status-silent">SILENT</span>
+    <span class="cell-conf mono">80%</span>
+    
+  </div>
+  <div class="cell-summary">Not addressed</div>
+  <div class="cell-val num">$0</div>
+</td><td class="matrix-cell cell-present" data-detail-key="chiller_2_veridian_cooling__storage" data-row-type="storage" onclick="openDetail(this)">
+  <div class="cell-top">
+    <span class="status-pill status-present">PRESENT</span>
+    <span class="cell-conf mono">95%</span>
+    
+  </div>
+  <div class="cell-summary">$7,500/mo</div>
+  <div class="cell-val num">$0 <span class='cell-p90'>(P90 +$20,127)</span></div>
+</td>
+</tr>
+<tr class="detail-row" id="detail-row-storage" style="display:none;">
+  <td colspan="4" id="detail-slot-storage"></td>
+</tr><tr data-clause-row="cancellation">
+  <th class="row-label">Cancellation </th>
+  <td class="matrix-cell cell-present" data-detail-key="chiller_1_borealis_thermal__cancellation" data-row-type="cancellation" onclick="openDetail(this)">
+  <div class="cell-top">
+    <span class="status-pill status-present">PRESENT</span>
+    <span class="cell-conf mono">95%</span>
+    
+  </div>
+  <div class="cell-summary">12% fee</div>
+  <div class="cell-val num">+$7,956 <span class='cell-p90'>(P90 +$7,956)</span></div>
+</td><td class="matrix-cell cell-silent" data-detail-key="chiller_3_alpenglow_hvac__cancellation" data-row-type="cancellation" onclick="openDetail(this)">
+  <div class="cell-top">
+    <span class="status-pill status-silent">SILENT</span>
+    <span class="cell-conf mono">80%</span>
+    
+  </div>
+  <div class="cell-summary">Not addressed</div>
+  <div class="cell-val num">$0</div>
+</td><td class="matrix-cell cell-present" data-detail-key="chiller_2_veridian_cooling__cancellation" data-row-type="cancellation" onclick="openDetail(this)">
+  <div class="cell-top">
+    <span class="status-pill status-present">PRESENT</span>
+    <span class="cell-conf mono">95%</span>
+    
+  </div>
+  <div class="cell-summary">30% fee</div>
+  <div class="cell-val num">+$19,305 <span class='cell-p90'>(P90 +$19,305)</span></div>
+</td>
+</tr>
+<tr class="detail-row" id="detail-row-cancellation" style="display:none;">
+  <td colspan="4" id="detail-slot-cancellation"></td>
+</tr><tr data-clause-row="change_order_rates">
+  <th class="row-label">Change Order Rates </th>
+  <td class="matrix-cell cell-present" data-detail-key="chiller_1_borealis_thermal__change_order_rates" data-row-type="change_order_rates" onclick="openDetail(this)">
+  <div class="cell-top">
+    <span class="status-pill status-present">PRESENT</span>
+    <span class="cell-conf mono">95%</span>
+    
+  </div>
+  <div class="cell-summary">$165/hr</div>
+  <div class="cell-val num">$0</div>
+</td><td class="matrix-cell cell-present" data-detail-key="chiller_3_alpenglow_hvac__change_order_rates" data-row-type="change_order_rates" onclick="openDetail(this)">
+  <div class="cell-top">
+    <span class="status-pill status-present">PRESENT</span>
+    <span class="cell-conf mono">95%</span>
+    
+  </div>
+  <div class="cell-summary">$190/hr</div>
+  <div class="cell-val num">$0</div>
+</td><td class="matrix-cell cell-present" data-detail-key="chiller_2_veridian_cooling__change_order_rates" data-row-type="change_order_rates" onclick="openDetail(this)">
+  <div class="cell-top">
+    <span class="status-pill status-present">PRESENT</span>
+    <span class="cell-conf mono">95%</span>
+    
+  </div>
+  <div class="cell-summary">$235/hr</div>
+  <div class="cell-val num">+$9,405 <span class='cell-p90'>(P90 +$13,387)</span></div>
+</td>
+</tr>
+<tr class="detail-row" id="detail-row-change_order_rates" style="display:none;">
+  <td colspan="4" id="detail-slot-change_order_rates"></td>
+</tr><tr data-clause-row="lead_time">
+  <th class="row-label">Lead Time <span class="crit-dot" title="Critical commercial term">CRIT</span></th>
+  <td class="matrix-cell cell-present" data-detail-key="chiller_1_borealis_thermal__lead_time" data-row-type="lead_time" onclick="openDetail(this)">
+  <div class="cell-top">
+    <span class="status-pill status-present">PRESENT</span>
+    <span class="cell-conf mono">95%</span>
+    
+  </div>
+  <div class="cell-summary">26-30w</div>
+  <div class="cell-val num">$0</div>
+</td><td class="matrix-cell cell-present" data-detail-key="chiller_3_alpenglow_hvac__lead_time" data-row-type="lead_time" onclick="openDetail(this)">
+  <div class="cell-top">
+    <span class="status-pill status-present">PRESENT</span>
+    <span class="cell-conf mono">95%</span>
+    
+  </div>
+  <div class="cell-summary">30-34w</div>
+  <div class="cell-val num">$0</div>
+</td><td class="matrix-cell cell-present" data-detail-key="chiller_2_veridian_cooling__lead_time" data-row-type="lead_time" onclick="openDetail(this)">
+  <div class="cell-top">
+    <span class="status-pill status-present">PRESENT</span>
+    <span class="cell-conf mono">95%</span>
+    
+  </div>
+  <div class="cell-summary">38-44w</div>
+  <div class="cell-val num">$0</div>
+</td>
+</tr>
+<tr class="detail-row" id="detail-row-lead_time" style="display:none;">
+  <td colspan="4" id="detail-slot-lead_time"></td>
+</tr><tr data-clause-row="startup_commissioning">
+  <th class="row-label">Startup &amp; Commissioning </th>
+  <td class="matrix-cell cell-present" data-detail-key="chiller_1_borealis_thermal__startup_commissioning" data-row-type="startup_commissioning" onclick="openDetail(this)">
+  <div class="cell-top">
+    <span class="status-pill status-present">PRESENT</span>
+    <span class="cell-conf mono">95%</span>
+    
+  </div>
+  <div class="cell-summary">Included</div>
+  <div class="cell-val num">$0</div>
+</td><td class="matrix-cell cell-present" data-detail-key="chiller_3_alpenglow_hvac__startup_commissioning" data-row-type="startup_commissioning" onclick="openDetail(this)">
+  <div class="cell-top">
+    <span class="status-pill status-present">PRESENT</span>
+    <span class="cell-conf mono">95%</span>
+    
+  </div>
+  <div class="cell-summary">Included</div>
+  <div class="cell-val num">$0</div>
+</td><td class="matrix-cell cell-present" data-detail-key="chiller_2_veridian_cooling__startup_commissioning" data-row-type="startup_commissioning" onclick="openDetail(this)">
+  <div class="cell-top">
+    <span class="status-pill status-present">PRESENT</span>
+    <span class="cell-conf mono">95%</span>
+    
+  </div>
+  <div class="cell-summary">Excl ($3,200/d)</div>
+  <div class="cell-val num">+$23,936 <span class='cell-p90'>(P90 +$30,318)</span></div>
+</td>
+</tr>
+<tr class="detail-row" id="detail-row-startup_commissioning" style="display:none;">
+  <td colspan="4" id="detail-slot-startup_commissioning"></td>
+</tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>
+      Lead-Time Forecast
+      <span class="h2-sub">Feeds escalation duration, LD delay risk, warranty erosion, and deposit financing</span>
+    </h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Vendor</th>
+          <th class="num">Quoted</th>
+          <th>Basis</th>
+          <th class="num">P10</th>
+          <th class="num">P50</th>
+          <th class="num">P90</th>
+          <th>Ship Date (P10 &rarr; P50 &rarr; P90)</th>
+          <th>Calibration / Method</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+  <td><strong>Borealis Thermal Systems Inc.</strong><div class="muted mono" style="font-size:11px;">chiller_1_borealis_thermal</div></td>
+  <td class="num">26–30w</td>
+  <td>ARO</td>
+  <td class="num">26.7w</td>
+  <td class="num"><strong>29.1w</strong></td>
+  <td class="num">37.4w</td>
+  <td class="mono">2027-06-20 &rarr; <strong>2027-07-07</strong> &rarr; 2027-09-03</td>
+  <td class="mono">split_conformal_ratio (n=84, cov=76%)</td>
+</tr><tr>
+  <td><strong>Alpenglow Mechanical &amp; HVAC Corp.</strong><div class="muted mono" style="font-size:11px;">chiller_3_alpenglow_hvac</div></td>
+  <td class="num">30–34w</td>
+  <td>ARO</td>
+  <td class="num">30.5w</td>
+  <td class="num"><strong>33.2w</strong></td>
+  <td class="num">42.7w</td>
+  <td class="mono">2027-07-17 &rarr; <strong>2027-08-04</strong> &rarr; 2027-10-10</td>
+  <td class="mono">split_conformal_ratio (n=84, cov=76%)</td>
+</tr><tr>
+  <td><strong>Veridian Industrial Cooling Ltd.</strong><div class="muted mono" style="font-size:11px;">chiller_2_veridian_cooling</div></td>
+  <td class="num">38–44w</td>
+  <td>after_approved_drawings</td>
+  <td class="num">43.1w</td>
+  <td class="num"><strong>48.6w</strong></td>
+  <td class="num">62.8w</td>
+  <td class="mono">2027-10-13 &rarr; <strong>2027-11-20</strong> &rarr; 2028-02-28</td>
+  <td class="mono">split_conformal_ratio (n=84, cov=76%)</td>
+</tr>
+      </tbody>
+    </table>
+    <ul class="drivers-list">
+      <li>Historical chiller median slip: 1.12x quoted (+12%) across 84 orders.</li><li>Vendor-tier median actual/quoted ratios: tier1: 1.13x, tier2: 1.11x, tier3: 1.31x.</li><li>Split-conformal calibration: fit on older 59 orders, calibrated on newer 25 orders (held-out P10–P90 empirical coverage: 76%).</li><li>Quote basis is &#x27;after approved drawings&#x27;: added 4–8 weeks (P10 +4w, P50 +6w, P90 +8w) for submittal approval.</li>
+      <li><strong>Data source:</strong> lead_time_history.csv (84 historical chiller orders)</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>
+      Clarification Email Drafts
+      <span class="h2-sub">Deterministic drafts for silent/ambiguous critical terms, uncapped escalation, and excluded LDs — never sent automatically</span>
+    </h2>
+    <div class="clar-card">
+  <div class="clar-head">
+    <div><strong>Veridian Industrial Cooling Ltd.</strong> <span class="muted mono">(chiller_2_veridian_cooling)</span> &mdash; <span class="tag tag-neutral">Price Escalation</span></div>
+    <button type="button" class="copy-btn" onclick="copyClar('clar-body-1', this)">Copy Draft</button>
+  </div>
+  <div class="clar-why"><strong>Trigger:</strong> Uncapped escalation exposes buyer to open-ended commodity price risk through shipment.</div>
+  <div class='clar-source'><span class='mono'>chiller_2_veridian_cooling.pdf, p. 2, line 6</span>: &ldquo;2. Metals Escalation (Uncapped): Equipment pricing is subject to uncapped escalation until shipment tied to LME Metals &amp;
+HRC Steel indices. Escalation applies to forty percent (40%) of the base contract price with a zero percent (0%) trigger
+threshold and no cap or ceiling.&rdquo;</div>
+  <div class="clar-body" id="clar-body-1">Dear Veridian Industrial Cooling Ltd., your quotation includes an uncapped LME Metals &amp; HRC Steel indices escalation clause (Ref: chiller_2_veridian_cooling.pdf, p. 2, line 6 — &quot;2. Metals Escalation (Uncapped): Equipment pricing is subject to uncapped escalation until shipment tied to LME Metals &amp; HRC Steel indices. Escalation applie...&quot;). Please provide either (a) a firm-fixed price option with escalation removed, or (b) a hard maximum escalation cap (e.g., 3%–5% of base price) and explicit material share percentage.</div>
+</div><div class="clar-card">
+  <div class="clar-head">
+    <div><strong>Veridian Industrial Cooling Ltd.</strong> <span class="muted mono">(chiller_2_veridian_cooling)</span> &mdash; <span class="tag tag-neutral">Liquidated Damages</span></div>
+    <button type="button" class="copy-btn" onclick="copyClar('clar-body-2', this)">Copy Draft</button>
+  </div>
+  <div class="clar-why"><strong>Trigger:</strong> Liquidated damages are excluded, leaving the buyer uncompensated for delivery delays.</div>
+  <div class='clar-source'><span class='mono'>chiller_2_veridian_cooling.pdf, p. 2, line 11</span>: &ldquo;4. Delay Liability / Liquidated Damages: Veridian expressly excludes all liquidated damages, delay penalties, and
+consequential damages. Delivery dates are non-binding estimates.&rdquo;</div>
+  <div class="clar-body" id="clar-body-2">Dear Veridian Industrial Cooling Ltd., your quotation explicitly excludes liquidated damages (Ref: chiller_2_veridian_cooling.pdf, p. 2, line 11 — &quot;4. Delay Liability / Liquidated Damages: Veridian expressly excludes all liquidated damages, delay penalties, and consequential damages. Delivery dates are n...&quot;). Given project schedule sensitivity, please confirm whether you will accept liquidated damages at 0.5% per week capped at 10% (or provide your best counterproposal and associated price impact).</div>
+</div>
+  </section>
+
+  <section>
+    <h2>
+      Project Context &amp; Editable Assumptions
+      <span class="h2-sub">Every assumption below is explicitly separated from document-cited facts</span>
+    </h2>
+    <div class="two-col">
+      <div>
+        <table>
+          <thead><tr><th>Project Parameter</th><th>Value</th></tr></thead>
+          <tbody><tr><td>Package ID</td><td class='mono'>CHLR-HQ-01</td></tr><tr><td>Project</td><td class='mono'>Northgate Campus Central Plant (synthetic headquarters)</td></tr><tr><td>Equipment Class</td><td class='mono'>chiller</td></tr><tr><td>Currency</td><td class='mono'>USD</td></tr><tr><td>Quote Date</td><td class='mono'>2026-11-10</td></tr><tr><td>Expected Award Date</td><td class='mono'>2026-12-15</td></tr><tr><td>Latest Award Date</td><td class='mono'>2027-01-25</td></tr><tr><td>Need-on-Site Date</td><td class='mono'>2027-09-15</td></tr><tr><td>Energization Date</td><td class='mono'>2027-12-01</td></tr><tr><td>Delay Cost / Week</td><td class='mono'>$65,000</td></tr></tbody>
+        </table>
+      </div>
+      <div>
+        <table>
+          <thead><tr><th>Assumption Key</th><th>Value</th><th>Origin</th></tr></thead>
+          <tbody><tr><td class='mono'>commodity_share</td><td class='mono'>{&quot;copper&quot;: 0.14, &quot;steel&quot;: 0.18}</td><td><span class='orig-pill orig-assump'>ASSUMPTION</span></td></tr><tr><td class='mono'>commodity_annual_vol</td><td class='mono'>{&quot;copper&quot;: 0.24, &quot;steel&quot;: 0.18}</td><td><span class='orig-pill orig-assump'>ASSUMPTION</span></td></tr><tr><td class='mono'>commodity_annual_drift</td><td class='mono'>{&quot;copper&quot;: 0.04, &quot;steel&quot;: 0.02}</td><td><span class='orig-pill orig-assump'>ASSUMPTION</span></td></tr><tr><td class='mono'>requote_uplift_pct</td><td class='mono'>[0.02, 0.06]</td><td><span class='orig-pill orig-assump'>ASSUMPTION</span></td></tr><tr><td class='mono'>freight_pct_if_excluded</td><td class='mono'>[0.015, 0.035]</td><td><span class='orig-pill orig-assump'>ASSUMPTION</span></td></tr><tr><td class='mono'>cost_of_capital_annual</td><td class='mono'>0.09</td><td><span class='orig-pill orig-assump'>ASSUMPTION</span></td></tr><tr><td class='mono'>warranty_value_pct_per_year</td><td class='mono'>0.015</td><td><span class='orig-pill orig-assump'>ASSUMPTION</span></td></tr><tr><td class='mono'>cancel_probability</td><td class='mono'>0.03</td><td><span class='orig-pill orig-assump'>ASSUMPTION</span></td></tr><tr><td class='mono'>tariff_change_probability</td><td class='mono'>0.25</td><td><span class='orig-pill orig-assump'>ASSUMPTION</span></td></tr><tr><td class='mono'>tariff_change_pct</td><td class='mono'>[0.05, 0.15]</td><td><span class='orig-pill orig-assump'>ASSUMPTION</span></td></tr><tr><td class='mono'>imported_share</td><td class='mono'>0.35</td><td><span class='orig-pill orig-assump'>ASSUMPTION</span></td></tr><tr><td class='mono'>site_not_ready_probability</td><td class='mono'>0.3</td><td><span class='orig-pill orig-assump'>ASSUMPTION</span></td></tr><tr><td class='mono'>site_not_ready_months</td><td class='mono'>[1, 4]</td><td><span class='orig-pill orig-assump'>ASSUMPTION</span></td></tr><tr><td class='mono'>change_order_hours_expected</td><td class='mono'>[100, 320]</td><td><span class='orig-pill orig-assump'>ASSUMPTION</span></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer class="run-footer">
+    <div class="mono">
+      Model: gpt-6.2-sol ·
+      Model cost: $0.0628 · Model latency: 57.0s
+      ·
+      Wall time: 19.78s ·
+      Cached Bids: 0/3
+    </div>
+    <div>
+      Generated 2026-12-06T14:20:07.880512+00:00 · All vendors and historical data in demo packages are synthetic.
+    </div>
+  </footer>
+</div>
+
+<script>
+const CELL_DETAILS = {"chiller_1_borealis_thermal__base_price": "\n<div class=\"detail-card\">\n  <div class=\"detail-header\">\n    <div>\n      <strong>Borealis Thermal Systems Inc.<\/strong> <span class=\"muted\">(chiller_1_borealis_thermal)<\/span> &mdash; <strong>Base Price<\/strong>\n      <span class=\"status-pill status-present\">PRESENT<\/span>\n      <span class=\"mono muted\">Confidence 95%<\/span>\n      <span class=\"tag tag-critical\">CRITICAL<\/span> \n    <\/div>\n    <button type=\"button\" class=\"close-btn\" onclick=\"closeDetail()\">Close<\/button>\n  <\/div>\n  <p class=\"detail-note\">The quoted lump sum includes freight to site and factory-authorized startup and commissioning.<\/p>\n  <div class=\"detail-grid\">\n    <div class=\"detail-col\">\n      <div class=\"detail-subhead\">Verified Document Evidence<\/div>\n      <div class=\"quote-box\">\n  <div class=\"quote-meta\"><span>chiller_1_borealis_thermal.pdf · Page 1, Line 13<\/span><span class=\"mono\">exact match (100%)<\/span><\/div>\n  <blockquote>SUM Total Lump-Sum Proposal Price (USD) $2,210,000<\/blockquote>\n<\/div><div class=\"quote-box\">\n  <div class=\"quote-meta\"><span>chiller_1_borealis_thermal.pdf · Page 1, Line 14<\/span><span class=\"mono\">exact match (100%)<\/span><\/div>\n  <blockquote>Total Contract Price: USD $2,210,000 (Two Million Two Hundred Ten Thousand US Dollars), inclusive of freight to site and\nfactory-authorized startup and commissioning.<\/blockquote>\n<\/div>\n      <div class=\"detail-subhead\" style=\"margin-top:12px;\">Verified Parameters<\/div>\n      <table class='mini-table'><thead><tr><th>Parameter<\/th><th>Verified Value<\/th><\/tr><\/thead><tbody><tr><td class='mono'>total<\/td><td class='mono'>2210000<\/td><\/tr><tr><td class='mono'>currency<\/td><td class='mono'>USD<\/td><\/tr><\/tbody><\/table>\n      \n    <\/div>\n    \n<div class=\"detail-col\">\n  <div class=\"detail-subhead\">Base Price Reference<\/div>\n  <p class=\"muted\">Base price anchors total risk-adjusted pricing (Adjusted = Base + Commercial Exposure).<\/p>\n<\/div>\n  <\/div>\n<\/div>", "chiller_3_alpenglow_hvac__base_price": "\n<div class=\"detail-card\">\n  <div class=\"detail-header\">\n    <div>\n      <strong>Alpenglow Mechanical &amp; HVAC Corp.<\/strong> <span class=\"muted\">(chiller_3_alpenglow_hvac)<\/span> &mdash; <strong>Base Price<\/strong>\n      <span class=\"status-pill status-present\">PRESENT<\/span>\n      <span class=\"mono muted\">Confidence 95%<\/span>\n      <span class=\"tag tag-critical\">CRITICAL<\/span> \n    <\/div>\n    <button type=\"button\" class=\"close-btn\" onclick=\"closeDetail()\">Close<\/button>\n  <\/div>\n  <p class=\"detail-note\">The total lump-sum bid includes the equipment, factory testing, and field services.<\/p>\n  <div class=\"detail-grid\">\n    <div class=\"detail-col\">\n      <div class=\"detail-subhead\">Verified Document Evidence<\/div>\n      <div class=\"quote-box\">\n  <div class=\"quote-meta\"><span>chiller_3_alpenglow_hvac.pdf · Page 1, Line 12<\/span><span class=\"mono\">exact match (100%)<\/span><\/div>\n  <blockquote>TOTAL BID Total Lump-Sum Bid Price (USD) $2,340,000<\/blockquote>\n<\/div><div class=\"quote-box\">\n  <div class=\"quote-meta\"><span>chiller_3_alpenglow_hvac.pdf · Page 1, Line 14<\/span><span class=\"mono\">exact match (100%)<\/span><\/div>\n  <blockquote>lump-sum base price of $2,340,000 USD (Two Million Three Hundred Forty Thousand US Dollars).<\/blockquote>\n<\/div>\n      <div class=\"detail-subhead\" style=\"margin-top:12px;\">Verified Parameters<\/div>\n      <table class='mini-table'><thead><tr><th>Parameter<\/th><th>Verified Value<\/th><\/tr><\/thead><tbody><tr><td class='mono'>total<\/td><td class='mono'>2340000<\/td><\/tr><tr><td class='mono'>currency<\/td><td class='mono'>USD<\/td><\/tr><\/tbody><\/table>\n      \n    <\/div>\n    \n<div class=\"detail-col\">\n  <div class=\"detail-subhead\">Base Price Reference<\/div>\n  <p class=\"muted\">Base price anchors total risk-adjusted pricing (Adjusted = Base + Commercial Exposure).<\/p>\n<\/div>\n  <\/div>\n<\/div>", "chiller_2_veridian_cooling__base_price": "\n<div class=\"detail-card\">\n  <div class=\"detail-header\">\n    <div>\n      <strong>Veridian Industrial Cooling Ltd.<\/strong> <span class=\"muted\">(chiller_2_veridian_cooling)<\/span> &mdash; <strong>Base Price<\/strong>\n      <span class=\"status-pill status-present\">PRESENT<\/span>\n      <span class=\"mono muted\">Confidence 95%<\/span>\n      <span class=\"tag tag-critical\">CRITICAL<\/span> \n    <\/div>\n    <button type=\"button\" class=\"close-btn\" onclick=\"closeDetail()\">Close<\/button>\n  <\/div>\n  <p class=\"detail-note\">The base price covers three chillers, factory run-test certificates, and standard export crating. Escalation and tariff adjustments are addressed separately in the rider.<\/p>\n  <div class=\"detail-grid\">\n    <div class=\"detail-col\">\n      <div class=\"detail-subhead\">Verified Document Evidence<\/div>\n      <div class=\"quote-box\">\n  <div class=\"quote-meta\"><span>chiller_2_veridian_cooling.pdf · Page 1, Line 13<\/span><span class=\"mono\">exact match (100%)<\/span><\/div>\n  <blockquote>Pricing: We have sharpened our pencil to offer a total lump-sum base price of $2,145,000 USD (Two Million One Hundred\nForty-Five Thousand US Dollars) for the three chiller units, factory run-test certificates, and standard export crating.<\/blockquote>\n<\/div>\n      <div class=\"detail-subhead\" style=\"margin-top:12px;\">Verified Parameters<\/div>\n      <table class='mini-table'><thead><tr><th>Parameter<\/th><th>Verified Value<\/th><\/tr><\/thead><tbody><tr><td class='mono'>total<\/td><td class='mono'>2145000<\/td><\/tr><tr><td class='mono'>currency<\/td><td class='mono'>USD<\/td><\/tr><\/tbody><\/table>\n      \n    <\/div>\n    \n<div class=\"detail-col\">\n  <div class=\"detail-subhead\">Base Price Reference<\/div>\n  <p class=\"muted\">Base price anchors total risk-adjusted pricing (Adjusted = Base + Commercial Exposure).<\/p>\n<\/div>\n  <\/div>\n<\/div>", "chiller_1_borealis_thermal__price_validity": "\n<div class=\"detail-card\">\n  <div class=\"detail-header\">\n    <div>\n      <strong>Borealis Thermal Systems Inc.<\/strong> <span class=\"muted\">(chiller_1_borealis_thermal)<\/span> &mdash; <strong>Price Validity<\/strong>\n      <span class=\"status-pill status-present\">PRESENT<\/span>\n      <span class=\"mono muted\">Confidence 95%<\/span>\n      <span class=\"tag tag-critical\">CRITICAL<\/span> \n    <\/div>\n    <button type=\"button\" class=\"close-btn\" onclick=\"closeDetail()\">Close<\/button>\n  <\/div>\n  <p class=\"detail-note\">The proposal is valid through the stated expiry date; the separate metals escalation clause applies through delivery.<\/p>\n  <div class=\"detail-grid\">\n    <div class=\"detail-col\">\n      <div class=\"detail-subhead\">Verified Document Evidence<\/div>\n      <div class=\"quote-box\">\n  <div class=\"quote-meta\"><span>chiller_1_borealis_thermal.pdf · Page 2, Line 6<\/span><span class=\"mono\">exact match (100%)<\/span><\/div>\n  <blockquote>Proposal Validity Firm for ninety (90) calendar days from November 10, 2026 (through February 8, 2027).<\/blockquote>\n<\/div>\n      <div class=\"detail-subhead\" style=\"margin-top:12px;\">Verified Parameters<\/div>\n      <table class='mini-table'><thead><tr><th>Parameter<\/th><th>Verified Value<\/th><\/tr><\/thead><tbody><tr><td class='mono'>days<\/td><td class='mono'>90<\/td><\/tr><tr><td class='mono'>expiry_date<\/td><td class='mono'>2027-02-08<\/td><\/tr><\/tbody><\/table>\n      \n    <\/div>\n    \n<div class=\"detail-col\">\n  <div class=\"detail-subhead\">Exposure Pricing <span class='mono num'>P10 $0 &nbsp;|&nbsp; <strong>P50 $0<\/strong> &nbsp;|&nbsp; P90 $0<\/span><\/div>\n  <div class=\"formula-box mono\">I(award_date ~ U[2026-12-15, 2027-01-25] &gt; expiry 2027-02-08) × base × U[2.0%, 6.0%] (P_expired=0%)<\/div>\n  <p class=\"detail-note\">Quote expires 2027-02-08; 0% chance award occurs after expiry.<\/p>\n  <table class='mini-table'><thead><tr><th>Input<\/th><th>Value<\/th><th>Origin<\/th><th>Citation<\/th><\/tr><\/thead><tbody><tr><td class='mono'>base_price<\/td><td class='mono'>2210000.0<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.1 L13<\/td><\/tr><tr><td class='mono'>quote_date<\/td><td class='mono'>2026-11-10<\/td><td><span class='orig-pill orig-assump'>ASSUMPTION<\/span><\/td><td class='mono muted'><\/td><\/tr><tr><td class='mono'>expected_award_date<\/td><td class='mono'>2026-12-15<\/td><td><span class='orig-pill orig-assump'>ASSUMPTION<\/span><\/td><td class='mono muted'><\/td><\/tr><tr><td class='mono'>award_date_latest<\/td><td class='mono'>2027-01-25<\/td><td><span class='orig-pill orig-assump'>ASSUMPTION<\/span><\/td><td class='mono muted'><\/td><\/tr><tr><td class='mono'>expiry_date<\/td><td class='mono'>2027-02-08<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.2 L6<\/td><\/tr><tr><td class='mono'>requote_uplift_pct<\/td><td class='mono'>[0.02, 0.06]<\/td><td><span class='orig-pill orig-assump'>ASSUMPTION<\/span><\/td><td class='mono muted'><\/td><\/tr><\/tbody><\/table>\n<\/div>\n  <\/div>\n<\/div>", "chiller_3_alpenglow_hvac__price_validity": "\n<div class=\"detail-card\">\n  <div class=\"detail-header\">\n    <div>\n      <strong>Alpenglow Mechanical &amp; HVAC Corp.<\/strong> <span class=\"muted\">(chiller_3_alpenglow_hvac)<\/span> &mdash; <strong>Price Validity<\/strong>\n      <span class=\"status-pill status-present\">PRESENT<\/span>\n      <span class=\"mono muted\">Confidence 95%<\/span>\n      <span class=\"tag tag-critical\">CRITICAL<\/span> \n    <\/div>\n    <button type=\"button\" class=\"close-btn\" onclick=\"closeDetail()\">Close<\/button>\n  <\/div>\n  <p class=\"detail-note\">The acceptance window does not waive the separate commodity escalation clause.<\/p>\n  <div class=\"detail-grid\">\n    <div class=\"detail-col\">\n      <div class=\"detail-subhead\">Verified Document Evidence<\/div>\n      <div class=\"quote-box\">\n  <div class=\"quote-meta\"><span>chiller_3_alpenglow_hvac.pdf · Page 2, Line 4<\/span><span class=\"mono\">exact match (100%)<\/span><\/div>\n  <blockquote>§1. Bid Validity. This bid shall remain firm for acceptance for sixty (60) calendar days from November 10, 2026 (expiring January 9,\n2027).<\/blockquote>\n<\/div>\n      <div class=\"detail-subhead\" style=\"margin-top:12px;\">Verified Parameters<\/div>\n      <table class='mini-table'><thead><tr><th>Parameter<\/th><th>Verified Value<\/th><\/tr><\/thead><tbody><tr><td class='mono'>days<\/td><td class='mono'>60<\/td><\/tr><tr><td class='mono'>expiry_date<\/td><td class='mono'>2027-01-09<\/td><\/tr><\/tbody><\/table>\n      \n    <\/div>\n    \n<div class=\"detail-col\">\n  <div class=\"detail-subhead\">Exposure Pricing <span class='mono num'>P10 $0 &nbsp;|&nbsp; <strong>P50 $0<\/strong> &nbsp;|&nbsp; P90 $117,412<\/span><\/div>\n  <div class=\"formula-box mono\">I(award_date ~ U[2026-12-15, 2027-01-25] &gt; expiry 2027-01-09) × base × U[2.0%, 6.0%] (P_expired=37%)<\/div>\n  <p class=\"detail-note\">Quote expires 2027-01-09; 37% chance award occurs after expiry.<\/p>\n  <table class='mini-table'><thead><tr><th>Input<\/th><th>Value<\/th><th>Origin<\/th><th>Citation<\/th><\/tr><\/thead><tbody><tr><td class='mono'>base_price<\/td><td class='mono'>2340000.0<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.1 L12<\/td><\/tr><tr><td class='mono'>quote_date<\/td><td class='mono'>2026-11-10<\/td><td><span class='orig-pill orig-assump'>ASSUMPTION<\/span><\/td><td class='mono muted'><\/td><\/tr><tr><td class='mono'>expected_award_date<\/td><td class='mono'>2026-12-15<\/td><td><span class='orig-pill orig-assump'>ASSUMPTION<\/span><\/td><td class='mono muted'><\/td><\/tr><tr><td class='mono'>award_date_latest<\/td><td class='mono'>2027-01-25<\/td><td><span class='orig-pill orig-assump'>ASSUMPTION<\/span><\/td><td class='mono muted'><\/td><\/tr><tr><td class='mono'>expiry_date<\/td><td class='mono'>2027-01-09<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.2 L4<\/td><\/tr><tr><td class='mono'>requote_uplift_pct<\/td><td class='mono'>[0.02, 0.06]<\/td><td><span class='orig-pill orig-assump'>ASSUMPTION<\/span><\/td><td class='mono muted'><\/td><\/tr><\/tbody><\/table>\n<\/div>\n  <\/div>\n<\/div>", "chiller_2_veridian_cooling__price_validity": "\n<div class=\"detail-card\">\n  <div class=\"detail-header\">\n    <div>\n      <strong>Veridian Industrial Cooling Ltd.<\/strong> <span class=\"muted\">(chiller_2_veridian_cooling)<\/span> &mdash; <strong>Price Validity<\/strong>\n      <span class=\"status-pill status-present\">PRESENT<\/span>\n      <span class=\"mono muted\">Confidence 95%<\/span>\n      <span class=\"tag tag-critical\">CRITICAL<\/span> \n    <\/div>\n    <button type=\"button\" class=\"close-btn\" onclick=\"closeDetail()\">Close<\/button>\n  <\/div>\n  <p class=\"detail-note\">The validity period is stated in calendar days.<\/p>\n  <div class=\"detail-grid\">\n    <div class=\"detail-col\">\n      <div class=\"detail-subhead\">Verified Document Evidence<\/div>\n      <div class=\"quote-box\">\n  <div class=\"quote-meta\"><span>chiller_2_veridian_cooling.pdf · Page 1, Line 17<\/span><span class=\"mono\">exact match (100%)<\/span><\/div>\n  <blockquote>this offer is valid for twenty-one (21) calendar\ndays only (through December 1, 2026).<\/blockquote>\n<\/div>\n      <div class=\"detail-subhead\" style=\"margin-top:12px;\">Verified Parameters<\/div>\n      <table class='mini-table'><thead><tr><th>Parameter<\/th><th>Verified Value<\/th><\/tr><\/thead><tbody><tr><td class='mono'>days<\/td><td class='mono'>21<\/td><\/tr><tr><td class='mono'>expiry_date<\/td><td class='mono'>2026-12-01<\/td><\/tr><\/tbody><\/table>\n      \n    <\/div>\n    \n<div class=\"detail-col\">\n  <div class=\"detail-subhead\">Exposure Pricing <span class='mono num'>P10 $51,132 &nbsp;|&nbsp; <strong>P50 $86,558<\/strong> &nbsp;|&nbsp; P90 $120,031<\/span><\/div>\n  <div class=\"formula-box mono\">I(award_date ~ U[2026-12-15, 2027-01-25] &gt; expiry 2026-12-01) × base × U[2.0%, 6.0%] (P_expired=100%)<\/div>\n  <p class=\"detail-note\">Quote expires 2026-12-01; 100% chance award occurs after expiry.<\/p>\n  <table class='mini-table'><thead><tr><th>Input<\/th><th>Value<\/th><th>Origin<\/th><th>Citation<\/th><\/tr><\/thead><tbody><tr><td class='mono'>base_price<\/td><td class='mono'>2145000.0<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.1 L13<\/td><\/tr><tr><td class='mono'>quote_date<\/td><td class='mono'>2026-11-10<\/td><td><span class='orig-pill orig-assump'>ASSUMPTION<\/span><\/td><td class='mono muted'><\/td><\/tr><tr><td class='mono'>expected_award_date<\/td><td class='mono'>2026-12-15<\/td><td><span class='orig-pill orig-assump'>ASSUMPTION<\/span><\/td><td class='mono muted'><\/td><\/tr><tr><td class='mono'>award_date_latest<\/td><td class='mono'>2027-01-25<\/td><td><span class='orig-pill orig-assump'>ASSUMPTION<\/span><\/td><td class='mono muted'><\/td><\/tr><tr><td class='mono'>expiry_date<\/td><td class='mono'>2026-12-01<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.1 L17<\/td><\/tr><tr><td class='mono'>requote_uplift_pct<\/td><td class='mono'>[0.02, 0.06]<\/td><td><span class='orig-pill orig-assump'>ASSUMPTION<\/span><\/td><td class='mono muted'><\/td><\/tr><\/tbody><\/table>\n<\/div>\n  <\/div>\n<\/div>", "chiller_1_borealis_thermal__escalation": "\n<div class=\"detail-card\">\n  <div class=\"detail-header\">\n    <div>\n      <strong>Borealis Thermal Systems Inc.<\/strong> <span class=\"muted\">(chiller_1_borealis_thermal)<\/span> &mdash; <strong>Price Escalation<\/strong>\n      <span class=\"status-pill status-present\">PRESENT<\/span>\n      <span class=\"mono muted\">Confidence 95%<\/span>\n      <span class=\"tag tag-critical\">CRITICAL<\/span> \n    <\/div>\n    <button type=\"button\" class=\"close-btn\" onclick=\"closeDetail()\">Close<\/button>\n  <\/div>\n  <p class=\"detail-note\">The adjustment applies to the stated share of the base price, subject to a trigger deadband and a hard cap.<\/p>\n  <div class=\"detail-grid\">\n    <div class=\"detail-col\">\n      <div class=\"detail-subhead\">Verified Document Evidence<\/div>\n      <div class=\"quote-box\">\n  <div class=\"quote-meta\"><span>chiller_1_borealis_thermal.pdf · Page 2, Line 12<\/span><span class=\"mono\">exact match (100%)<\/span><\/div>\n  <blockquote>Metals Escalation Applies to 20% of base price tied to CRU Steel &amp; Copper index through delivery; 4% trigger\ndeadband; hard cap of 2.5%.<\/blockquote>\n<\/div>\n      <div class=\"detail-subhead\" style=\"margin-top:12px;\">Verified Parameters<\/div>\n      <table class='mini-table'><thead><tr><th>Parameter<\/th><th>Verified Value<\/th><\/tr><\/thead><tbody><tr><td class='mono'>index<\/td><td class='mono'>CRU Steel &amp; Copper index<\/td><\/tr><tr><td class='mono'>share_pct<\/td><td class='mono'>20.0<\/td><\/tr><tr><td class='mono'>cap_pct<\/td><td class='mono'>2.5<\/td><\/tr><tr><td class='mono'>until<\/td><td class='mono'>delivery<\/td><\/tr><tr><td class='mono'>trigger_pct<\/td><td class='mono'>4.0<\/td><\/tr><\/tbody><\/table>\n      \n    <\/div>\n    \n<div class=\"detail-col\">\n  <div class=\"detail-subhead\">Exposure Pricing <span class='mono num'>P10 $0 &nbsp;|&nbsp; <strong>P50 $0<\/strong> &nbsp;|&nbsp; P90 $55,250<\/span><\/div>\n  <div class=\"formula-box mono\">base × share_pct (20.0%) × max(0, lognormal(drift=0.03t, vol=0.21√t) − 1 − trigger=4.0%) [min(..., base × 2.5% cap)]; t = quote→delivery<\/div>\n  <p class=\"detail-note\">Escalation capped at 2.5% of base.<\/p>\n  <table class='mini-table'><thead><tr><th>Input<\/th><th>Value<\/th><th>Origin<\/th><th>Citation<\/th><\/tr><\/thead><tbody><tr><td class='mono'>base_price<\/td><td class='mono'>2210000.0<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.1 L13<\/td><\/tr><tr><td class='mono'>index<\/td><td class='mono'>CRU Steel &amp; Copper index<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.2 L12<\/td><\/tr><tr><td class='mono'>share_pct<\/td><td class='mono'>20%<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.2 L12<\/td><\/tr><tr><td class='mono'>trigger_pct<\/td><td class='mono'>4%<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.2 L12<\/td><\/tr><tr><td class='mono'>cap_pct<\/td><td class='mono'>2.5%<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.2 L12<\/td><\/tr><tr><td class='mono'>until<\/td><td class='mono'>delivery<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.2 L12<\/td><\/tr><tr><td class='mono'>commodity_annual_drift[copper+steel]<\/td><td class='mono'>0.0287<\/td><td><span class='orig-pill orig-assump'>ASSUMPTION<\/span><\/td><td class='mono muted'><\/td><\/tr><tr><td class='mono'>commodity_annual_vol[copper+steel]<\/td><td class='mono'>0.2063<\/td><td><span class='orig-pill orig-assump'>ASSUMPTION<\/span><\/td><td class='mono muted'><\/td><\/tr><tr><td class='mono'>lead_time_weeks_p10_p50_p90<\/td><td class='mono'>[26.7, 29.1, 37.4]<\/td><td><span class='orig-pill orig-forecast'>FORECAST<\/span><\/td><td class='mono muted'><\/td><\/tr><\/tbody><\/table>\n<\/div>\n  <\/div>\n<\/div>", "chiller_3_alpenglow_hvac__escalation": "\n<div class=\"detail-card\">\n  <div class=\"detail-header\">\n    <div>\n      <strong>Alpenglow Mechanical &amp; HVAC Corp.<\/strong> <span class=\"muted\">(chiller_3_alpenglow_hvac)<\/span> &mdash; <strong>Price Escalation<\/strong>\n      <span class=\"status-pill status-present\">PRESENT<\/span>\n      <span class=\"mono muted\">Confidence 95%<\/span>\n      <span class=\"tag tag-critical\">CRITICAL<\/span> \n    <\/div>\n    <button type=\"button\" class=\"close-btn\" onclick=\"closeDetail()\">Close<\/button>\n  <\/div>\n  <p class=\"detail-note\">The indexed share is measured against the base price; the cap is measured against total contract value.<\/p>\n  <div class=\"detail-grid\">\n    <div class=\"detail-col\">\n      <div class=\"detail-subhead\">Verified Document Evidence<\/div>\n      <div class=\"quote-box\">\n  <div class=\"quote-meta\"><span>chiller_3_alpenglow_hvac.pdf · Page 2, Line 11<\/span><span class=\"mono\">exact match (100%)<\/span><\/div>\n  <blockquote>§5. Commodity Escalation. Escalation indexed to the Steel &amp; Copper Index applies to twenty-five percent (25%) of base price through\nshipment, subject to a two percent (2%) deadband trigger and a maximum cap of five percent (5%) of total contract value.<\/blockquote>\n<\/div>\n      <div class=\"detail-subhead\" style=\"margin-top:12px;\">Verified Parameters<\/div>\n      <table class='mini-table'><thead><tr><th>Parameter<\/th><th>Verified Value<\/th><\/tr><\/thead><tbody><tr><td class='mono'>index<\/td><td class='mono'>Steel &amp; Copper Index<\/td><\/tr><tr><td class='mono'>share_pct<\/td><td class='mono'>25.0<\/td><\/tr><tr><td class='mono'>cap_pct<\/td><td class='mono'>5.0<\/td><\/tr><tr><td class='mono'>until<\/td><td class='mono'>shipment<\/td><\/tr><tr><td class='mono'>trigger_pct<\/td><td class='mono'>2.0<\/td><\/tr><\/tbody><\/table>\n      \n    <\/div>\n    \n<div class=\"detail-col\">\n  <div class=\"detail-subhead\">Exposure Pricing <span class='mono num'>P10 $0 &nbsp;|&nbsp; <strong>P50 $0<\/strong> &nbsp;|&nbsp; P90 $117,000<\/span><\/div>\n  <div class=\"formula-box mono\">base × share_pct (25.0%) × max(0, lognormal(drift=0.03t, vol=0.21√t) − 1 − trigger=2.0%) [min(..., base × 5.0% cap)]; t = quote→shipment<\/div>\n  <p class=\"detail-note\">Escalation capped at 5.0% of base.<\/p>\n  <table class='mini-table'><thead><tr><th>Input<\/th><th>Value<\/th><th>Origin<\/th><th>Citation<\/th><\/tr><\/thead><tbody><tr><td class='mono'>base_price<\/td><td class='mono'>2340000.0<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.1 L12<\/td><\/tr><tr><td class='mono'>index<\/td><td class='mono'>Steel &amp; Copper Index<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.2 L11<\/td><\/tr><tr><td class='mono'>share_pct<\/td><td class='mono'>25%<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.2 L11<\/td><\/tr><tr><td class='mono'>trigger_pct<\/td><td class='mono'>2%<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.2 L11<\/td><\/tr><tr><td class='mono'>cap_pct<\/td><td class='mono'>5%<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.2 L11<\/td><\/tr><tr><td class='mono'>until<\/td><td class='mono'>shipment<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.2 L11<\/td><\/tr><tr><td class='mono'>commodity_annual_drift[copper+steel]<\/td><td class='mono'>0.0287<\/td><td><span class='orig-pill orig-assump'>ASSUMPTION<\/span><\/td><td class='mono muted'><\/td><\/tr><tr><td class='mono'>commodity_annual_vol[copper+steel]<\/td><td class='mono'>0.2063<\/td><td><span class='orig-pill orig-assump'>ASSUMPTION<\/span><\/td><td class='mono muted'><\/td><\/tr><tr><td class='mono'>lead_time_weeks_p10_p50_p90<\/td><td class='mono'>[30.5, 33.2, 42.7]<\/td><td><span class='orig-pill orig-forecast'>FORECAST<\/span><\/td><td class='mono muted'><\/td><\/tr><\/tbody><\/table>\n<\/div>\n  <\/div>\n<\/div>", "chiller_2_veridian_cooling__escalation": "\n<div class=\"detail-card\">\n  <div class=\"detail-header\">\n    <div>\n      <strong>Veridian Industrial Cooling Ltd.<\/strong> <span class=\"muted\">(chiller_2_veridian_cooling)<\/span> &mdash; <strong>Price Escalation<\/strong>\n      <span class=\"status-pill status-present\">PRESENT<\/span>\n      <span class=\"mono muted\">Confidence 95%<\/span>\n      <span class=\"tag tag-critical\">CRITICAL<\/span> \n    <\/div>\n    <button type=\"button\" class=\"close-btn\" onclick=\"closeDetail()\">Close<\/button>\n  <\/div>\n  <p class=\"detail-note\">Escalation is expressly uncapped. The rider does not specify the weighting of the two indices or a reference date.<\/p>\n  <div class=\"detail-grid\">\n    <div class=\"detail-col\">\n      <div class=\"detail-subhead\">Verified Document Evidence<\/div>\n      <div class=\"quote-box\">\n  <div class=\"quote-meta\"><span>chiller_2_veridian_cooling.pdf · Page 2, Line 6<\/span><span class=\"mono\">exact match (100%)<\/span><\/div>\n  <blockquote>2. Metals Escalation (Uncapped): Equipment pricing is subject to uncapped escalation until shipment tied to LME Metals &amp;\nHRC Steel indices. Escalation applies to forty percent (40%) of the base contract price with a zero percent (0%) trigger\nthreshold and no cap or ceiling.<\/blockquote>\n<\/div>\n      <div class=\"detail-subhead\" style=\"margin-top:12px;\">Verified Parameters<\/div>\n      <table class='mini-table'><thead><tr><th>Parameter<\/th><th>Verified Value<\/th><\/tr><\/thead><tbody><tr><td class='mono'>index<\/td><td class='mono'>LME Metals &amp; HRC Steel indices<\/td><\/tr><tr><td class='mono'>share_pct<\/td><td class='mono'>40.0<\/td><\/tr><tr><td class='mono'>until<\/td><td class='mono'>shipment<\/td><\/tr><tr><td class='mono'>trigger_pct<\/td><td class='mono'>0.0<\/td><\/tr><tr><td class='mono'>cap_pct<\/td><td class='mono'><\/td><\/tr><\/tbody><\/table>\n      \n    <\/div>\n    \n<div class=\"detail-col\">\n  <div class=\"detail-subhead\">Exposure Pricing <span class='mono num'>P10 $0 &nbsp;|&nbsp; <strong>P50 $23,813<\/strong> &nbsp;|&nbsp; P90 $314,166<\/span><\/div>\n  <div class=\"formula-box mono\">base × share_pct (40.0%) × max(0, lognormal(drift=0.03t, vol=0.21√t) − 1 − trigger=0.0%) [UNCAPPED]; t = quote→shipment<\/div>\n  <p class=\"detail-note\">Uncapped escalation exposure.<\/p>\n  <table class='mini-table'><thead><tr><th>Input<\/th><th>Value<\/th><th>Origin<\/th><th>Citation<\/th><\/tr><\/thead><tbody><tr><td class='mono'>base_price<\/td><td class='mono'>2145000.0<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.1 L13<\/td><\/tr><tr><td class='mono'>index<\/td><td class='mono'>LME Metals &amp; HRC Steel indices<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.2 L6<\/td><\/tr><tr><td class='mono'>share_pct<\/td><td class='mono'>40%<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.2 L6<\/td><\/tr><tr><td class='mono'>trigger_pct<\/td><td class='mono'>0%<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.2 L6<\/td><\/tr><tr><td class='mono'>cap_pct<\/td><td class='mono'>uncapped<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.2 L6<\/td><\/tr><tr><td class='mono'>until<\/td><td class='mono'>shipment<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.2 L6<\/td><\/tr><tr><td class='mono'>commodity_annual_drift[copper+steel]<\/td><td class='mono'>0.0287<\/td><td><span class='orig-pill orig-assump'>ASSUMPTION<\/span><\/td><td class='mono muted'><\/td><\/tr><tr><td class='mono'>commodity_annual_vol[copper+steel]<\/td><td class='mono'>0.2063<\/td><td><span class='orig-pill orig-assump'>ASSUMPTION<\/span><\/td><td class='mono muted'><\/td><\/tr><tr><td class='mono'>lead_time_weeks_p10_p50_p90<\/td><td class='mono'>[43.1, 48.6, 62.8]<\/td><td><span class='orig-pill orig-forecast'>FORECAST<\/span><\/td><td class='mono muted'><\/td><\/tr><\/tbody><\/table>\n<\/div>\n  <\/div>\n<\/div>", "chiller_1_borealis_thermal__tariff_passthrough": "\n<div class=\"detail-card\">\n  <div class=\"detail-header\">\n    <div>\n      <strong>Borealis Thermal Systems Inc.<\/strong> <span class=\"muted\">(chiller_1_borealis_thermal)<\/span> &mdash; <strong>Tariff Passthrough<\/strong>\n      <span class=\"status-pill status-present\">PRESENT<\/span>\n      <span class=\"mono muted\">Confidence 95%<\/span>\n       \n    <\/div>\n    <button type=\"button\" class=\"close-btn\" onclick=\"closeDetail()\">Close<\/button>\n  <\/div>\n  <p class=\"detail-note\">No tariff pass-through applies.<\/p>\n  <div class=\"detail-grid\">\n    <div class=\"detail-col\">\n      <div class=\"detail-subhead\">Verified Document Evidence<\/div>\n      <div class=\"quote-box\">\n  <div class=\"quote-meta\"><span>chiller_1_borealis_thermal.pdf · Page 2, Line 14<\/span><span class=\"mono\">exact match (100%)<\/span><\/div>\n  <blockquote>Import Tariffs All customs duties and tariffs are absorbed by Borealis; no tariff pass-through applies.<\/blockquote>\n<\/div>\n      <div class=\"detail-subhead\" style=\"margin-top:12px;\">Verified Parameters<\/div>\n      <table class='mini-table'><thead><tr><th>Parameter<\/th><th>Verified Value<\/th><\/tr><\/thead><tbody><tr><td class='mono'>applies<\/td><td class='mono'>False<\/td><\/tr><tr><td class='mono'>note<\/td><td class='mono'>Borealis absorbs all customs duties and tariffs.<\/td><\/tr><\/tbody><\/table>\n      \n    <\/div>\n    \n<div class=\"detail-col\">\n  <div class=\"detail-subhead\">Exposure Pricing <span class='mono num'>P10 $0 &nbsp;|&nbsp; <strong>P50 $0<\/strong> &nbsp;|&nbsp; P90 $0<\/span><\/div>\n  <div class=\"formula-box mono\">No tariff passthrough clause — $0 tariff exposure.<\/div>\n  <p class=\"detail-note\">Tariffs included or clause silent.<\/p>\n  <p class='muted'>No pricing inputs.<\/p>\n<\/div>\n  <\/div>\n<\/div>", "chiller_3_alpenglow_hvac__tariff_passthrough": "\n<div class=\"detail-card\">\n  <div class=\"detail-header\">\n    <div>\n      <strong>Alpenglow Mechanical &amp; HVAC Corp.<\/strong> <span class=\"muted\">(chiller_3_alpenglow_hvac)<\/span> &mdash; <strong>Tariff Passthrough<\/strong>\n      <span class=\"status-pill status-present\">PRESENT<\/span>\n      <span class=\"mono muted\">Confidence 95%<\/span>\n       \n    <\/div>\n    <button type=\"button\" class=\"close-btn\" onclick=\"closeDetail()\">Close<\/button>\n  <\/div>\n  <p class=\"detail-note\">The clause identifies the covered components and states no reimbursement cap.<\/p>\n  <div class=\"detail-grid\">\n    <div class=\"detail-col\">\n      <div class=\"detail-subhead\">Verified Document Evidence<\/div>\n      <div class=\"quote-box\">\n  <div class=\"quote-meta\"><span>chiller_3_alpenglow_hvac.pdf · Page 2, Line 17<\/span><span class=\"mono\">exact match (100%)<\/span><\/div>\n  <blockquote>§8. Import Tariffs. Any newly enacted or increased import tariffs or duties on foreign-sourced compressors or VFD semiconductors\nimposed after November 10, 2026 shall be reimbursed by Buyer at documented cost.<\/blockquote>\n<\/div>\n      <div class=\"detail-subhead\" style=\"margin-top:12px;\">Verified Parameters<\/div>\n      <table class='mini-table'><thead><tr><th>Parameter<\/th><th>Verified Value<\/th><\/tr><\/thead><tbody><tr><td class='mono'>applies<\/td><td class='mono'>True<\/td><\/tr><tr><td class='mono'>note<\/td><td class='mono'>Buyer reimburses documented costs of new or increased import tariffs or duties imposed after 2026-11-10 on foreign-sourced compressors or VFD semiconductors.<\/td><\/tr><\/tbody><\/table>\n      \n    <\/div>\n    \n<div class=\"detail-col\">\n  <div class=\"detail-subhead\">Exposure Pricing <span class='mono num'>P10 $0 &nbsp;|&nbsp; <strong>P50 $0<\/strong> &nbsp;|&nbsp; P90 $89,962<\/span><\/div>\n  <div class=\"formula-box mono\">Bernoulli(p=0.25) × U[5.0%, 15.0%] × imported_share (35%) × base<\/div>\n  <p class=\"detail-note\">New or increased tariffs/duties passed through to buyer.<\/p>\n  <table class='mini-table'><thead><tr><th>Input<\/th><th>Value<\/th><th>Origin<\/th><th>Citation<\/th><\/tr><\/thead><tbody><tr><td class='mono'>base_price<\/td><td class='mono'>2340000.0<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.1 L12<\/td><\/tr><tr><td class='mono'>tariff_passthrough_applies<\/td><td class='mono'>True<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.2 L17<\/td><\/tr><tr><td class='mono'>tariff_change_probability<\/td><td class='mono'>0.25<\/td><td><span class='orig-pill orig-assump'>ASSUMPTION<\/span><\/td><td class='mono muted'><\/td><\/tr><tr><td class='mono'>tariff_change_pct<\/td><td class='mono'>[0.05, 0.15]<\/td><td><span class='orig-pill orig-assump'>ASSUMPTION<\/span><\/td><td class='mono muted'><\/td><\/tr><tr><td class='mono'>imported_share<\/td><td class='mono'>0.35<\/td><td><span class='orig-pill orig-assump'>ASSUMPTION<\/span><\/td><td class='mono muted'><\/td><\/tr><\/tbody><\/table>\n<\/div>\n  <\/div>\n<\/div>", "chiller_2_veridian_cooling__tariff_passthrough": "\n<div class=\"detail-card\">\n  <div class=\"detail-header\">\n    <div>\n      <strong>Veridian Industrial Cooling Ltd.<\/strong> <span class=\"muted\">(chiller_2_veridian_cooling)<\/span> &mdash; <strong>Tariff Passthrough<\/strong>\n      <span class=\"status-pill status-present\">PRESENT<\/span>\n      <span class=\"mono muted\">Confidence 95%<\/span>\n       \n    <\/div>\n    <button type=\"button\" class=\"close-btn\" onclick=\"closeDetail()\">Close<\/button>\n  <\/div>\n  <p class=\"detail-note\">No cap is stated.<\/p>\n  <div class=\"detail-grid\">\n    <div class=\"detail-col\">\n      <div class=\"detail-subhead\">Verified Document Evidence<\/div>\n      <div class=\"quote-box\">\n  <div class=\"quote-meta\"><span>chiller_2_veridian_cooling.pdf · Page 2, Line 9<\/span><span class=\"mono\">exact match (100%)<\/span><\/div>\n  <blockquote>3. Tariffs &amp; Cross-Border Duties: Any new or increased US import tariffs, border adjustment taxes, or customs duties\nlevied on units or sub-assemblies shall be passed through to Buyer at actual cost.<\/blockquote>\n<\/div>\n      <div class=\"detail-subhead\" style=\"margin-top:12px;\">Verified Parameters<\/div>\n      <table class='mini-table'><thead><tr><th>Parameter<\/th><th>Verified Value<\/th><\/tr><\/thead><tbody><tr><td class='mono'>applies<\/td><td class='mono'>True<\/td><\/tr><tr><td class='mono'>note<\/td><td class='mono'>New or increased US import tariffs, border adjustment taxes, or customs duties on units or sub-assemblies are passed through to the buyer at actual cost.<\/td><\/tr><\/tbody><\/table>\n      \n    <\/div>\n    \n<div class=\"detail-col\">\n  <div class=\"detail-subhead\">Exposure Pricing <span class='mono num'>P10 $0 &nbsp;|&nbsp; <strong>P50 $0<\/strong> &nbsp;|&nbsp; P90 $80,272<\/span><\/div>\n  <div class=\"formula-box mono\">Bernoulli(p=0.25) × U[5.0%, 15.0%] × imported_share (35%) × base<\/div>\n  <p class=\"detail-note\">New or increased tariffs/duties passed through to buyer.<\/p>\n  <table class='mini-table'><thead><tr><th>Input<\/th><th>Value<\/th><th>Origin<\/th><th>Citation<\/th><\/tr><\/thead><tbody><tr><td class='mono'>base_price<\/td><td class='mono'>2145000.0<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.1 L13<\/td><\/tr><tr><td class='mono'>tariff_passthrough_applies<\/td><td class='mono'>True<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.2 L9<\/td><\/tr><tr><td class='mono'>tariff_change_probability<\/td><td class='mono'>0.25<\/td><td><span class='orig-pill orig-assump'>ASSUMPTION<\/span><\/td><td class='mono muted'><\/td><\/tr><tr><td class='mono'>tariff_change_pct<\/td><td class='mono'>[0.05, 0.15]<\/td><td><span class='orig-pill orig-assump'>ASSUMPTION<\/span><\/td><td class='mono muted'><\/td><\/tr><tr><td class='mono'>imported_share<\/td><td class='mono'>0.35<\/td><td><span class='orig-pill orig-assump'>ASSUMPTION<\/span><\/td><td class='mono muted'><\/td><\/tr><\/tbody><\/table>\n<\/div>\n  <\/div>\n<\/div>", "chiller_1_borealis_thermal__payment_terms": "\n<div class=\"detail-card\">\n  <div class=\"detail-header\">\n    <div>\n      <strong>Borealis Thermal Systems Inc.<\/strong> <span class=\"muted\">(chiller_1_borealis_thermal)<\/span> &mdash; <strong>Payment Terms<\/strong>\n      <span class=\"status-pill status-present\">PRESENT<\/span>\n      <span class=\"mono muted\">Confidence 95%<\/span>\n       \n    <\/div>\n    <button type=\"button\" class=\"close-btn\" onclick=\"closeDetail()\">Close<\/button>\n  <\/div>\n  <p class=\"detail-note\">The net payment period applies to retention and runs from commissioning.<\/p>\n  <div class=\"detail-grid\">\n    <div class=\"detail-col\">\n      <div class=\"detail-subhead\">Verified Document Evidence<\/div>\n      <div class=\"quote-box\">\n  <div class=\"quote-meta\"><span>chiller_1_borealis_thermal.pdf · Page 2, Line 10<\/span><span class=\"mono\">exact match (100%)<\/span><\/div>\n  <blockquote>Payment Milestones 10% deposit with PO; 80% upon delivery to jobsite; 10% retention net forty-five (45) days after\ncommissioning.<\/blockquote>\n<\/div>\n      <div class=\"detail-subhead\" style=\"margin-top:12px;\">Verified Parameters<\/div>\n      <table class='mini-table'><thead><tr><th>Parameter<\/th><th>Verified Value<\/th><\/tr><\/thead><tbody><tr><td class='mono'>deposit_pct<\/td><td class='mono'>10.0<\/td><\/tr><tr><td class='mono'>milestones<\/td><td class='mono'>[&quot;10% deposit with PO&quot;, &quot;80% upon delivery to jobsite&quot;, &quot;10% retention net 45 days after commissioning&quot;]<\/td><\/tr><tr><td class='mono'>net_days<\/td><td class='mono'>45<\/td><\/tr><\/tbody><\/table>\n      \n    <\/div>\n    \n<div class=\"detail-col\">\n  <div class=\"detail-subhead\">Exposure Pricing <span class='mono num'>P10 $10,797 &nbsp;|&nbsp; <strong>P50 $11,735<\/strong> &nbsp;|&nbsp; P90 $13,116<\/span><\/div>\n  <div class=\"formula-box mono\">deposit_pct (10%) × base × cost_of_capital (9.0%/yr) × (months_award_to_ship / 12)<\/div>\n  <p class=\"detail-note\">Financing cost of 10% upfront deposit held until shipment.<\/p>\n  <table class='mini-table'><thead><tr><th>Input<\/th><th>Value<\/th><th>Origin<\/th><th>Citation<\/th><\/tr><\/thead><tbody><tr><td class='mono'>base_price<\/td><td class='mono'>2210000.0<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.1 L13<\/td><\/tr><tr><td class='mono'>deposit_pct<\/td><td class='mono'>10%<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.2 L10<\/td><\/tr><tr><td class='mono'>cost_of_capital_annual<\/td><td class='mono'>0.09<\/td><td><span class='orig-pill orig-assump'>ASSUMPTION<\/span><\/td><td class='mono muted'><\/td><\/tr><tr><td class='mono'>lead_time_weeks_p10_p50_p90<\/td><td class='mono'>[26.7, 29.1, 37.4]<\/td><td><span class='orig-pill orig-forecast'>FORECAST<\/span><\/td><td class='mono muted'><\/td><\/tr><\/tbody><\/table>\n<\/div>\n  <\/div>\n<\/div>", "chiller_3_alpenglow_hvac__payment_terms": "\n<div class=\"detail-card\">\n  <div class=\"detail-header\">\n    <div>\n      <strong>Alpenglow Mechanical &amp; HVAC Corp.<\/strong> <span class=\"muted\">(chiller_3_alpenglow_hvac)<\/span> &mdash; <strong>Payment Terms<\/strong>\n      <span class=\"status-pill status-present\">PRESENT<\/span>\n      <span class=\"mono muted\">Confidence 95%<\/span>\n       \n    <\/div>\n    <button type=\"button\" class=\"close-btn\" onclick=\"closeDetail()\">Close<\/button>\n  <\/div>\n  <p class=\"detail-note\">The net payment period applies only to the final installment.<\/p>\n  <div class=\"detail-grid\">\n    <div class=\"detail-col\">\n      <div class=\"detail-subhead\">Verified Document Evidence<\/div>\n      <div class=\"quote-box\">\n  <div class=\"quote-meta\"><span>chiller_3_alpenglow_hvac.pdf · Page 2, Line 9<\/span><span class=\"mono\">exact match (100%)<\/span><\/div>\n  <blockquote>§4. Payment Terms. Twenty percent (20%) mobilization deposit upon Purchase Order; seventy percent (70%) upon delivery to jobsite;\nand ten percent (10%) net thirty (30) days after delivery.<\/blockquote>\n<\/div>\n      <div class=\"detail-subhead\" style=\"margin-top:12px;\">Verified Parameters<\/div>\n      <table class='mini-table'><thead><tr><th>Parameter<\/th><th>Verified Value<\/th><\/tr><\/thead><tbody><tr><td class='mono'>deposit_pct<\/td><td class='mono'>20.0<\/td><\/tr><tr><td class='mono'>milestones<\/td><td class='mono'>[&quot;20% mobilization deposit upon purchase order&quot;, &quot;70% upon delivery to jobsite&quot;, &quot;10% net 30 days after delivery&quot;]<\/td><\/tr><tr><td class='mono'>net_days<\/td><td class='mono'>30<\/td><\/tr><\/tbody><\/table>\n      \n    <\/div>\n    \n<div class=\"detail-col\">\n  <div class=\"detail-subhead\">Exposure Pricing <span class='mono num'>P10 $26,105 &nbsp;|&nbsp; <strong>P50 $28,368<\/strong> &nbsp;|&nbsp; P90 $31,709<\/span><\/div>\n  <div class=\"formula-box mono\">deposit_pct (20%) × base × cost_of_capital (9.0%/yr) × (months_award_to_ship / 12)<\/div>\n  <p class=\"detail-note\">Financing cost of 20% upfront deposit held until shipment.<\/p>\n  <table class='mini-table'><thead><tr><th>Input<\/th><th>Value<\/th><th>Origin<\/th><th>Citation<\/th><\/tr><\/thead><tbody><tr><td class='mono'>base_price<\/td><td class='mono'>2340000.0<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.1 L12<\/td><\/tr><tr><td class='mono'>deposit_pct<\/td><td class='mono'>20%<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.2 L9<\/td><\/tr><tr><td class='mono'>cost_of_capital_annual<\/td><td class='mono'>0.09<\/td><td><span class='orig-pill orig-assump'>ASSUMPTION<\/span><\/td><td class='mono muted'><\/td><\/tr><tr><td class='mono'>lead_time_weeks_p10_p50_p90<\/td><td class='mono'>[30.5, 33.2, 42.7]<\/td><td><span class='orig-pill orig-forecast'>FORECAST<\/span><\/td><td class='mono muted'><\/td><\/tr><\/tbody><\/table>\n<\/div>\n  <\/div>\n<\/div>", "chiller_2_veridian_cooling__payment_terms": "\n<div class=\"detail-card\">\n  <div class=\"detail-header\">\n    <div>\n      <strong>Veridian Industrial Cooling Ltd.<\/strong> <span class=\"muted\">(chiller_2_veridian_cooling)<\/span> &mdash; <strong>Payment Terms<\/strong>\n      <span class=\"status-pill status-present\">PRESENT<\/span>\n      <span class=\"mono muted\">Confidence 95%<\/span>\n       \n    <\/div>\n    <button type=\"button\" class=\"close-btn\" onclick=\"closeDetail()\">Close<\/button>\n  <\/div>\n  <p class=\"detail-note\">The net payment period applies only to the final installment.<\/p>\n  <div class=\"detail-grid\">\n    <div class=\"detail-col\">\n      <div class=\"detail-subhead\">Verified Document Evidence<\/div>\n      <div class=\"quote-box\">\n  <div class=\"quote-meta\"><span>chiller_2_veridian_cooling.pdf · Page 2, Line 4<\/span><span class=\"mono\">exact match (100%)<\/span><\/div>\n  <blockquote>1. Payment Terms: Thirty percent (30%) non-refundable deposit with Purchase Order; sixty percent (60%) prior to factory\nrelease; and ten percent (10%) payable net fifteen (15) days from shipment date.<\/blockquote>\n<\/div>\n      <div class=\"detail-subhead\" style=\"margin-top:12px;\">Verified Parameters<\/div>\n      <table class='mini-table'><thead><tr><th>Parameter<\/th><th>Verified Value<\/th><\/tr><\/thead><tbody><tr><td class='mono'>deposit_pct<\/td><td class='mono'>30.0<\/td><\/tr><tr><td class='mono'>milestones<\/td><td class='mono'>[&quot;30% non-refundable deposit with purchase order&quot;, &quot;60% prior to factory release&quot;, &quot;10% net 15 days from shipment&quot;]<\/td><\/tr><tr><td class='mono'>net_days<\/td><td class='mono'>15<\/td><\/tr><\/tbody><\/table>\n      \n    <\/div>\n    \n<div class=\"detail-col\">\n  <div class=\"detail-subhead\">Exposure Pricing <span class='mono num'>P10 $51,540 &nbsp;|&nbsp; <strong>P50 $56,673<\/strong> &nbsp;|&nbsp; P90 $63,809<\/span><\/div>\n  <div class=\"formula-box mono\">deposit_pct (30%) × base × cost_of_capital (9.0%/yr) × (months_award_to_ship / 12)<\/div>\n  <p class=\"detail-note\">Financing cost of 30% upfront deposit held until shipment.<\/p>\n  <table class='mini-table'><thead><tr><th>Input<\/th><th>Value<\/th><th>Origin<\/th><th>Citation<\/th><\/tr><\/thead><tbody><tr><td class='mono'>base_price<\/td><td class='mono'>2145000.0<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.1 L13<\/td><\/tr><tr><td class='mono'>deposit_pct<\/td><td class='mono'>30%<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.2 L4<\/td><\/tr><tr><td class='mono'>cost_of_capital_annual<\/td><td class='mono'>0.09<\/td><td><span class='orig-pill orig-assump'>ASSUMPTION<\/span><\/td><td class='mono muted'><\/td><\/tr><tr><td class='mono'>lead_time_weeks_p10_p50_p90<\/td><td class='mono'>[43.1, 48.6, 62.8]<\/td><td><span class='orig-pill orig-forecast'>FORECAST<\/span><\/td><td class='mono muted'><\/td><\/tr><\/tbody><\/table>\n<\/div>\n  <\/div>\n<\/div>", "chiller_1_borealis_thermal__liquidated_damages": "\n<div class=\"detail-card\">\n  <div class=\"detail-header\">\n    <div>\n      <strong>Borealis Thermal Systems Inc.<\/strong> <span class=\"muted\">(chiller_1_borealis_thermal)<\/span> &mdash; <strong>Liquidated Damages<\/strong>\n      <span class=\"status-pill status-present\">PRESENT<\/span>\n      <span class=\"mono muted\">Confidence 95%<\/span>\n      <span class=\"tag tag-critical\">CRITICAL<\/span> \n    <\/div>\n    <button type=\"button\" class=\"close-btn\" onclick=\"closeDetail()\">Close<\/button>\n  <\/div>\n  <p class=\"detail-note\">The weekly rate is based on delayed equipment value; the cap is based on total contract value. Only full weeks of unexcused delay count.<\/p>\n  <div class=\"detail-grid\">\n    <div class=\"detail-col\">\n      <div class=\"detail-subhead\">Verified Document Evidence<\/div>\n      <div class=\"quote-box\">\n  <div class=\"quote-meta\"><span>chiller_1_borealis_thermal.pdf · Page 2, Line 15<\/span><span class=\"mono\">exact match (100%)<\/span><\/div>\n  <blockquote>Schedule Liquidated Damages 0.5% of delayed equipment value per full week of unexcused delay, capped at 10% of total contract\nvalue.<\/blockquote>\n<\/div>\n      <div class=\"detail-subhead\" style=\"margin-top:12px;\">Verified Parameters<\/div>\n      <table class='mini-table'><thead><tr><th>Parameter<\/th><th>Verified Value<\/th><\/tr><\/thead><tbody><tr><td class='mono'>rate_per_week_pct<\/td><td class='mono'>0.5<\/td><\/tr><tr><td class='mono'>cap_pct<\/td><td class='mono'>10.0<\/td><\/tr><tr><td class='mono'>excluded<\/td><td class='mono'>False<\/td><\/tr><\/tbody><\/table>\n      \n    <\/div>\n    \n<div class=\"detail-col\">\n  <div class=\"detail-subhead\">Exposure Pricing <span class='mono num'>P10 $0 &nbsp;|&nbsp; <strong>P50 $0<\/strong> &nbsp;|&nbsp; P90 $0<\/span><\/div>\n  <div class=\"formula-box mono\">max(0, recovery_ref − recovery_actual) where slip = max(0, ship + 2w transit − need_on_site), reference = 0.5%/wk capped at 10%, actual = 0.50%/wk cap 10.0%; isolates exposure from weak LD terms<\/div>\n  <p class=\"detail-note\">LD shortfall vs 0.5%/wk (10% cap) reference.<\/p>\n  <table class='mini-table'><thead><tr><th>Input<\/th><th>Value<\/th><th>Origin<\/th><th>Citation<\/th><\/tr><\/thead><tbody><tr><td class='mono'>base_price<\/td><td class='mono'>2210000.0<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.1 L13<\/td><\/tr><tr><td class='mono'>need_on_site_date<\/td><td class='mono'>2027-09-15<\/td><td><span class='orig-pill orig-assump'>ASSUMPTION<\/span><\/td><td class='mono muted'><\/td><\/tr><tr><td class='mono'>delay_cost_per_week<\/td><td class='mono'>65000.0<\/td><td><span class='orig-pill orig-assump'>ASSUMPTION<\/span><\/td><td class='mono muted'><\/td><\/tr><tr><td class='mono'>transit_weeks<\/td><td class='mono'>2.0<\/td><td><span class='orig-pill orig-assump'>ASSUMPTION<\/span><\/td><td class='mono muted'><\/td><\/tr><tr><td class='mono'>reference_ld_term<\/td><td class='mono'>0.5%/wk capped at 10%<\/td><td><span class='orig-pill orig-assump'>ASSUMPTION<\/span><\/td><td class='mono muted'><\/td><\/tr><tr><td class='mono'>lead_time_weeks_p10_p50_p90<\/td><td class='mono'>[26.7, 29.1, 37.4]<\/td><td><span class='orig-pill orig-forecast'>FORECAST<\/span><\/td><td class='mono muted'><\/td><\/tr><tr><td class='mono'>rate_per_week_pct<\/td><td class='mono'>0.5%<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.2 L15<\/td><\/tr><tr><td class='mono'>cap_pct<\/td><td class='mono'>10%<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.2 L15<\/td><\/tr><\/tbody><\/table>\n<\/div>\n  <\/div>\n<\/div>", "chiller_3_alpenglow_hvac__liquidated_damages": "\n<div class=\"detail-card\">\n  <div class=\"detail-header\">\n    <div>\n      <strong>Alpenglow Mechanical &amp; HVAC Corp.<\/strong> <span class=\"muted\">(chiller_3_alpenglow_hvac)<\/span> &mdash; <strong>Liquidated Damages<\/strong>\n      <span class=\"status-pill status-present\">PRESENT<\/span>\n      <span class=\"mono muted\">Confidence 95%<\/span>\n      <span class=\"tag tag-critical\">CRITICAL<\/span> \n    <\/div>\n    <button type=\"button\" class=\"close-btn\" onclick=\"closeDetail()\">Close<\/button>\n  <\/div>\n  <p class=\"detail-note\">Applies to unexcused late delivery beyond a 10-day grace period. The cap is based on the delayed equipment price.<\/p>\n  <div class=\"detail-grid\">\n    <div class=\"detail-col\">\n      <div class=\"detail-subhead\">Verified Document Evidence<\/div>\n      <div class=\"quote-box\">\n  <div class=\"quote-meta\"><span>chiller_3_alpenglow_hvac.pdf · Page 2, Line 15<\/span><span class=\"mono\">exact match (100%)<\/span><\/div>\n  <blockquote>§7. Liquidated Damages. For unexcused late delivery beyond a ten (10) day grace period, Seller accepts liquidated damages at zero\npoint two five percent (0.25%) per week of delay, up to an aggregate cap of five percent (5%) of the delayed equipment price.<\/blockquote>\n<\/div>\n      <div class=\"detail-subhead\" style=\"margin-top:12px;\">Verified Parameters<\/div>\n      <table class='mini-table'><thead><tr><th>Parameter<\/th><th>Verified Value<\/th><\/tr><\/thead><tbody><tr><td class='mono'>rate_per_week_pct<\/td><td class='mono'>0.25<\/td><\/tr><tr><td class='mono'>cap_pct<\/td><td class='mono'>5.0<\/td><\/tr><tr><td class='mono'>excluded<\/td><td class='mono'>False<\/td><\/tr><\/tbody><\/table>\n      \n    <\/div>\n    \n<div class=\"detail-col\">\n  <div class=\"detail-subhead\">Exposure Pricing <span class='mono num'>P10 $0 &nbsp;|&nbsp; <strong>P50 $0<\/strong> &nbsp;|&nbsp; P90 $11,700<\/span><\/div>\n  <div class=\"formula-box mono\">max(0, recovery_ref − recovery_actual) where slip = max(0, ship + 2w transit − need_on_site), reference = 0.5%/wk capped at 10%, actual = 0.25%/wk cap 5.0%; isolates exposure from weak LD terms<\/div>\n  <p class=\"detail-note\">LD shortfall vs 0.5%/wk (10% cap) reference.<\/p>\n  <table class='mini-table'><thead><tr><th>Input<\/th><th>Value<\/th><th>Origin<\/th><th>Citation<\/th><\/tr><\/thead><tbody><tr><td class='mono'>base_price<\/td><td class='mono'>2340000.0<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.1 L12<\/td><\/tr><tr><td class='mono'>need_on_site_date<\/td><td class='mono'>2027-09-15<\/td><td><span class='orig-pill orig-assump'>ASSUMPTION<\/span><\/td><td class='mono muted'><\/td><\/tr><tr><td class='mono'>delay_cost_per_week<\/td><td class='mono'>65000.0<\/td><td><span class='orig-pill orig-assump'>ASSUMPTION<\/span><\/td><td class='mono muted'><\/td><\/tr><tr><td class='mono'>transit_weeks<\/td><td class='mono'>2.0<\/td><td><span class='orig-pill orig-assump'>ASSUMPTION<\/span><\/td><td class='mono muted'><\/td><\/tr><tr><td class='mono'>reference_ld_term<\/td><td class='mono'>0.5%/wk capped at 10%<\/td><td><span class='orig-pill orig-assump'>ASSUMPTION<\/span><\/td><td class='mono muted'><\/td><\/tr><tr><td class='mono'>lead_time_weeks_p10_p50_p90<\/td><td class='mono'>[30.5, 33.2, 42.7]<\/td><td><span class='orig-pill orig-forecast'>FORECAST<\/span><\/td><td class='mono muted'><\/td><\/tr><tr><td class='mono'>rate_per_week_pct<\/td><td class='mono'>0.25%<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.2 L15<\/td><\/tr><tr><td class='mono'>cap_pct<\/td><td class='mono'>5%<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.2 L15<\/td><\/tr><\/tbody><\/table>\n<\/div>\n  <\/div>\n<\/div>", "chiller_2_veridian_cooling__liquidated_damages": "\n<div class=\"detail-card\">\n  <div class=\"detail-header\">\n    <div>\n      <strong>Veridian Industrial Cooling Ltd.<\/strong> <span class=\"muted\">(chiller_2_veridian_cooling)<\/span> &mdash; <strong>Liquidated Damages<\/strong>\n      <span class=\"status-pill status-present\">PRESENT<\/span>\n      <span class=\"mono muted\">Confidence 95%<\/span>\n      <span class=\"tag tag-critical\">CRITICAL<\/span> \n    <\/div>\n    <button type=\"button\" class=\"close-btn\" onclick=\"closeDetail()\">Close<\/button>\n  <\/div>\n  <p class=\"detail-note\">The rider also excludes delay penalties and consequential damages.<\/p>\n  <div class=\"detail-grid\">\n    <div class=\"detail-col\">\n      <div class=\"detail-subhead\">Verified Document Evidence<\/div>\n      <div class=\"quote-box\">\n  <div class=\"quote-meta\"><span>chiller_2_veridian_cooling.pdf · Page 2, Line 11<\/span><span class=\"mono\">exact match (100%)<\/span><\/div>\n  <blockquote>4. Delay Liability / Liquidated Damages: Veridian expressly excludes all liquidated damages, delay penalties, and\nconsequential damages. Delivery dates are non-binding estimates.<\/blockquote>\n<\/div>\n      <div class=\"detail-subhead\" style=\"margin-top:12px;\">Verified Parameters<\/div>\n      <table class='mini-table'><thead><tr><th>Parameter<\/th><th>Verified Value<\/th><\/tr><\/thead><tbody><tr><td class='mono'>excluded<\/td><td class='mono'>True<\/td><\/tr><\/tbody><\/table>\n      \n    <\/div>\n    \n<div class=\"detail-col\">\n  <div class=\"detail-subhead\">Exposure Pricing <span class='mono num'>P10 $99,589 &nbsp;|&nbsp; <strong>P50 $148,618<\/strong> &nbsp;|&nbsp; P90 $214,500<\/span><\/div>\n  <div class=\"formula-box mono\">max(0, recovery_ref − recovery_actual) where slip = max(0, ship + 2w transit − need_on_site), reference = 0.5%/wk capped at 10%, actual = excluded (recovery=$0); isolates exposure from weak LD terms<\/div>\n  <p class=\"detail-note\">LDs excluded: buyer bears full shortfall vs 0.5%/wk (10% cap) reference.<\/p>\n  <table class='mini-table'><thead><tr><th>Input<\/th><th>Value<\/th><th>Origin<\/th><th>Citation<\/th><\/tr><\/thead><tbody><tr><td class='mono'>base_price<\/td><td class='mono'>2145000.0<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.1 L13<\/td><\/tr><tr><td class='mono'>need_on_site_date<\/td><td class='mono'>2027-09-15<\/td><td><span class='orig-pill orig-assump'>ASSUMPTION<\/span><\/td><td class='mono muted'><\/td><\/tr><tr><td class='mono'>delay_cost_per_week<\/td><td class='mono'>65000.0<\/td><td><span class='orig-pill orig-assump'>ASSUMPTION<\/span><\/td><td class='mono muted'><\/td><\/tr><tr><td class='mono'>transit_weeks<\/td><td class='mono'>2.0<\/td><td><span class='orig-pill orig-assump'>ASSUMPTION<\/span><\/td><td class='mono muted'><\/td><\/tr><tr><td class='mono'>reference_ld_term<\/td><td class='mono'>0.5%/wk capped at 10%<\/td><td><span class='orig-pill orig-assump'>ASSUMPTION<\/span><\/td><td class='mono muted'><\/td><\/tr><tr><td class='mono'>lead_time_weeks_p10_p50_p90<\/td><td class='mono'>[43.1, 48.6, 62.8]<\/td><td><span class='orig-pill orig-forecast'>FORECAST<\/span><\/td><td class='mono muted'><\/td><\/tr><tr><td class='mono'>ld_excluded<\/td><td class='mono'>True<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.2 L11<\/td><\/tr><\/tbody><\/table>\n<\/div>\n  <\/div>\n<\/div>", "chiller_1_borealis_thermal__warranty": "\n<div class=\"detail-card\">\n  <div class=\"detail-header\">\n    <div>\n      <strong>Borealis Thermal Systems Inc.<\/strong> <span class=\"muted\">(chiller_1_borealis_thermal)<\/span> &mdash; <strong>Warranty<\/strong>\n      <span class=\"status-pill status-present\">PRESENT<\/span>\n      <span class=\"mono muted\">Confidence 95%<\/span>\n       \n    <\/div>\n    <button type=\"button\" class=\"close-btn\" onclick=\"closeDetail()\">Close<\/button>\n  <\/div>\n  <p class=\"detail-note\">Covers parts and labor from substantial completion of the central plant. No alternate shipment-based period is stated.<\/p>\n  <div class=\"detail-grid\">\n    <div class=\"detail-col\">\n      <div class=\"detail-subhead\">Verified Document Evidence<\/div>\n      <div class=\"quote-box\">\n  <div class=\"quote-meta\"><span>chiller_1_borealis_thermal.pdf · Page 2, Line 17<\/span><span class=\"mono\">exact match (100%)<\/span><\/div>\n  <blockquote>Warranty Coverage Twenty-four (24) months parts and labor commencing upon substantial completion of the central\nplant.<\/blockquote>\n<\/div>\n      <div class=\"detail-subhead\" style=\"margin-top:12px;\">Verified Parameters<\/div>\n      <table class='mini-table'><thead><tr><th>Parameter<\/th><th>Verified Value<\/th><\/tr><\/thead><tbody><tr><td class='mono'>months<\/td><td class='mono'>24<\/td><\/tr><tr><td class='mono'>starts<\/td><td class='mono'>substantial_completion<\/td><\/tr><\/tbody><\/table>\n      \n    <\/div>\n    \n<div class=\"detail-col\">\n  <div class=\"detail-subhead\">Exposure Pricing <span class='mono num'>P10 $0 &nbsp;|&nbsp; <strong>P50 $0<\/strong> &nbsp;|&nbsp; P90 $0<\/span><\/div>\n  <div class=\"formula-box mono\">base × warranty_value_pct_per_year (1.50%/yr) × months_lost_before_energization / 12<\/div>\n  <p class=\"detail-note\">Warranty aligns with energization; no pre-energization coverage erosion.<\/p>\n  <table class='mini-table'><thead><tr><th>Input<\/th><th>Value<\/th><th>Origin<\/th><th>Citation<\/th><\/tr><\/thead><tbody><tr><td class='mono'>base_price<\/td><td class='mono'>2210000.0<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.1 L13<\/td><\/tr><tr><td class='mono'>warranty_starts<\/td><td class='mono'>substantial_completion<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.2 L17<\/td><\/tr><tr><td class='mono'>energization_date<\/td><td class='mono'>2027-12-01<\/td><td><span class='orig-pill orig-assump'>ASSUMPTION<\/span><\/td><td class='mono muted'><\/td><\/tr><tr><td class='mono'>warranty_value_pct_per_year<\/td><td class='mono'>0.015<\/td><td><span class='orig-pill orig-assump'>ASSUMPTION<\/span><\/td><td class='mono muted'><\/td><\/tr><tr><td class='mono'>warranty_months<\/td><td class='mono'>24<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.2 L17<\/td><\/tr><tr><td class='mono'>lead_time_weeks_p10_p50_p90<\/td><td class='mono'>[26.7, 29.1, 37.4]<\/td><td><span class='orig-pill orig-forecast'>FORECAST<\/span><\/td><td class='mono muted'><\/td><\/tr><\/tbody><\/table>\n<\/div>\n  <\/div>\n<\/div>", "chiller_3_alpenglow_hvac__warranty": "\n<div class=\"detail-card\">\n  <div class=\"detail-header\">\n    <div>\n      <strong>Alpenglow Mechanical &amp; HVAC Corp.<\/strong> <span class=\"muted\">(chiller_3_alpenglow_hvac)<\/span> &mdash; <strong>Warranty<\/strong>\n      <span class=\"status-pill status-ambiguous\">AMBIGUOUS<\/span>\n      <span class=\"mono muted\">Confidence 50%<\/span>\n       <span class=\"tag tag-warn\">NEEDS HUMAN REVIEW<\/span>\n    <\/div>\n    <button type=\"button\" class=\"close-btn\" onclick=\"closeDetail()\">Close<\/button>\n  <\/div>\n  <p class=\"detail-note\">The quoted provisions conflict. Addendum Note B expressly supersedes §6: the operative warranty is 12 months from factory shipment, with no extension to substantial completion.<\/p>\n  <div class=\"detail-grid\">\n    <div class=\"detail-col\">\n      <div class=\"detail-subhead\">Verified Document Evidence<\/div>\n      <div class=\"quote-box\">\n  <div class=\"quote-meta\"><span>chiller_3_alpenglow_hvac.pdf · Page 2, Line 13<\/span><span class=\"mono\">exact match (100%)<\/span><\/div>\n  <blockquote>§6. Equipment Warranty (See Addendum Note B). Alpenglow warrants the AG-1100W chillers against defects in material and\nworkmanship for eighteen (18) months from substantial completion of the central plant.<\/blockquote>\n<\/div><div class=\"quote-box\">\n  <div class=\"quote-meta\"><span>chiller_3_alpenglow_hvac.pdf · Page 3, Line 9<\/span><span class=\"mono\">exact match (100%)<\/span><\/div>\n  <blockquote>Addendum Note B (Warranty Commencement): Notwithstanding §6 above, under Alpenglow&#x27;s corporate underwriting rules, the equipment warranty\nperiod is strictly limited to twelve (12) months commencing upon factory shipment (bill of lading date), with no extension to substantial completion.<\/blockquote>\n<\/div>\n      <div class=\"detail-subhead\" style=\"margin-top:12px;\">Verified Parameters<\/div>\n      <table class='mini-table'><thead><tr><th>Parameter<\/th><th>Verified Value<\/th><\/tr><\/thead><tbody><tr><td class='mono'>months<\/td><td class='mono'>18<\/td><\/tr><tr><td class='mono'>starts<\/td><td class='mono'>substantial_completion<\/td><\/tr><tr><td class='mono'>alt_months_from_shipment<\/td><td class='mono'>12<\/td><\/tr><\/tbody><\/table>\n      \n    <\/div>\n    \n<div class=\"detail-col\">\n  <div class=\"detail-subhead\">Exposure Pricing <span class='mono num'>P10 $24,950 &nbsp;|&nbsp; <strong>P50 $27,688<\/strong> &nbsp;|&nbsp; P90 $29,562<\/span><\/div>\n  <div class=\"formula-box mono\">base × warranty_value_pct_per_year (1.50%/yr) × months_lost_before_energization / 12<\/div>\n  <p class=\"detail-note\">Warranty clock starts before energization, eroding in-service coverage.<\/p>\n  <table class='mini-table'><thead><tr><th>Input<\/th><th>Value<\/th><th>Origin<\/th><th>Citation<\/th><\/tr><\/thead><tbody><tr><td class='mono'>base_price<\/td><td class='mono'>2340000.0<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.1 L12<\/td><\/tr><tr><td class='mono'>warranty_starts<\/td><td class='mono'>substantial_completion<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.2 L13<\/td><\/tr><tr><td class='mono'>energization_date<\/td><td class='mono'>2027-12-01<\/td><td><span class='orig-pill orig-assump'>ASSUMPTION<\/span><\/td><td class='mono muted'><\/td><\/tr><tr><td class='mono'>warranty_value_pct_per_year<\/td><td class='mono'>0.015<\/td><td><span class='orig-pill orig-assump'>ASSUMPTION<\/span><\/td><td class='mono muted'><\/td><\/tr><tr><td class='mono'>warranty_months<\/td><td class='mono'>18<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.2 L13<\/td><\/tr><tr><td class='mono'>alt_months_from_shipment<\/td><td class='mono'>12<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.2 L13<\/td><\/tr><tr><td class='mono'>lead_time_weeks_p10_p50_p90<\/td><td class='mono'>[30.5, 33.2, 42.7]<\/td><td><span class='orig-pill orig-forecast'>FORECAST<\/span><\/td><td class='mono muted'><\/td><\/tr><\/tbody><\/table>\n<\/div>\n  <\/div>\n<\/div>", "chiller_2_veridian_cooling__warranty": "\n<div class=\"detail-card\">\n  <div class=\"detail-header\">\n    <div>\n      <strong>Veridian Industrial Cooling Ltd.<\/strong> <span class=\"muted\">(chiller_2_veridian_cooling)<\/span> &mdash; <strong>Warranty<\/strong>\n      <span class=\"status-pill status-present\">PRESENT<\/span>\n      <span class=\"mono muted\">Confidence 95%<\/span>\n       \n    <\/div>\n    <button type=\"button\" class=\"close-btn\" onclick=\"closeDetail()\">Close<\/button>\n  <\/div>\n  <p class=\"detail-note\">Coverage is limited to replacement parts supplied EXW Factory. The factory bill of lading date establishes the warranty start.<\/p>\n  <div class=\"detail-grid\">\n    <div class=\"detail-col\">\n      <div class=\"detail-subhead\">Verified Document Evidence<\/div>\n      <div class=\"quote-box\">\n  <div class=\"quote-meta\"><span>chiller_2_veridian_cooling.pdf · Page 2, Line 13<\/span><span class=\"mono\">exact match (100%)<\/span><\/div>\n  <blockquote>5. Equipment Warranty: Standard limited warranty is twelve (12) months from shipment (factory bill of lading date), covering\nreplacement parts EXW Factory only.<\/blockquote>\n<\/div>\n      <div class=\"detail-subhead\" style=\"margin-top:12px;\">Verified Parameters<\/div>\n      <table class='mini-table'><thead><tr><th>Parameter<\/th><th>Verified Value<\/th><\/tr><\/thead><tbody><tr><td class='mono'>months<\/td><td class='mono'>12<\/td><\/tr><tr><td class='mono'>starts<\/td><td class='mono'>shipment<\/td><\/tr><\/tbody><\/table>\n      \n    <\/div>\n    \n<div class=\"detail-col\">\n  <div class=\"detail-subhead\">Exposure Pricing <span class='mono num'>P10 $0 &nbsp;|&nbsp; <strong>P50 $0<\/strong> &nbsp;|&nbsp; P90 $2,290<\/span><\/div>\n  <div class=\"formula-box mono\">base × warranty_value_pct_per_year (1.50%/yr) × months_lost_before_energization / 12<\/div>\n  <p class=\"detail-note\">Warranty clock starts before energization, eroding in-service coverage.<\/p>\n  <table class='mini-table'><thead><tr><th>Input<\/th><th>Value<\/th><th>Origin<\/th><th>Citation<\/th><\/tr><\/thead><tbody><tr><td class='mono'>base_price<\/td><td class='mono'>2145000.0<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.1 L13<\/td><\/tr><tr><td class='mono'>warranty_starts<\/td><td class='mono'>shipment<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.2 L13<\/td><\/tr><tr><td class='mono'>energization_date<\/td><td class='mono'>2027-12-01<\/td><td><span class='orig-pill orig-assump'>ASSUMPTION<\/span><\/td><td class='mono muted'><\/td><\/tr><tr><td class='mono'>warranty_value_pct_per_year<\/td><td class='mono'>0.015<\/td><td><span class='orig-pill orig-assump'>ASSUMPTION<\/span><\/td><td class='mono muted'><\/td><\/tr><tr><td class='mono'>warranty_months<\/td><td class='mono'>12<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.2 L13<\/td><\/tr><tr><td class='mono'>lead_time_weeks_p10_p50_p90<\/td><td class='mono'>[43.1, 48.6, 62.8]<\/td><td><span class='orig-pill orig-forecast'>FORECAST<\/span><\/td><td class='mono muted'><\/td><\/tr><\/tbody><\/table>\n<\/div>\n  <\/div>\n<\/div>", "chiller_1_borealis_thermal__delivery_terms": "\n<div class=\"detail-card\">\n  <div class=\"detail-header\">\n    <div>\n      <strong>Borealis Thermal Systems Inc.<\/strong> <span class=\"muted\">(chiller_1_borealis_thermal)<\/span> &mdash; <strong>Delivery / Freight<\/strong>\n      <span class=\"status-pill status-present\">PRESENT<\/span>\n      <span class=\"mono muted\">Confidence 95%<\/span>\n       \n    <\/div>\n    <button type=\"button\" class=\"close-btn\" onclick=\"closeDetail()\">Close<\/button>\n  <\/div>\n  <p class=\"detail-note\">Delivery is to the jobsite with heavy-haul freight and transit insurance included. Offloading and rigging onto pads are the buyer&#x27;s responsibility.<\/p>\n  <div class=\"detail-grid\">\n    <div class=\"detail-col\">\n      <div class=\"detail-subhead\">Verified Document Evidence<\/div>\n      <div class=\"quote-box\">\n  <div class=\"quote-meta\"><span>chiller_1_borealis_thermal.pdf · Page 2, Line 8<\/span><span class=\"mono\">exact match (100%)<\/span><\/div>\n  <blockquote>Delivery / Incoterm DDP (Delivered Duty Paid) Northgate Campus jobsite; heavy-haul freight and transit insurance\nincluded.<\/blockquote>\n<\/div><div class=\"quote-box\">\n  <div class=\"quote-meta\"><span>chiller_1_borealis_thermal.pdf · Page 3, Line 6<\/span><span class=\"mono\">exact match (100%)<\/span><\/div>\n  <blockquote>Rigging from flatbed onto central plant housekeeping pads and chilled/condenser water piping are by Buyer.<\/blockquote>\n<\/div>\n      <div class=\"detail-subhead\" style=\"margin-top:12px;\">Verified Parameters<\/div>\n      <table class='mini-table'><thead><tr><th>Parameter<\/th><th>Verified Value<\/th><\/tr><\/thead><tbody><tr><td class='mono'>incoterm_or_fob<\/td><td class='mono'>DDP<\/td><\/tr><tr><td class='mono'>freight_included<\/td><td class='mono'>True<\/td><\/tr><\/tbody><\/table>\n      \n    <\/div>\n    \n<div class=\"detail-col\">\n  <div class=\"detail-subhead\">Exposure Pricing <span class='mono num'>P10 $0 &nbsp;|&nbsp; <strong>P50 $0<\/strong> &nbsp;|&nbsp; P90 $0<\/span><\/div>\n  <div class=\"formula-box mono\">Freight included or delivery terms silent — $0 freight adder.<\/div>\n  <p class=\"detail-note\">Freight included in base price.<\/p>\n  <table class='mini-table'><thead><tr><th>Input<\/th><th>Value<\/th><th>Origin<\/th><th>Citation<\/th><\/tr><\/thead><tbody><tr><td class='mono'>delivery_terms<\/td><td class='mono'>{&quot;incoterm_or_fob&quot;: &quot;DDP&quot;, &quot;freight_included&quot;: true}<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.2 L8<\/td><\/tr><\/tbody><\/table>\n<\/div>\n  <\/div>\n<\/div>", "chiller_3_alpenglow_hvac__delivery_terms": "\n<div class=\"detail-card\">\n  <div class=\"detail-header\">\n    <div>\n      <strong>Alpenglow Mechanical &amp; HVAC Corp.<\/strong> <span class=\"muted\">(chiller_3_alpenglow_hvac)<\/span> &mdash; <strong>Delivery / Freight<\/strong>\n      <span class=\"status-pill status-present\">PRESENT<\/span>\n      <span class=\"mono muted\">Confidence 95%<\/span>\n       \n    <\/div>\n    <button type=\"button\" class=\"close-btn\" onclick=\"closeDetail()\">Close<\/button>\n  <\/div>\n  <p class=\"detail-note\">Flatbed freight and transit insurance are included; the buyer handles offloading, rigging, and isolation pad installation.<\/p>\n  <div class=\"detail-grid\">\n    <div class=\"detail-col\">\n      <div class=\"detail-subhead\">Verified Document Evidence<\/div>\n      <div class=\"quote-box\">\n  <div class=\"quote-meta\"><span>chiller_3_alpenglow_hvac.pdf · Page 2, Line 7<\/span><span class=\"mono\">exact match (100%)<\/span><\/div>\n  <blockquote>§3. Freight &amp; Title Transfer. Equipment is furnished FOB Destination (Northgate Campus Central Plant), with flatbed freight and\ntransit insurance included.<\/blockquote>\n<\/div><div class=\"quote-box\">\n  <div class=\"quote-meta\"><span>chiller_3_alpenglow_hvac.pdf · Page 3, Line 4<\/span><span class=\"mono\">exact match (100%)<\/span><\/div>\n  <blockquote>Crane offloading, rigging into mechanical room, and isolation pad installation are by Buyer.<\/blockquote>\n<\/div>\n      <div class=\"detail-subhead\" style=\"margin-top:12px;\">Verified Parameters<\/div>\n      <table class='mini-table'><thead><tr><th>Parameter<\/th><th>Verified Value<\/th><\/tr><\/thead><tbody><tr><td class='mono'>incoterm_or_fob<\/td><td class='mono'>FOB Destination<\/td><\/tr><tr><td class='mono'>freight_included<\/td><td class='mono'>True<\/td><\/tr><\/tbody><\/table>\n      \n    <\/div>\n    \n<div class=\"detail-col\">\n  <div class=\"detail-subhead\">Exposure Pricing <span class='mono num'>P10 $0 &nbsp;|&nbsp; <strong>P50 $0<\/strong> &nbsp;|&nbsp; P90 $0<\/span><\/div>\n  <div class=\"formula-box mono\">Freight included or delivery terms silent — $0 freight adder.<\/div>\n  <p class=\"detail-note\">Freight included in base price.<\/p>\n  <table class='mini-table'><thead><tr><th>Input<\/th><th>Value<\/th><th>Origin<\/th><th>Citation<\/th><\/tr><\/thead><tbody><tr><td class='mono'>delivery_terms<\/td><td class='mono'>{&quot;incoterm_or_fob&quot;: &quot;FOB Destination&quot;, &quot;freight_included&quot;: true}<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.2 L7<\/td><\/tr><\/tbody><\/table>\n<\/div>\n  <\/div>\n<\/div>", "chiller_2_veridian_cooling__delivery_terms": "\n<div class=\"detail-card\">\n  <div class=\"detail-header\">\n    <div>\n      <strong>Veridian Industrial Cooling Ltd.<\/strong> <span class=\"muted\">(chiller_2_veridian_cooling)<\/span> &mdash; <strong>Delivery / Freight<\/strong>\n      <span class=\"status-pill status-present\">PRESENT<\/span>\n      <span class=\"mono muted\">Confidence 95%<\/span>\n       \n    <\/div>\n    <button type=\"button\" class=\"close-btn\" onclick=\"closeDetail()\">Close<\/button>\n  <\/div>\n  <p class=\"detail-note\">The delivery point is the Monterrey factory. The buyer arranges freight, heavy-haul transport, and insurance.<\/p>\n  <div class=\"detail-grid\">\n    <div class=\"detail-col\">\n      <div class=\"detail-subhead\">Verified Document Evidence<\/div>\n      <div class=\"quote-box\">\n  <div class=\"quote-meta\"><span>chiller_2_veridian_cooling.pdf · Page 1, Line 15<\/span><span class=\"mono\">exact match (100%)<\/span><\/div>\n  <blockquote>note this price is EXW Factory (Monterrey plant), meaning freight, heavy-haul transport, and insurance are excluded and\narranged by Buyer.<\/blockquote>\n<\/div><div class=\"quote-box\">\n  <div class=\"quote-meta\"><span>chiller_2_veridian_cooling.pdf · Page 2, Line 21<\/span><span class=\"mono\">exact match (100%)<\/span><\/div>\n  <blockquote>Freight, rigging, cranes, customs brokerage, and transit insurance are excluded.<\/blockquote>\n<\/div>\n      <div class=\"detail-subhead\" style=\"margin-top:12px;\">Verified Parameters<\/div>\n      <table class='mini-table'><thead><tr><th>Parameter<\/th><th>Verified Value<\/th><\/tr><\/thead><tbody><tr><td class='mono'>incoterm_or_fob<\/td><td class='mono'>EXW<\/td><\/tr><tr><td class='mono'>freight_included<\/td><td class='mono'>False<\/td><\/tr><\/tbody><\/table>\n      \n    <\/div>\n    \n<div class=\"detail-col\">\n  <div class=\"detail-subhead\">Exposure Pricing <span class='mono num'>P10 $36,582 &nbsp;|&nbsp; <strong>P50 $53,298<\/strong> &nbsp;|&nbsp; P90 $70,441<\/span><\/div>\n  <div class=\"formula-box mono\">base × U[1.50%, 3.50%] (freight excluded / FOB origin)<\/div>\n  <p class=\"detail-note\">Buyer pays freight under FOB origin / freight-excluded terms.<\/p>\n  <table class='mini-table'><thead><tr><th>Input<\/th><th>Value<\/th><th>Origin<\/th><th>Citation<\/th><\/tr><\/thead><tbody><tr><td class='mono'>base_price<\/td><td class='mono'>2145000.0<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.1 L13<\/td><\/tr><tr><td class='mono'>delivery_terms<\/td><td class='mono'>EXW<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.1 L15<\/td><\/tr><tr><td class='mono'>freight_pct_if_excluded<\/td><td class='mono'>[0.015, 0.035]<\/td><td><span class='orig-pill orig-assump'>ASSUMPTION<\/span><\/td><td class='mono muted'><\/td><\/tr><\/tbody><\/table>\n<\/div>\n  <\/div>\n<\/div>", "chiller_1_borealis_thermal__storage": "\n<div class=\"detail-card\">\n  <div class=\"detail-header\">\n    <div>\n      <strong>Borealis Thermal Systems Inc.<\/strong> <span class=\"muted\">(chiller_1_borealis_thermal)<\/span> &mdash; <strong>Storage Fees<\/strong>\n      <span class=\"status-pill status-present\">PRESENT<\/span>\n      <span class=\"mono muted\">Confidence 95%<\/span>\n       \n    <\/div>\n    <button type=\"button\" class=\"close-btn\" onclick=\"closeDetail()\">Close<\/button>\n  <\/div>\n  <p class=\"detail-note\">The policy applies when the site cannot accept delivery on the scheduled ship date. Monthly charges begin after the free period and continue until dispatch.<\/p>\n  <div class=\"detail-grid\">\n    <div class=\"detail-col\">\n      <div class=\"detail-subhead\">Verified Document Evidence<\/div>\n      <div class=\"quote-box\">\n  <div class=\"quote-meta\"><span>chiller_1_borealis_thermal.pdf · Page 3, Line 10<\/span><span class=\"mono\">exact match (100%)<\/span><\/div>\n  <blockquote>† Yard Storage &amp; Holding Policy: If the central plant is not ready to accept delivery on the scheduled ship date, Borealis will store completed chillers\nin our climate-protected Milwaukee warehouse for forty-five (45) calendar days at zero cost; thereafter a storage fee of $2,200 per month shall be\ninvoiced until dispatch.<\/blockquote>\n<\/div>\n      <div class=\"detail-subhead\" style=\"margin-top:12px;\">Verified Parameters<\/div>\n      <table class='mini-table'><thead><tr><th>Parameter<\/th><th>Verified Value<\/th><\/tr><\/thead><tbody><tr><td class='mono'>free_days<\/td><td class='mono'>45<\/td><\/tr><tr><td class='mono'>fee_per_month<\/td><td class='mono'>2200<\/td><\/tr><\/tbody><\/table>\n      \n    <\/div>\n    \n<div class=\"detail-col\">\n  <div class=\"detail-subhead\">Exposure Pricing <span class='mono num'>P10 $0 &nbsp;|&nbsp; <strong>P50 $0<\/strong> &nbsp;|&nbsp; P90 $3,489<\/span><\/div>\n  <div class=\"formula-box mono\">Bernoulli(p=0.30) × max(0, U[1, 4] mo − 45d/30) × $2,200/mo<\/div>\n  <p class=\"detail-note\">Storage fees apply after 45 free days if site is not ready.<\/p>\n  <table class='mini-table'><thead><tr><th>Input<\/th><th>Value<\/th><th>Origin<\/th><th>Citation<\/th><\/tr><\/thead><tbody><tr><td class='mono'>site_not_ready_probability<\/td><td class='mono'>0.3<\/td><td><span class='orig-pill orig-assump'>ASSUMPTION<\/span><\/td><td class='mono muted'><\/td><\/tr><tr><td class='mono'>site_not_ready_months<\/td><td class='mono'>[1.0, 4.0]<\/td><td><span class='orig-pill orig-assump'>ASSUMPTION<\/span><\/td><td class='mono muted'><\/td><\/tr><tr><td class='mono'>free_days<\/td><td class='mono'>45<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.3 L10<\/td><\/tr><tr><td class='mono'>fee_per_month<\/td><td class='mono'>2200.0<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.3 L10<\/td><\/tr><\/tbody><\/table>\n<\/div>\n  <\/div>\n<\/div>", "chiller_3_alpenglow_hvac__storage": "\n<div class=\"detail-card\">\n  <div class=\"detail-header\">\n    <div>\n      <strong>Alpenglow Mechanical &amp; HVAC Corp.<\/strong> <span class=\"muted\">(chiller_3_alpenglow_hvac)<\/span> &mdash; <strong>Storage Fees<\/strong>\n      <span class=\"status-pill status-silent\">SILENT<\/span>\n      <span class=\"mono muted\">Confidence 80%<\/span>\n       \n    <\/div>\n    <button type=\"button\" class=\"close-btn\" onclick=\"closeDetail()\">Close<\/button>\n  <\/div>\n  <p class=\"detail-note\">No storage terms are stated.<\/p>\n  <div class=\"detail-grid\">\n    <div class=\"detail-col\">\n      <div class=\"detail-subhead\">Verified Document Evidence<\/div>\n      <div class=\"muted-box\">No verbatim source located (clause is silent or unverified).<\/div>\n      <div class=\"detail-subhead\" style=\"margin-top:12px;\">Verified Parameters<\/div>\n      <p class='muted'>No verified parameters extracted.<\/p>\n      \n    <\/div>\n    \n<div class=\"detail-col\">\n  <div class=\"detail-subhead\">Exposure Pricing <span class='mono num'>P10 $0 &nbsp;|&nbsp; <strong>P50 $0<\/strong> &nbsp;|&nbsp; P90 $0<\/span><\/div>\n  <div class=\"formula-box mono\">No quantified storage fee — $0 priced.<\/div>\n  <p class=\"detail-note\">Storage fee not specified or silent.<\/p>\n  <p class='muted'>No pricing inputs.<\/p>\n<\/div>\n  <\/div>\n<\/div>", "chiller_2_veridian_cooling__storage": "\n<div class=\"detail-card\">\n  <div class=\"detail-header\">\n    <div>\n      <strong>Veridian Industrial Cooling Ltd.<\/strong> <span class=\"muted\">(chiller_2_veridian_cooling)<\/span> &mdash; <strong>Storage Fees<\/strong>\n      <span class=\"status-pill status-present\">PRESENT<\/span>\n      <span class=\"mono muted\">Confidence 95%<\/span>\n       \n    <\/div>\n    <button type=\"button\" class=\"close-btn\" onclick=\"closeDetail()\">Close<\/button>\n  <\/div>\n  <p class=\"detail-note\">The pickup window starts at readiness notice. The monthly storage charge is prorated weekly.<\/p>\n  <div class=\"detail-grid\">\n    <div class=\"detail-col\">\n      <div class=\"detail-subhead\">Verified Document Evidence<\/div>\n      <div class=\"quote-box\">\n  <div class=\"quote-meta\"><span>chiller_2_veridian_cooling.pdf · Page 2, Line 15<\/span><span class=\"mono\">exact match (100%)<\/span><\/div>\n  <blockquote>6. Holding &amp; Storage Fees: Units not picked up within ten (10) calendar days of readiness notice incur storage charges of\n$7,500 per month (prorated weekly).<\/blockquote>\n<\/div>\n      <div class=\"detail-subhead\" style=\"margin-top:12px;\">Verified Parameters<\/div>\n      <table class='mini-table'><thead><tr><th>Parameter<\/th><th>Verified Value<\/th><\/tr><\/thead><tbody><tr><td class='mono'>free_days<\/td><td class='mono'>10<\/td><\/tr><tr><td class='mono'>fee_per_month<\/td><td class='mono'>7500<\/td><\/tr><\/tbody><\/table>\n      \n    <\/div>\n    \n<div class=\"detail-col\">\n  <div class=\"detail-subhead\">Exposure Pricing <span class='mono num'>P10 $0 &nbsp;|&nbsp; <strong>P50 $0<\/strong> &nbsp;|&nbsp; P90 $20,127<\/span><\/div>\n  <div class=\"formula-box mono\">Bernoulli(p=0.30) × max(0, U[1, 4] mo − 10d/30) × $7,500/mo<\/div>\n  <p class=\"detail-note\">Storage fees apply after 10 free days if site is not ready.<\/p>\n  <table class='mini-table'><thead><tr><th>Input<\/th><th>Value<\/th><th>Origin<\/th><th>Citation<\/th><\/tr><\/thead><tbody><tr><td class='mono'>site_not_ready_probability<\/td><td class='mono'>0.3<\/td><td><span class='orig-pill orig-assump'>ASSUMPTION<\/span><\/td><td class='mono muted'><\/td><\/tr><tr><td class='mono'>site_not_ready_months<\/td><td class='mono'>[1.0, 4.0]<\/td><td><span class='orig-pill orig-assump'>ASSUMPTION<\/span><\/td><td class='mono muted'><\/td><\/tr><tr><td class='mono'>free_days<\/td><td class='mono'>10<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.2 L15<\/td><\/tr><tr><td class='mono'>fee_per_month<\/td><td class='mono'>7500.0<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.2 L15<\/td><\/tr><\/tbody><\/table>\n<\/div>\n  <\/div>\n<\/div>", "chiller_1_borealis_thermal__cancellation": "\n<div class=\"detail-card\">\n  <div class=\"detail-header\">\n    <div>\n      <strong>Borealis Thermal Systems Inc.<\/strong> <span class=\"muted\">(chiller_1_borealis_thermal)<\/span> &mdash; <strong>Cancellation<\/strong>\n      <span class=\"status-pill status-present\">PRESENT<\/span>\n      <span class=\"mono muted\">Confidence 95%<\/span>\n       \n    <\/div>\n    <button type=\"button\" class=\"close-btn\" onclick=\"closeDetail()\">Close<\/button>\n  <\/div>\n  <p class=\"detail-note\">The clause does not specify the amount to which the fee percentage is applied.<\/p>\n  <div class=\"detail-grid\">\n    <div class=\"detail-col\">\n      <div class=\"detail-subhead\">Verified Document Evidence<\/div>\n      <div class=\"quote-box\">\n  <div class=\"quote-meta\"><span>chiller_1_borealis_thermal.pdf · Page 2, Line 21<\/span><span class=\"mono\">exact match (100%)<\/span><\/div>\n  <blockquote>Cancellation Terms 12% cancellation fee if terminated for Buyer convenience prior to shipment.<\/blockquote>\n<\/div>\n      <div class=\"detail-subhead\" style=\"margin-top:12px;\">Verified Parameters<\/div>\n      <table class='mini-table'><thead><tr><th>Parameter<\/th><th>Verified Value<\/th><\/tr><\/thead><tbody><tr><td class='mono'>fee_pct<\/td><td class='mono'>12.0<\/td><\/tr><tr><td class='mono'>schedule_note<\/td><td class='mono'>A 12% fee applies to buyer-convenience termination before shipment.<\/td><\/tr><\/tbody><\/table>\n      \n    <\/div>\n    \n<div class=\"detail-col\">\n  <div class=\"detail-subhead\">Exposure Pricing <span class='mono num'>P10 $7,956 &nbsp;|&nbsp; <strong>P50 $7,956<\/strong> &nbsp;|&nbsp; P90 $7,956<\/span><\/div>\n  <div class=\"formula-box mono\">cancel_probability (3.0%) × fee_pct (12%) × base (expected cost)<\/div>\n  <p class=\"detail-note\">Expected cancellation fee exposure at 3.0% cancellation probability.<\/p>\n  <table class='mini-table'><thead><tr><th>Input<\/th><th>Value<\/th><th>Origin<\/th><th>Citation<\/th><\/tr><\/thead><tbody><tr><td class='mono'>base_price<\/td><td class='mono'>2210000.0<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.1 L13<\/td><\/tr><tr><td class='mono'>fee_pct<\/td><td class='mono'>12%<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.2 L21<\/td><\/tr><tr><td class='mono'>cancel_probability<\/td><td class='mono'>0.03<\/td><td><span class='orig-pill orig-assump'>ASSUMPTION<\/span><\/td><td class='mono muted'><\/td><\/tr><\/tbody><\/table>\n<\/div>\n  <\/div>\n<\/div>", "chiller_3_alpenglow_hvac__cancellation": "\n<div class=\"detail-card\">\n  <div class=\"detail-header\">\n    <div>\n      <strong>Alpenglow Mechanical &amp; HVAC Corp.<\/strong> <span class=\"muted\">(chiller_3_alpenglow_hvac)<\/span> &mdash; <strong>Cancellation<\/strong>\n      <span class=\"status-pill status-silent\">SILENT<\/span>\n      <span class=\"mono muted\">Confidence 80%<\/span>\n       \n    <\/div>\n    <button type=\"button\" class=\"close-btn\" onclick=\"closeDetail()\">Close<\/button>\n  <\/div>\n  <p class=\"detail-note\">No cancellation terms are stated.<\/p>\n  <div class=\"detail-grid\">\n    <div class=\"detail-col\">\n      <div class=\"detail-subhead\">Verified Document Evidence<\/div>\n      <div class=\"muted-box\">No verbatim source located (clause is silent or unverified).<\/div>\n      <div class=\"detail-subhead\" style=\"margin-top:12px;\">Verified Parameters<\/div>\n      <p class='muted'>No verified parameters extracted.<\/p>\n      \n    <\/div>\n    \n<div class=\"detail-col\">\n  <div class=\"detail-subhead\">Exposure Pricing <span class='mono num'>P10 $0 &nbsp;|&nbsp; <strong>P50 $0<\/strong> &nbsp;|&nbsp; P90 $0<\/span><\/div>\n  <div class=\"formula-box mono\">No fixed cancellation fee percentage stated — $0 priced.<\/div>\n  <p class=\"detail-note\">Cancellation fee not quantified or silent.<\/p>\n  <p class='muted'>No pricing inputs.<\/p>\n<\/div>\n  <\/div>\n<\/div>", "chiller_2_veridian_cooling__cancellation": "\n<div class=\"detail-card\">\n  <div class=\"detail-header\">\n    <div>\n      <strong>Veridian Industrial Cooling Ltd.<\/strong> <span class=\"muted\">(chiller_2_veridian_cooling)<\/span> &mdash; <strong>Cancellation<\/strong>\n      <span class=\"status-pill status-present\">PRESENT<\/span>\n      <span class=\"mono muted\">Confidence 95%<\/span>\n       \n    <\/div>\n    <button type=\"button\" class=\"close-btn\" onclick=\"closeDetail()\">Close<\/button>\n  <\/div>\n  <p class=\"detail-note\">The quotation does not state whether the non-refundable deposit is credited against the cancellation fee.<\/p>\n  <div class=\"detail-grid\">\n    <div class=\"detail-col\">\n      <div class=\"detail-subhead\">Verified Document Evidence<\/div>\n      <div class=\"quote-box\">\n  <div class=\"quote-meta\"><span>chiller_2_veridian_cooling.pdf · Page 2, Line 17<\/span><span class=\"mono\">exact match (100%)<\/span><\/div>\n  <blockquote>7. Cancellation: Cancellation by Buyer after order acknowledgement incurs a thirty percent (30%) cancellation fee.<\/blockquote>\n<\/div><div class=\"quote-box\">\n  <div class=\"quote-meta\"><span>chiller_2_veridian_cooling.pdf · Page 2, Line 4<\/span><span class=\"mono\">exact match (100%)<\/span><\/div>\n  <blockquote>Thirty percent (30%) non-refundable deposit with Purchase Order<\/blockquote>\n<\/div>\n      <div class=\"detail-subhead\" style=\"margin-top:12px;\">Verified Parameters<\/div>\n      <table class='mini-table'><thead><tr><th>Parameter<\/th><th>Verified Value<\/th><\/tr><\/thead><tbody><tr><td class='mono'>fee_pct<\/td><td class='mono'>30.0<\/td><\/tr><tr><td class='mono'>schedule_note<\/td><td class='mono'>The fee applies to buyer cancellation after order acknowledgement. No pre-acknowledgement fee or tiered schedule is stated.<\/td><\/tr><\/tbody><\/table>\n      \n    <\/div>\n    \n<div class=\"detail-col\">\n  <div class=\"detail-subhead\">Exposure Pricing <span class='mono num'>P10 $19,305 &nbsp;|&nbsp; <strong>P50 $19,305<\/strong> &nbsp;|&nbsp; P90 $19,305<\/span><\/div>\n  <div class=\"formula-box mono\">cancel_probability (3.0%) × fee_pct (30%) × base (expected cost)<\/div>\n  <p class=\"detail-note\">Expected cancellation fee exposure at 3.0% cancellation probability.<\/p>\n  <table class='mini-table'><thead><tr><th>Input<\/th><th>Value<\/th><th>Origin<\/th><th>Citation<\/th><\/tr><\/thead><tbody><tr><td class='mono'>base_price<\/td><td class='mono'>2145000.0<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.1 L13<\/td><\/tr><tr><td class='mono'>fee_pct<\/td><td class='mono'>30%<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.2 L17<\/td><\/tr><tr><td class='mono'>cancel_probability<\/td><td class='mono'>0.03<\/td><td><span class='orig-pill orig-assump'>ASSUMPTION<\/span><\/td><td class='mono muted'><\/td><\/tr><\/tbody><\/table>\n<\/div>\n  <\/div>\n<\/div>", "chiller_1_borealis_thermal__change_order_rates": "\n<div class=\"detail-card\">\n  <div class=\"detail-header\">\n    <div>\n      <strong>Borealis Thermal Systems Inc.<\/strong> <span class=\"muted\">(chiller_1_borealis_thermal)<\/span> &mdash; <strong>Change Order Rates<\/strong>\n      <span class=\"status-pill status-present\">PRESENT<\/span>\n      <span class=\"mono muted\">Confidence 95%<\/span>\n       \n    <\/div>\n    <button type=\"button\" class=\"close-btn\" onclick=\"closeDetail()\">Close<\/button>\n  <\/div>\n  <p class=\"detail-note\">The rates apply to authorized post-release modifications. The markup applies to materials.<\/p>\n  <div class=\"detail-grid\">\n    <div class=\"detail-col\">\n      <div class=\"detail-subhead\">Verified Document Evidence<\/div>\n      <div class=\"quote-box\">\n  <div class=\"quote-meta\"><span>chiller_1_borealis_thermal.pdf · Page 2, Line 22<\/span><span class=\"mono\">exact match (100%)<\/span><\/div>\n  <blockquote>Change Order Schedule Authorized post-release modifications billed at $165 per hour labor plus 10% material markup.<\/blockquote>\n<\/div>\n      <div class=\"detail-subhead\" style=\"margin-top:12px;\">Verified Parameters<\/div>\n      <table class='mini-table'><thead><tr><th>Parameter<\/th><th>Verified Value<\/th><\/tr><\/thead><tbody><tr><td class='mono'>labor_rate_per_hour<\/td><td class='mono'>165<\/td><\/tr><tr><td class='mono'>markup_pct<\/td><td class='mono'>10.0<\/td><\/tr><\/tbody><\/table>\n      \n    <\/div>\n    \n<div class=\"detail-col\">\n  <div class=\"detail-subhead\">Exposure Pricing <span class='mono num'>P10 $0 &nbsp;|&nbsp; <strong>P50 $0<\/strong> &nbsp;|&nbsp; P90 $0<\/span><\/div>\n  <div class=\"formula-box mono\">U[100, 320] hrs × max(0, $165/hr − peer median $190/hr)<\/div>\n  <p class=\"detail-note\">Labor rate ($165/hr) is at or below peer median ($190/hr).<\/p>\n  <table class='mini-table'><thead><tr><th>Input<\/th><th>Value<\/th><th>Origin<\/th><th>Citation<\/th><\/tr><\/thead><tbody><tr><td class='mono'>labor_rate_per_hour<\/td><td class='mono'>165.0<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.2 L22<\/td><\/tr><tr><td class='mono'>change_order_hours_expected<\/td><td class='mono'>[100.0, 320.0]<\/td><td><span class='orig-pill orig-assump'>ASSUMPTION<\/span><\/td><td class='mono muted'><\/td><\/tr><tr><td class='mono'>peer_median_labor_rate<\/td><td class='mono'>190.0<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'><\/td><\/tr><\/tbody><\/table>\n<\/div>\n  <\/div>\n<\/div>", "chiller_3_alpenglow_hvac__change_order_rates": "\n<div class=\"detail-card\">\n  <div class=\"detail-header\">\n    <div>\n      <strong>Alpenglow Mechanical &amp; HVAC Corp.<\/strong> <span class=\"muted\">(chiller_3_alpenglow_hvac)<\/span> &mdash; <strong>Change Order Rates<\/strong>\n      <span class=\"status-pill status-present\">PRESENT<\/span>\n      <span class=\"mono muted\">Confidence 95%<\/span>\n       \n    <\/div>\n    <button type=\"button\" class=\"close-btn\" onclick=\"closeDetail()\">Close<\/button>\n  <\/div>\n  <p class=\"detail-note\">The markup applies to materials for post-award engineering or shop modifications.<\/p>\n  <div class=\"detail-grid\">\n    <div class=\"detail-col\">\n      <div class=\"detail-subhead\">Verified Document Evidence<\/div>\n      <div class=\"quote-box\">\n  <div class=\"quote-meta\"><span>chiller_3_alpenglow_hvac.pdf · Page 2, Line 19<\/span><span class=\"mono\">exact match (100%)<\/span><\/div>\n  <blockquote>§9. Change Order Rates. Post-award engineering or shop modifications shall be billed at $190 per hour labor plus a fifteen percent\n(15%) markup on materials.<\/blockquote>\n<\/div>\n      <div class=\"detail-subhead\" style=\"margin-top:12px;\">Verified Parameters<\/div>\n      <table class='mini-table'><thead><tr><th>Parameter<\/th><th>Verified Value<\/th><\/tr><\/thead><tbody><tr><td class='mono'>labor_rate_per_hour<\/td><td class='mono'>190<\/td><\/tr><tr><td class='mono'>markup_pct<\/td><td class='mono'>15.0<\/td><\/tr><\/tbody><\/table>\n      \n    <\/div>\n    \n<div class=\"detail-col\">\n  <div class=\"detail-subhead\">Exposure Pricing <span class='mono num'>P10 $0 &nbsp;|&nbsp; <strong>P50 $0<\/strong> &nbsp;|&nbsp; P90 $0<\/span><\/div>\n  <div class=\"formula-box mono\">U[100, 320] hrs × max(0, $190/hr − peer median $190/hr)<\/div>\n  <p class=\"detail-note\">Labor rate ($190/hr) is at or below peer median ($190/hr).<\/p>\n  <table class='mini-table'><thead><tr><th>Input<\/th><th>Value<\/th><th>Origin<\/th><th>Citation<\/th><\/tr><\/thead><tbody><tr><td class='mono'>labor_rate_per_hour<\/td><td class='mono'>190.0<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.2 L19<\/td><\/tr><tr><td class='mono'>change_order_hours_expected<\/td><td class='mono'>[100.0, 320.0]<\/td><td><span class='orig-pill orig-assump'>ASSUMPTION<\/span><\/td><td class='mono muted'><\/td><\/tr><tr><td class='mono'>peer_median_labor_rate<\/td><td class='mono'>190.0<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'><\/td><\/tr><\/tbody><\/table>\n<\/div>\n  <\/div>\n<\/div>", "chiller_2_veridian_cooling__change_order_rates": "\n<div class=\"detail-card\">\n  <div class=\"detail-header\">\n    <div>\n      <strong>Veridian Industrial Cooling Ltd.<\/strong> <span class=\"muted\">(chiller_2_veridian_cooling)<\/span> &mdash; <strong>Change Order Rates<\/strong>\n      <span class=\"status-pill status-present\">PRESENT<\/span>\n      <span class=\"mono muted\">Confidence 95%<\/span>\n       \n    <\/div>\n    <button type=\"button\" class=\"close-btn\" onclick=\"closeDetail()\">Close<\/button>\n  <\/div>\n  <p class=\"detail-note\">The hourly rate applies to engineering or fabrication changes requested after the purchase order. The markup applies to materials.<\/p>\n  <div class=\"detail-grid\">\n    <div class=\"detail-col\">\n      <div class=\"detail-subhead\">Verified Document Evidence<\/div>\n      <div class=\"quote-box\">\n  <div class=\"quote-meta\"><span>chiller_2_veridian_cooling.pdf · Page 2, Line 18<\/span><span class=\"mono\">exact match (100%)<\/span><\/div>\n  <blockquote>8. Change Order Rates: Engineering or fabrication changes requested after PO are billed at $235 per hour plus a\ntwenty-two percent (22%) material markup.<\/blockquote>\n<\/div>\n      <div class=\"detail-subhead\" style=\"margin-top:12px;\">Verified Parameters<\/div>\n      <table class='mini-table'><thead><tr><th>Parameter<\/th><th>Verified Value<\/th><\/tr><\/thead><tbody><tr><td class='mono'>labor_rate_per_hour<\/td><td class='mono'>235<\/td><\/tr><tr><td class='mono'>markup_pct<\/td><td class='mono'>22.0<\/td><\/tr><\/tbody><\/table>\n      \n    <\/div>\n    \n<div class=\"detail-col\">\n  <div class=\"detail-subhead\">Exposure Pricing <span class='mono num'>P10 $5,530 &nbsp;|&nbsp; <strong>P50 $9,405<\/strong> &nbsp;|&nbsp; P90 $13,387<\/span><\/div>\n  <div class=\"formula-box mono\">U[100, 320] hrs × max(0, $235/hr − peer median $190/hr)<\/div>\n  <p class=\"detail-note\">Labor rate is $45/hr above peer median.<\/p>\n  <table class='mini-table'><thead><tr><th>Input<\/th><th>Value<\/th><th>Origin<\/th><th>Citation<\/th><\/tr><\/thead><tbody><tr><td class='mono'>labor_rate_per_hour<\/td><td class='mono'>235.0<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.2 L18<\/td><\/tr><tr><td class='mono'>change_order_hours_expected<\/td><td class='mono'>[100.0, 320.0]<\/td><td><span class='orig-pill orig-assump'>ASSUMPTION<\/span><\/td><td class='mono muted'><\/td><\/tr><tr><td class='mono'>peer_median_labor_rate<\/td><td class='mono'>190.0<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'><\/td><\/tr><\/tbody><\/table>\n<\/div>\n  <\/div>\n<\/div>", "chiller_1_borealis_thermal__lead_time": "\n<div class=\"detail-card\">\n  <div class=\"detail-header\">\n    <div>\n      <strong>Borealis Thermal Systems Inc.<\/strong> <span class=\"muted\">(chiller_1_borealis_thermal)<\/span> &mdash; <strong>Lead Time<\/strong>\n      <span class=\"status-pill status-present\">PRESENT<\/span>\n      <span class=\"mono muted\">Confidence 95%<\/span>\n      <span class=\"tag tag-critical\">CRITICAL<\/span> \n    <\/div>\n    <button type=\"button\" class=\"close-btn\" onclick=\"closeDetail()\">Close<\/button>\n  <\/div>\n  <p class=\"detail-note\">The range is for production lead time, measured from receipt of the purchase order.<\/p>\n  <div class=\"detail-grid\">\n    <div class=\"detail-col\">\n      <div class=\"detail-subhead\">Verified Document Evidence<\/div>\n      <div class=\"quote-box\">\n  <div class=\"quote-meta\"><span>chiller_1_borealis_thermal.pdf · Page 2, Line 7<\/span><span class=\"mono\">exact match (100%)<\/span><\/div>\n  <blockquote>Production Lead Time Twenty-six (26) to thirty (30) weeks ARO (after receipt of Purchase Order).<\/blockquote>\n<\/div>\n      <div class=\"detail-subhead\" style=\"margin-top:12px;\">Verified Parameters<\/div>\n      <table class='mini-table'><thead><tr><th>Parameter<\/th><th>Verified Value<\/th><\/tr><\/thead><tbody><tr><td class='mono'>weeks_min<\/td><td class='mono'>26<\/td><\/tr><tr><td class='mono'>weeks_max<\/td><td class='mono'>30<\/td><\/tr><tr><td class='mono'>basis<\/td><td class='mono'>ARO<\/td><\/tr><\/tbody><\/table>\n      \n    <\/div>\n    \n<div class=\"detail-col\">\n  <div class=\"detail-subhead\">Exposure Pricing <span class='mono num'>P10 $0 &nbsp;|&nbsp; <strong>P50 $0<\/strong> &nbsp;|&nbsp; P90 $0<\/span><\/div>\n  <div class=\"formula-box mono\">Schedule risk priced indirectly via escalation, liquidated_damages, warranty, and payment_terms.<\/div>\n  <p class=\"detail-note\">Forecast lead time: 26.7–37.4 wks (P50 29.1 wks).<\/p>\n  <table class='mini-table'><thead><tr><th>Input<\/th><th>Value<\/th><th>Origin<\/th><th>Citation<\/th><\/tr><\/thead><tbody><tr><td class='mono'>quoted_lead_time<\/td><td class='mono'>{&quot;weeks_min&quot;: 26, &quot;weeks_max&quot;: 30, &quot;basis&quot;: &quot;ARO&quot;}<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.2 L7<\/td><\/tr><tr><td class='mono'>forecast_p10_p50_p90_weeks<\/td><td class='mono'>[26.7, 29.1, 37.4]<\/td><td><span class='orig-pill orig-forecast'>FORECAST<\/span><\/td><td class='mono muted'><\/td><\/tr><\/tbody><\/table>\n<\/div>\n  <\/div>\n<\/div>", "chiller_3_alpenglow_hvac__lead_time": "\n<div class=\"detail-card\">\n  <div class=\"detail-header\">\n    <div>\n      <strong>Alpenglow Mechanical &amp; HVAC Corp.<\/strong> <span class=\"muted\">(chiller_3_alpenglow_hvac)<\/span> &mdash; <strong>Lead Time<\/strong>\n      <span class=\"status-pill status-present\">PRESENT<\/span>\n      <span class=\"mono muted\">Confidence 95%<\/span>\n      <span class=\"tag tag-critical\">CRITICAL<\/span> \n    <\/div>\n    <button type=\"button\" class=\"close-btn\" onclick=\"closeDetail()\">Close<\/button>\n  <\/div>\n  <p class=\"detail-note\">This is an estimated manufacturing lead time, not a committed jobsite delivery date.<\/p>\n  <div class=\"detail-grid\">\n    <div class=\"detail-col\">\n      <div class=\"detail-subhead\">Verified Document Evidence<\/div>\n      <div class=\"quote-box\">\n  <div class=\"quote-meta\"><span>chiller_3_alpenglow_hvac.pdf · Page 2, Line 6<\/span><span class=\"mono\">exact match (100%)<\/span><\/div>\n  <blockquote>§2. Delivery Schedule. Estimated manufacturing lead time is thirty (30) to thirty-four (34) weeks ARO (after receipt of Purchase Order).<\/blockquote>\n<\/div>\n      <div class=\"detail-subhead\" style=\"margin-top:12px;\">Verified Parameters<\/div>\n      <table class='mini-table'><thead><tr><th>Parameter<\/th><th>Verified Value<\/th><\/tr><\/thead><tbody><tr><td class='mono'>weeks_min<\/td><td class='mono'>30<\/td><\/tr><tr><td class='mono'>weeks_max<\/td><td class='mono'>34<\/td><\/tr><tr><td class='mono'>basis<\/td><td class='mono'>ARO<\/td><\/tr><\/tbody><\/table>\n      \n    <\/div>\n    \n<div class=\"detail-col\">\n  <div class=\"detail-subhead\">Exposure Pricing <span class='mono num'>P10 $0 &nbsp;|&nbsp; <strong>P50 $0<\/strong> &nbsp;|&nbsp; P90 $0<\/span><\/div>\n  <div class=\"formula-box mono\">Schedule risk priced indirectly via escalation, liquidated_damages, warranty, and payment_terms.<\/div>\n  <p class=\"detail-note\">Forecast lead time: 30.5–42.7 wks (P50 33.2 wks).<\/p>\n  <table class='mini-table'><thead><tr><th>Input<\/th><th>Value<\/th><th>Origin<\/th><th>Citation<\/th><\/tr><\/thead><tbody><tr><td class='mono'>quoted_lead_time<\/td><td class='mono'>{&quot;weeks_min&quot;: 30, &quot;weeks_max&quot;: 34, &quot;basis&quot;: &quot;ARO&quot;}<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.2 L6<\/td><\/tr><tr><td class='mono'>forecast_p10_p50_p90_weeks<\/td><td class='mono'>[30.5, 33.2, 42.7]<\/td><td><span class='orig-pill orig-forecast'>FORECAST<\/span><\/td><td class='mono muted'><\/td><\/tr><\/tbody><\/table>\n<\/div>\n  <\/div>\n<\/div>", "chiller_2_veridian_cooling__lead_time": "\n<div class=\"detail-card\">\n  <div class=\"detail-header\">\n    <div>\n      <strong>Veridian Industrial Cooling Ltd.<\/strong> <span class=\"muted\">(chiller_2_veridian_cooling)<\/span> &mdash; <strong>Lead Time<\/strong>\n      <span class=\"status-pill status-present\">PRESENT<\/span>\n      <span class=\"mono muted\">Confidence 95%<\/span>\n      <span class=\"tag tag-critical\">CRITICAL<\/span> \n    <\/div>\n    <button type=\"button\" class=\"close-btn\" onclick=\"closeDetail()\">Close<\/button>\n  <\/div>\n  <p class=\"detail-note\">The factory lead-time clock starts only after receipt of both final signed submittal approval and the initial deposit. Delivery dates are not binding.<\/p>\n  <div class=\"detail-grid\">\n    <div class=\"detail-col\">\n      <div class=\"detail-subhead\">Verified Document Evidence<\/div>\n      <div class=\"quote-box\">\n  <div class=\"quote-meta\"><span>chiller_2_veridian_cooling.pdf · Page 1, Line 18<\/span><span class=\"mono\">exact match (100%)<\/span><\/div>\n  <blockquote>Current factory lead time is thirty-eight (38) to forty-four (44) weeks after approved\ndrawings (clock starts upon our receipt of final signed submittal approval and the initial deposit).<\/blockquote>\n<\/div><div class=\"quote-box\">\n  <div class=\"quote-meta\"><span>chiller_2_veridian_cooling.pdf · Page 2, Line 12<\/span><span class=\"mono\">exact match (100%)<\/span><\/div>\n  <blockquote>Delivery dates are non-binding estimates.<\/blockquote>\n<\/div>\n      <div class=\"detail-subhead\" style=\"margin-top:12px;\">Verified Parameters<\/div>\n      <table class='mini-table'><thead><tr><th>Parameter<\/th><th>Verified Value<\/th><\/tr><\/thead><tbody><tr><td class='mono'>weeks_min<\/td><td class='mono'>38<\/td><\/tr><tr><td class='mono'>weeks_max<\/td><td class='mono'>44<\/td><\/tr><tr><td class='mono'>basis<\/td><td class='mono'>after_approved_drawings<\/td><\/tr><\/tbody><\/table>\n      \n    <\/div>\n    \n<div class=\"detail-col\">\n  <div class=\"detail-subhead\">Exposure Pricing <span class='mono num'>P10 $0 &nbsp;|&nbsp; <strong>P50 $0<\/strong> &nbsp;|&nbsp; P90 $0<\/span><\/div>\n  <div class=\"formula-box mono\">Schedule risk priced indirectly via escalation, liquidated_damages, warranty, and payment_terms.<\/div>\n  <p class=\"detail-note\">Forecast lead time: 43.1–62.8 wks (P50 48.6 wks).<\/p>\n  <table class='mini-table'><thead><tr><th>Input<\/th><th>Value<\/th><th>Origin<\/th><th>Citation<\/th><\/tr><\/thead><tbody><tr><td class='mono'>quoted_lead_time<\/td><td class='mono'>{&quot;weeks_min&quot;: 38, &quot;weeks_max&quot;: 44, &quot;basis&quot;: &quot;after_approved_drawings&quot;}<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.1 L18<\/td><\/tr><tr><td class='mono'>forecast_p10_p50_p90_weeks<\/td><td class='mono'>[43.1, 48.6, 62.8]<\/td><td><span class='orig-pill orig-forecast'>FORECAST<\/span><\/td><td class='mono muted'><\/td><\/tr><\/tbody><\/table>\n<\/div>\n  <\/div>\n<\/div>", "chiller_1_borealis_thermal__startup_commissioning": "\n<div class=\"detail-card\">\n  <div class=\"detail-header\">\n    <div>\n      <strong>Borealis Thermal Systems Inc.<\/strong> <span class=\"muted\">(chiller_1_borealis_thermal)<\/span> &mdash; <strong>Startup &amp; Commissioning<\/strong>\n      <span class=\"status-pill status-present\">PRESENT<\/span>\n      <span class=\"mono muted\">Confidence 95%<\/span>\n       \n    <\/div>\n    <button type=\"button\" class=\"close-btn\" onclick=\"closeDetail()\">Close<\/button>\n  <\/div>\n  <p class=\"detail-note\">Factory startup and commissioning are included in the lump sum. No daily rate is stated.<\/p>\n  <div class=\"detail-grid\">\n    <div class=\"detail-col\">\n      <div class=\"detail-subhead\">Verified Document Evidence<\/div>\n      <div class=\"quote-box\">\n  <div class=\"quote-meta\"><span>chiller_1_borealis_thermal.pdf · Page 1, Line 12<\/span><span class=\"mono\">exact match (100%)<\/span><\/div>\n  <blockquote>COM-01 Factory Startup, Refrigerant Trim &amp; Commissioning Package (Included) 1 Lot $105,000<\/blockquote>\n<\/div><div class=\"quote-box\">\n  <div class=\"quote-meta\"><span>chiller_1_borealis_thermal.pdf · Page 2, Line 19<\/span><span class=\"mono\">exact match (100%)<\/span><\/div>\n  <blockquote>Startup &amp; Commissioning Included in lump-sum price (factory technicians for pre-start inspection, initial run, and controls\nhandoff).<\/blockquote>\n<\/div>\n      <div class=\"detail-subhead\" style=\"margin-top:12px;\">Verified Parameters<\/div>\n      <table class='mini-table'><thead><tr><th>Parameter<\/th><th>Verified Value<\/th><\/tr><\/thead><tbody><tr><td class='mono'>included<\/td><td class='mono'>True<\/td><\/tr><\/tbody><\/table>\n      \n    <\/div>\n    \n<div class=\"detail-col\">\n  <div class=\"detail-subhead\">Exposure Pricing <span class='mono num'>P10 $0 &nbsp;|&nbsp; <strong>P50 $0<\/strong> &nbsp;|&nbsp; P90 $0<\/span><\/div>\n  <div class=\"formula-box mono\">Startup/commissioning included or silent — $0 adder.<\/div>\n  <p class=\"detail-note\">Startup and commissioning included.<\/p>\n  <p class='muted'>No pricing inputs.<\/p>\n<\/div>\n  <\/div>\n<\/div>", "chiller_3_alpenglow_hvac__startup_commissioning": "\n<div class=\"detail-card\">\n  <div class=\"detail-header\">\n    <div>\n      <strong>Alpenglow Mechanical &amp; HVAC Corp.<\/strong> <span class=\"muted\">(chiller_3_alpenglow_hvac)<\/span> &mdash; <strong>Startup &amp; Commissioning<\/strong>\n      <span class=\"status-pill status-present\">PRESENT<\/span>\n      <span class=\"mono muted\">Confidence 95%<\/span>\n       \n    <\/div>\n    <button type=\"button\" class=\"close-btn\" onclick=\"closeDetail()\">Close<\/button>\n  <\/div>\n  <p class=\"detail-note\">The bid includes on-site startup, commissioning, owner training, and the final refrigerant trim charge during commissioning. No daily rate is stated.<\/p>\n  <div class=\"detail-grid\">\n    <div class=\"detail-col\">\n      <div class=\"detail-subhead\">Verified Document Evidence<\/div>\n      <div class=\"quote-box\">\n  <div class=\"quote-meta\"><span>chiller_3_alpenglow_hvac.pdf · Page 1, Line 11<\/span><span class=\"mono\">exact match (100%)<\/span><\/div>\n  <blockquote>Field On-Site Startup, Commissioning &amp; Owner Training (Included) $92,000<\/blockquote>\n<\/div><div class=\"quote-box\">\n  <div class=\"quote-meta\"><span>chiller_3_alpenglow_hvac.pdf · Page 1, Line 14<\/span><span class=\"mono\">exact match (100%)<\/span><\/div>\n  <blockquote>Factory startup and commissioning\nare included in the bid price.<\/blockquote>\n<\/div><div class=\"quote-box\">\n  <div class=\"quote-meta\"><span>chiller_3_alpenglow_hvac.pdf · Page 3, Line 8<\/span><span class=\"mono\">exact match (100%)<\/span><\/div>\n  <blockquote>Addendum Note A: Refrigerant R-1234ze factory holding charge is included; final trim charge is performed during included commissioning.<\/blockquote>\n<\/div>\n      <div class=\"detail-subhead\" style=\"margin-top:12px;\">Verified Parameters<\/div>\n      <table class='mini-table'><thead><tr><th>Parameter<\/th><th>Verified Value<\/th><\/tr><\/thead><tbody><tr><td class='mono'>included<\/td><td class='mono'>True<\/td><\/tr><\/tbody><\/table>\n      \n    <\/div>\n    \n<div class=\"detail-col\">\n  <div class=\"detail-subhead\">Exposure Pricing <span class='mono num'>P10 $0 &nbsp;|&nbsp; <strong>P50 $0<\/strong> &nbsp;|&nbsp; P90 $0<\/span><\/div>\n  <div class=\"formula-box mono\">Startup/commissioning included or silent — $0 adder.<\/div>\n  <p class=\"detail-note\">Startup and commissioning included.<\/p>\n  <p class='muted'>No pricing inputs.<\/p>\n<\/div>\n  <\/div>\n<\/div>", "chiller_2_veridian_cooling__startup_commissioning": "\n<div class=\"detail-card\">\n  <div class=\"detail-header\">\n    <div>\n      <strong>Veridian Industrial Cooling Ltd.<\/strong> <span class=\"muted\">(chiller_2_veridian_cooling)<\/span> &mdash; <strong>Startup &amp; Commissioning<\/strong>\n      <span class=\"status-pill status-present\">PRESENT<\/span>\n      <span class=\"mono muted\">Confidence 95%<\/span>\n       \n    <\/div>\n    <button type=\"button\" class=\"close-btn\" onclick=\"closeDetail()\">Close<\/button>\n  <\/div>\n  <p class=\"detail-note\">A factory commissioning technician is available separately on a time-and-materials basis. Travel expenses are additional.<\/p>\n  <div class=\"detail-grid\">\n    <div class=\"detail-col\">\n      <div class=\"detail-subhead\">Verified Document Evidence<\/div>\n      <div class=\"quote-box\">\n  <div class=\"quote-meta\"><span>chiller_2_veridian_cooling.pdf · Page 1, Line 20<\/span><span class=\"mono\">exact match (100%)<\/span><\/div>\n  <blockquote>Startup Note: On-site startup and commissioning are excluded from the $2,145,000 price. We can provide a factory\ncommissioning technician on a T&amp;M; basis at $3,200 per day plus travel expenses.<\/blockquote>\n<\/div><div class=\"quote-box\">\n  <div class=\"quote-meta\"><span>chiller_2_veridian_cooling.pdf · Page 2, Line 22<\/span><span class=\"mono\">exact match (100%)<\/span><\/div>\n  <blockquote>Site startup, commissioning, and refrigerant field charging are excluded.<\/blockquote>\n<\/div>\n      <div class=\"detail-subhead\" style=\"margin-top:12px;\">Verified Parameters<\/div>\n      <table class='mini-table'><thead><tr><th>Parameter<\/th><th>Verified Value<\/th><\/tr><\/thead><tbody><tr><td class='mono'>included<\/td><td class='mono'>False<\/td><\/tr><tr><td class='mono'>rate_per_day<\/td><td class='mono'>3200<\/td><\/tr><\/tbody><\/table>\n      \n    <\/div>\n    \n<div class=\"detail-col\">\n  <div class=\"detail-subhead\">Exposure Pricing <span class='mono num'>P10 $17,466 &nbsp;|&nbsp; <strong>P50 $23,936<\/strong> &nbsp;|&nbsp; P90 $30,318<\/span><\/div>\n  <div class=\"formula-box mono\">U[5, 10] commissioning days × $3,200/day<\/div>\n  <p class=\"detail-note\">Startup/commissioning excluded; priced at $3,200/day for 5–10 days.<\/p>\n  <table class='mini-table'><thead><tr><th>Input<\/th><th>Value<\/th><th>Origin<\/th><th>Citation<\/th><\/tr><\/thead><tbody><tr><td class='mono'>startup_commissioning_included<\/td><td class='mono'>False<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.1 L20<\/td><\/tr><tr><td class='mono'>rate_per_day<\/td><td class='mono'>3200.0<\/td><td><span class='orig-pill orig-doc'>FROM DOCUMENT<\/span><\/td><td class='mono muted'>p.1 L20<\/td><\/tr><tr><td class='mono'>commissioning_days<\/td><td class='mono'>[5.0, 10.0]<\/td><td><span class='orig-pill orig-assump'>ASSUMPTION<\/span><\/td><td class='mono muted'><\/td><\/tr><\/tbody><\/table>\n<\/div>\n  <\/div>\n<\/div>"};
+let activeCell = null;
+let activeRowType = null;
+
+function closeDetail() {
+  if (activeRowType) {
+    const r = document.getElementById('detail-row-' + activeRowType);
+    if (r) r.style.display = 'none';
+  }
+  if (activeCell) {
+    activeCell.classList.remove('active-cell');
+  }
+  activeCell = null;
+  activeRowType = null;
+}
+
+function openDetail(cellEl) {
+  const key = cellEl.getAttribute('data-detail-key');
+  const rowType = cellEl.getAttribute('data-row-type');
+  if (activeCell === cellEl) {
+    closeDetail();
+    return;
+  }
+  closeDetail();
+  const slot = document.getElementById('detail-slot-' + rowType);
+  const row = document.getElementById('detail-row-' + rowType);
+  if (slot && row && CELL_DETAILS[key]) {
+    slot.innerHTML = CELL_DETAILS[key];
+    row.style.display = 'table-row';
+    cellEl.classList.add('active-cell');
+    activeCell = cellEl;
+    activeRowType = rowType;
+  }
+}
+
+function copyClar(elId, btn) {
+  const el = document.getElementById(elId);
+  if (!el || !navigator.clipboard) return;
+  navigator.clipboard.writeText(el.innerText).then(() => {
+    const orig = btn.innerText;
+    btn.innerText = 'Copied';
+    setTimeout(() => { btn.innerText = orig; }, 1500);
+  });
+}
+</script>
+</body>
+</html>
