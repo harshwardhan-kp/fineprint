@@ -18,7 +18,7 @@ assumption."
 `python -m fineprint review data/switchgear_480v --out out/switchgear_480v`
 (live, about 25 s; or add `--offline` to replay instantly)
 "Five specialists in a chain: extract the terms, forecast lead time, price the exposure, level the bids, write
-the report. Four quotes, read in parallel, 25 seconds, nine cents."
+the report. Four quotes, every call in parallel, 25 seconds, eighteen cents."
 
 **1:20 – 2:20 · The verdict** (`open out/switchgear_480v/report.html`)
 "Ironclad is the cheapest on paper, $1.642 million, $38k under Kestrel. Once its terms are priced, it ranks
@@ -27,7 +27,7 @@ is the paper price, the bar is the P10–P90 risk-adjusted cost.
 "Recommendation: award Kestrel. Its worst case, $1.73 million at P90, is still below the runner-up's median.
 That's why it says AWARD and not HOLD."
 
-**2:20 – 3:30 · Trust: click into cells**
+**2:20 – 3:15 · Trust: click into cells**
 - Click **Ironclad × Escalation**: "Three verbatim quotes, page 3, lines 11 to 13, exact match. 45% of the price
   indexed to copper and steel until shipment, no cap. The formula is right here. Inputs from the document are
   marked document, with the page; volatility is marked assumption."
@@ -37,6 +37,11 @@ That's why it says AWARD and not HOLD."
 - Click **Solstice × Liquidated Damages**: "Silent. Silence is a finding: it's not priced, because we never
   invent a number. It's flagged, and it becomes a clarification question." Scroll to the clarification drafts.
 
+**3:15 – 3:35 · Scope leveling** (scroll to "Scope leveling")
+"The same bids, lined up on one common scope: 21 categories. Ironclad excludes NETA testing, spare parts and
+seismic anchor kits; others include them. A gap is priced only when another bid itemizes that item. None did here,
+so instead of guessing, Fine Print drafted the questions to send." Click one excluded cell to show its quote.
+
 **3:30 – 4:00 · The specialists feed each other** (lead-time panel)
 "Ironclad quoted 44 to 50 weeks after approved drawings. Our forecast is 51 to 70 weeks, P10 to P90, with 88%
 coverage on held-out order history. That ship date sets how long escalation runs and how late the gear lands,
@@ -44,7 +49,7 @@ so it drives the escalation and LD dollars."
 
 **4:00 – 4:30 · Amber calls it over MCP, and the proof**
 `python scripts/mcp_demo_client.py --package data/switchgear_480v --out out/mcp_demo --offline`
-"Six MCP tools; Amber can call any specialist alone or the whole chain."
+"Eight MCP tools; Amber can call any specialist alone or the whole chain."
 Open `docs/EVAL.md`: "On a held-out chiller package, written separately in different wording: 100% of terms
 classified correctly, every cited quote found again in the PDF, and zero invented sources."
 
