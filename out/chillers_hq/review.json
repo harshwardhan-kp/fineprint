@@ -1,0 +1,3281 @@
+{
+  "package_id": "CHLR-HQ-01",
+  "context": {
+    "package_id": "CHLR-HQ-01",
+    "project": "Northgate Campus Central Plant (synthetic headquarters)",
+    "equipment_class": "chiller",
+    "currency": "USD",
+    "quote_date": "2026-11-10",
+    "expected_award_date": "2026-12-15",
+    "award_date_latest": "2027-01-25",
+    "need_on_site_date": "2027-09-15",
+    "energization_date": "2027-12-01",
+    "delay_cost_per_week": 65000,
+    "assumptions": {
+      "commodity_share": {
+        "copper": 0.14,
+        "steel": 0.18
+      },
+      "commodity_annual_vol": {
+        "copper": 0.24,
+        "steel": 0.18
+      },
+      "commodity_annual_drift": {
+        "copper": 0.04,
+        "steel": 0.02
+      },
+      "requote_uplift_pct": [
+        0.02,
+        0.06
+      ],
+      "freight_pct_if_excluded": [
+        0.015,
+        0.035
+      ],
+      "cost_of_capital_annual": 0.09,
+      "warranty_value_pct_per_year": 0.015,
+      "cancel_probability": 0.03,
+      "tariff_change_probability": 0.25,
+      "tariff_change_pct": [
+        0.05,
+        0.15
+      ],
+      "imported_share": 0.35,
+      "site_not_ready_probability": 0.3,
+      "site_not_ready_months": [
+        1,
+        4
+      ],
+      "change_order_hours_expected": [
+        100,
+        320
+      ]
+    }
+  },
+  "bids": [
+    {
+      "bid_id": "chiller_1_borealis_thermal",
+      "vendor": "Borealis Thermal Systems Inc.",
+      "doc_id": "chiller_1_borealis_thermal.pdf",
+      "clauses": [
+        {
+          "clause_id": "chiller_1_borealis_thermal:base_price",
+          "bid_id": "chiller_1_borealis_thermal",
+          "type": "base_price",
+          "status": "present",
+          "params": {
+            "total": 2210000,
+            "currency": "USD"
+          },
+          "sources": [
+            {
+              "doc_id": "chiller_1_borealis_thermal.pdf",
+              "page": 1,
+              "line": 13,
+              "quote": "SUM Total Lump-Sum Proposal Price (USD) $2,210,000",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "chiller_1_borealis_thermal.pdf",
+              "page": 1,
+              "line": 14,
+              "quote": "Total Contract Price: USD $2,210,000 (Two Million Two Hundred Ten Thousand US Dollars), inclusive of freight to site and\nfactory-authorized startup and commissioning.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": true,
+          "note": "The quoted lump sum includes freight to site and factory-authorized startup and commissioning.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "chiller_1_borealis_thermal:price_validity",
+          "bid_id": "chiller_1_borealis_thermal",
+          "type": "price_validity",
+          "status": "present",
+          "params": {
+            "days": 90,
+            "expiry_date": "2027-02-08"
+          },
+          "sources": [
+            {
+              "doc_id": "chiller_1_borealis_thermal.pdf",
+              "page": 2,
+              "line": 6,
+              "quote": "Proposal Validity Firm for ninety (90) calendar days from November 10, 2026 (through February 8, 2027).",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": true,
+          "note": "The proposal is valid through the stated expiry date; the separate metals escalation clause applies through delivery.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "chiller_1_borealis_thermal:escalation",
+          "bid_id": "chiller_1_borealis_thermal",
+          "type": "escalation",
+          "status": "present",
+          "params": {
+            "index": "CRU Steel & Copper index",
+            "share_pct": 20.0,
+            "cap_pct": 2.5,
+            "until": "delivery",
+            "trigger_pct": 4.0
+          },
+          "sources": [
+            {
+              "doc_id": "chiller_1_borealis_thermal.pdf",
+              "page": 2,
+              "line": 12,
+              "quote": "Metals Escalation Applies to 20% of base price tied to CRU Steel & Copper index through delivery; 4% trigger\ndeadband; hard cap of 2.5%.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": true,
+          "note": "The adjustment applies to the stated share of the base price, subject to a trigger deadband and a hard cap.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "chiller_1_borealis_thermal:tariff_passthrough",
+          "bid_id": "chiller_1_borealis_thermal",
+          "type": "tariff_passthrough",
+          "status": "present",
+          "params": {
+            "applies": false,
+            "note": "Borealis absorbs all customs duties and tariffs."
+          },
+          "sources": [
+            {
+              "doc_id": "chiller_1_borealis_thermal.pdf",
+              "page": 2,
+              "line": 14,
+              "quote": "Import Tariffs All customs duties and tariffs are absorbed by Borealis; no tariff pass-through applies.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": false,
+          "note": "No tariff pass-through applies.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "chiller_1_borealis_thermal:payment_terms",
+          "bid_id": "chiller_1_borealis_thermal",
+          "type": "payment_terms",
+          "status": "present",
+          "params": {
+            "deposit_pct": 10.0,
+            "milestones": [
+              "10% deposit with PO",
+              "80% upon delivery to jobsite",
+              "10% retention net 45 days after commissioning"
+            ],
+            "net_days": 45
+          },
+          "sources": [
+            {
+              "doc_id": "chiller_1_borealis_thermal.pdf",
+              "page": 2,
+              "line": 10,
+              "quote": "Payment Milestones 10% deposit with PO; 80% upon delivery to jobsite; 10% retention net forty-five (45) days after\ncommissioning.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": false,
+          "note": "The net payment period applies to retention and runs from commissioning.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "chiller_1_borealis_thermal:liquidated_damages",
+          "bid_id": "chiller_1_borealis_thermal",
+          "type": "liquidated_damages",
+          "status": "present",
+          "params": {
+            "rate_per_week_pct": 0.5,
+            "cap_pct": 10.0,
+            "excluded": false
+          },
+          "sources": [
+            {
+              "doc_id": "chiller_1_borealis_thermal.pdf",
+              "page": 2,
+              "line": 15,
+              "quote": "Schedule Liquidated Damages 0.5% of delayed equipment value per full week of unexcused delay, capped at 10% of total contract\nvalue.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": true,
+          "note": "The weekly rate is based on delayed equipment value; the cap is based on total contract value. Only full weeks of unexcused delay count.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "chiller_1_borealis_thermal:warranty",
+          "bid_id": "chiller_1_borealis_thermal",
+          "type": "warranty",
+          "status": "present",
+          "params": {
+            "months": 24,
+            "starts": "substantial_completion"
+          },
+          "sources": [
+            {
+              "doc_id": "chiller_1_borealis_thermal.pdf",
+              "page": 2,
+              "line": 17,
+              "quote": "Warranty Coverage Twenty-four (24) months parts and labor commencing upon substantial completion of the central\nplant.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": false,
+          "note": "Covers parts and labor from substantial completion of the central plant. No alternate shipment-based period is stated.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "chiller_1_borealis_thermal:delivery_terms",
+          "bid_id": "chiller_1_borealis_thermal",
+          "type": "delivery_terms",
+          "status": "present",
+          "params": {
+            "incoterm_or_fob": "DDP",
+            "freight_included": true
+          },
+          "sources": [
+            {
+              "doc_id": "chiller_1_borealis_thermal.pdf",
+              "page": 2,
+              "line": 8,
+              "quote": "Delivery / Incoterm DDP (Delivered Duty Paid) Northgate Campus jobsite; heavy-haul freight and transit insurance\nincluded.",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "chiller_1_borealis_thermal.pdf",
+              "page": 3,
+              "line": 6,
+              "quote": "Rigging from flatbed onto central plant housekeeping pads and chilled/condenser water piping are by Buyer.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": false,
+          "note": "Delivery is to the jobsite with heavy-haul freight and transit insurance included. Offloading and rigging onto pads are the buyer's responsibility.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "chiller_1_borealis_thermal:storage",
+          "bid_id": "chiller_1_borealis_thermal",
+          "type": "storage",
+          "status": "present",
+          "params": {
+            "free_days": 45,
+            "fee_per_month": 2200
+          },
+          "sources": [
+            {
+              "doc_id": "chiller_1_borealis_thermal.pdf",
+              "page": 3,
+              "line": 10,
+              "quote": "† Yard Storage & Holding Policy: If the central plant is not ready to accept delivery on the scheduled ship date, Borealis will store completed chillers\nin our climate-protected Milwaukee warehouse for forty-five (45) calendar days at zero cost; thereafter a storage fee of $2,200 per month shall be\ninvoiced until dispatch.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": false,
+          "note": "The policy applies when the site cannot accept delivery on the scheduled ship date. Monthly charges begin after the free period and continue until dispatch.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "chiller_1_borealis_thermal:cancellation",
+          "bid_id": "chiller_1_borealis_thermal",
+          "type": "cancellation",
+          "status": "present",
+          "params": {
+            "fee_pct": 12.0,
+            "schedule_note": "A 12% fee applies to buyer-convenience termination before shipment."
+          },
+          "sources": [
+            {
+              "doc_id": "chiller_1_borealis_thermal.pdf",
+              "page": 2,
+              "line": 21,
+              "quote": "Cancellation Terms 12% cancellation fee if terminated for Buyer convenience prior to shipment.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": false,
+          "note": "The clause does not specify the amount to which the fee percentage is applied.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "chiller_1_borealis_thermal:change_order_rates",
+          "bid_id": "chiller_1_borealis_thermal",
+          "type": "change_order_rates",
+          "status": "present",
+          "params": {
+            "labor_rate_per_hour": 165,
+            "markup_pct": 10.0
+          },
+          "sources": [
+            {
+              "doc_id": "chiller_1_borealis_thermal.pdf",
+              "page": 2,
+              "line": 22,
+              "quote": "Change Order Schedule Authorized post-release modifications billed at $165 per hour labor plus 10% material markup.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": false,
+          "note": "The rates apply to authorized post-release modifications. The markup applies to materials.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "chiller_1_borealis_thermal:lead_time",
+          "bid_id": "chiller_1_borealis_thermal",
+          "type": "lead_time",
+          "status": "present",
+          "params": {
+            "weeks_min": 26,
+            "weeks_max": 30,
+            "basis": "ARO"
+          },
+          "sources": [
+            {
+              "doc_id": "chiller_1_borealis_thermal.pdf",
+              "page": 2,
+              "line": 7,
+              "quote": "Production Lead Time Twenty-six (26) to thirty (30) weeks ARO (after receipt of Purchase Order).",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": true,
+          "note": "The range is for production lead time, measured from receipt of the purchase order.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "chiller_1_borealis_thermal:startup_commissioning",
+          "bid_id": "chiller_1_borealis_thermal",
+          "type": "startup_commissioning",
+          "status": "present",
+          "params": {
+            "included": true
+          },
+          "sources": [
+            {
+              "doc_id": "chiller_1_borealis_thermal.pdf",
+              "page": 1,
+              "line": 12,
+              "quote": "COM-01 Factory Startup, Refrigerant Trim & Commissioning Package (Included) 1 Lot $105,000",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "chiller_1_borealis_thermal.pdf",
+              "page": 2,
+              "line": 19,
+              "quote": "Startup & Commissioning Included in lump-sum price (factory technicians for pre-start inspection, initial run, and controls\nhandoff).",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": false,
+          "note": "Factory startup and commissioning are included in the lump sum. No daily rate is stated.",
+          "dropped_claims": []
+        }
+      ],
+      "model": "gpt-6.2-sol",
+      "cost_usd": 0.019954,
+      "latency_s": 18.134,
+      "cached": false
+    },
+    {
+      "bid_id": "chiller_2_veridian_cooling",
+      "vendor": "Veridian Industrial Cooling Ltd.",
+      "doc_id": "chiller_2_veridian_cooling.pdf",
+      "clauses": [
+        {
+          "clause_id": "chiller_2_veridian_cooling:base_price",
+          "bid_id": "chiller_2_veridian_cooling",
+          "type": "base_price",
+          "status": "present",
+          "params": {
+            "total": 2145000,
+            "currency": "USD"
+          },
+          "sources": [
+            {
+              "doc_id": "chiller_2_veridian_cooling.pdf",
+              "page": 1,
+              "line": 13,
+              "quote": "Pricing: We have sharpened our pencil to offer a total lump-sum base price of $2,145,000 USD (Two Million One Hundred\nForty-Five Thousand US Dollars) for the three chiller units, factory run-test certificates, and standard export crating.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": true,
+          "note": "The base price covers three chillers, factory run-test certificates, and standard export crating. Escalation and tariff adjustments are addressed separately in the rider.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "chiller_2_veridian_cooling:price_validity",
+          "bid_id": "chiller_2_veridian_cooling",
+          "type": "price_validity",
+          "status": "present",
+          "params": {
+            "days": 21,
+            "expiry_date": "2026-12-01"
+          },
+          "sources": [
+            {
+              "doc_id": "chiller_2_veridian_cooling.pdf",
+              "page": 1,
+              "line": 17,
+              "quote": "this offer is valid for twenty-one (21) calendar\ndays only (through December 1, 2026).",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": true,
+          "note": "The validity period is stated in calendar days.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "chiller_2_veridian_cooling:escalation",
+          "bid_id": "chiller_2_veridian_cooling",
+          "type": "escalation",
+          "status": "present",
+          "params": {
+            "index": "LME Metals & HRC Steel indices",
+            "share_pct": 40.0,
+            "until": "shipment",
+            "trigger_pct": 0.0,
+            "cap_pct": null
+          },
+          "sources": [
+            {
+              "doc_id": "chiller_2_veridian_cooling.pdf",
+              "page": 2,
+              "line": 6,
+              "quote": "2. Metals Escalation (Uncapped): Equipment pricing is subject to uncapped escalation until shipment tied to LME Metals &\nHRC Steel indices. Escalation applies to forty percent (40%) of the base contract price with a zero percent (0%) trigger\nthreshold and no cap or ceiling.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": true,
+          "note": "Escalation is expressly uncapped. The rider does not specify the weighting of the two indices or a reference date.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "chiller_2_veridian_cooling:tariff_passthrough",
+          "bid_id": "chiller_2_veridian_cooling",
+          "type": "tariff_passthrough",
+          "status": "present",
+          "params": {
+            "applies": true,
+            "note": "New or increased US import tariffs, border adjustment taxes, or customs duties on units or sub-assemblies are passed through to the buyer at actual cost."
+          },
+          "sources": [
+            {
+              "doc_id": "chiller_2_veridian_cooling.pdf",
+              "page": 2,
+              "line": 9,
+              "quote": "3. Tariffs & Cross-Border Duties: Any new or increased US import tariffs, border adjustment taxes, or customs duties\nlevied on units or sub-assemblies shall be passed through to Buyer at actual cost.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": false,
+          "note": "No cap is stated.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "chiller_2_veridian_cooling:payment_terms",
+          "bid_id": "chiller_2_veridian_cooling",
+          "type": "payment_terms",
+          "status": "present",
+          "params": {
+            "deposit_pct": 30.0,
+            "milestones": [
+              "30% non-refundable deposit with purchase order",
+              "60% prior to factory release",
+              "10% net 15 days from shipment"
+            ],
+            "net_days": 15
+          },
+          "sources": [
+            {
+              "doc_id": "chiller_2_veridian_cooling.pdf",
+              "page": 2,
+              "line": 4,
+              "quote": "1. Payment Terms: Thirty percent (30%) non-refundable deposit with Purchase Order; sixty percent (60%) prior to factory\nrelease; and ten percent (10%) payable net fifteen (15) days from shipment date.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": false,
+          "note": "The net payment period applies only to the final installment.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "chiller_2_veridian_cooling:liquidated_damages",
+          "bid_id": "chiller_2_veridian_cooling",
+          "type": "liquidated_damages",
+          "status": "present",
+          "params": {
+            "excluded": true
+          },
+          "sources": [
+            {
+              "doc_id": "chiller_2_veridian_cooling.pdf",
+              "page": 2,
+              "line": 11,
+              "quote": "4. Delay Liability / Liquidated Damages: Veridian expressly excludes all liquidated damages, delay penalties, and\nconsequential damages. Delivery dates are non-binding estimates.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": true,
+          "note": "The rider also excludes delay penalties and consequential damages.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "chiller_2_veridian_cooling:warranty",
+          "bid_id": "chiller_2_veridian_cooling",
+          "type": "warranty",
+          "status": "present",
+          "params": {
+            "months": 12,
+            "starts": "shipment"
+          },
+          "sources": [
+            {
+              "doc_id": "chiller_2_veridian_cooling.pdf",
+              "page": 2,
+              "line": 13,
+              "quote": "5. Equipment Warranty: Standard limited warranty is twelve (12) months from shipment (factory bill of lading date), covering\nreplacement parts EXW Factory only.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": false,
+          "note": "Coverage is limited to replacement parts supplied EXW Factory. The factory bill of lading date establishes the warranty start.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "chiller_2_veridian_cooling:delivery_terms",
+          "bid_id": "chiller_2_veridian_cooling",
+          "type": "delivery_terms",
+          "status": "present",
+          "params": {
+            "incoterm_or_fob": "EXW",
+            "freight_included": false
+          },
+          "sources": [
+            {
+              "doc_id": "chiller_2_veridian_cooling.pdf",
+              "page": 1,
+              "line": 15,
+              "quote": "note this price is EXW Factory (Monterrey plant), meaning freight, heavy-haul transport, and insurance are excluded and\narranged by Buyer.",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "chiller_2_veridian_cooling.pdf",
+              "page": 2,
+              "line": 21,
+              "quote": "Freight, rigging, cranes, customs brokerage, and transit insurance are excluded.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": false,
+          "note": "The delivery point is the Monterrey factory. The buyer arranges freight, heavy-haul transport, and insurance.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "chiller_2_veridian_cooling:storage",
+          "bid_id": "chiller_2_veridian_cooling",
+          "type": "storage",
+          "status": "present",
+          "params": {
+            "free_days": 10,
+            "fee_per_month": 7500
+          },
+          "sources": [
+            {
+              "doc_id": "chiller_2_veridian_cooling.pdf",
+              "page": 2,
+              "line": 15,
+              "quote": "6. Holding & Storage Fees: Units not picked up within ten (10) calendar days of readiness notice incur storage charges of\n$7,500 per month (prorated weekly).",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": false,
+          "note": "The pickup window starts at readiness notice. The monthly storage charge is prorated weekly.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "chiller_2_veridian_cooling:cancellation",
+          "bid_id": "chiller_2_veridian_cooling",
+          "type": "cancellation",
+          "status": "present",
+          "params": {
+            "fee_pct": 30.0,
+            "schedule_note": "The fee applies to buyer cancellation after order acknowledgement. No pre-acknowledgement fee or tiered schedule is stated."
+          },
+          "sources": [
+            {
+              "doc_id": "chiller_2_veridian_cooling.pdf",
+              "page": 2,
+              "line": 17,
+              "quote": "7. Cancellation: Cancellation by Buyer after order acknowledgement incurs a thirty percent (30%) cancellation fee.",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "chiller_2_veridian_cooling.pdf",
+              "page": 2,
+              "line": 4,
+              "quote": "Thirty percent (30%) non-refundable deposit with Purchase Order",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": false,
+          "note": "The quotation does not state whether the non-refundable deposit is credited against the cancellation fee.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "chiller_2_veridian_cooling:change_order_rates",
+          "bid_id": "chiller_2_veridian_cooling",
+          "type": "change_order_rates",
+          "status": "present",
+          "params": {
+            "labor_rate_per_hour": 235,
+            "markup_pct": 22.0
+          },
+          "sources": [
+            {
+              "doc_id": "chiller_2_veridian_cooling.pdf",
+              "page": 2,
+              "line": 18,
+              "quote": "8. Change Order Rates: Engineering or fabrication changes requested after PO are billed at $235 per hour plus a\ntwenty-two percent (22%) material markup.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": false,
+          "note": "The hourly rate applies to engineering or fabrication changes requested after the purchase order. The markup applies to materials.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "chiller_2_veridian_cooling:lead_time",
+          "bid_id": "chiller_2_veridian_cooling",
+          "type": "lead_time",
+          "status": "present",
+          "params": {
+            "weeks_min": 38,
+            "weeks_max": 44,
+            "basis": "after_approved_drawings"
+          },
+          "sources": [
+            {
+              "doc_id": "chiller_2_veridian_cooling.pdf",
+              "page": 1,
+              "line": 18,
+              "quote": "Current factory lead time is thirty-eight (38) to forty-four (44) weeks after approved\ndrawings (clock starts upon our receipt of final signed submittal approval and the initial deposit).",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "chiller_2_veridian_cooling.pdf",
+              "page": 2,
+              "line": 12,
+              "quote": "Delivery dates are non-binding estimates.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": true,
+          "note": "The factory lead-time clock starts only after receipt of both final signed submittal approval and the initial deposit. Delivery dates are not binding.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "chiller_2_veridian_cooling:startup_commissioning",
+          "bid_id": "chiller_2_veridian_cooling",
+          "type": "startup_commissioning",
+          "status": "present",
+          "params": {
+            "included": false,
+            "rate_per_day": 3200
+          },
+          "sources": [
+            {
+              "doc_id": "chiller_2_veridian_cooling.pdf",
+              "page": 1,
+              "line": 20,
+              "quote": "Startup Note: On-site startup and commissioning are excluded from the $2,145,000 price. We can provide a factory\ncommissioning technician on a T&M; basis at $3,200 per day plus travel expenses.",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "chiller_2_veridian_cooling.pdf",
+              "page": 2,
+              "line": 22,
+              "quote": "Site startup, commissioning, and refrigerant field charging are excluded.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": false,
+          "note": "A factory commissioning technician is available separately on a time-and-materials basis. Travel expenses are additional.",
+          "dropped_claims": []
+        }
+      ],
+      "model": "gpt-6.2-sol",
+      "cost_usd": 0.02123,
+      "latency_s": 19.328,
+      "cached": false
+    },
+    {
+      "bid_id": "chiller_3_alpenglow_hvac",
+      "vendor": "Alpenglow Mechanical & HVAC Corp.",
+      "doc_id": "chiller_3_alpenglow_hvac.pdf",
+      "clauses": [
+        {
+          "clause_id": "chiller_3_alpenglow_hvac:base_price",
+          "bid_id": "chiller_3_alpenglow_hvac",
+          "type": "base_price",
+          "status": "present",
+          "params": {
+            "total": 2340000,
+            "currency": "USD"
+          },
+          "sources": [
+            {
+              "doc_id": "chiller_3_alpenglow_hvac.pdf",
+              "page": 1,
+              "line": 12,
+              "quote": "TOTAL BID Total Lump-Sum Bid Price (USD) $2,340,000",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "chiller_3_alpenglow_hvac.pdf",
+              "page": 1,
+              "line": 14,
+              "quote": "lump-sum base price of $2,340,000 USD (Two Million Three Hundred Forty Thousand US Dollars).",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": true,
+          "note": "The total lump-sum bid includes the equipment, factory testing, and field services.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "chiller_3_alpenglow_hvac:price_validity",
+          "bid_id": "chiller_3_alpenglow_hvac",
+          "type": "price_validity",
+          "status": "present",
+          "params": {
+            "days": 60,
+            "expiry_date": "2027-01-09"
+          },
+          "sources": [
+            {
+              "doc_id": "chiller_3_alpenglow_hvac.pdf",
+              "page": 2,
+              "line": 4,
+              "quote": "§1. Bid Validity. This bid shall remain firm for acceptance for sixty (60) calendar days from November 10, 2026 (expiring January 9,\n2027).",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": true,
+          "note": "The acceptance window does not waive the separate commodity escalation clause.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "chiller_3_alpenglow_hvac:escalation",
+          "bid_id": "chiller_3_alpenglow_hvac",
+          "type": "escalation",
+          "status": "present",
+          "params": {
+            "index": "Steel & Copper Index",
+            "share_pct": 25.0,
+            "cap_pct": 5.0,
+            "until": "shipment",
+            "trigger_pct": 2.0
+          },
+          "sources": [
+            {
+              "doc_id": "chiller_3_alpenglow_hvac.pdf",
+              "page": 2,
+              "line": 11,
+              "quote": "§5. Commodity Escalation. Escalation indexed to the Steel & Copper Index applies to twenty-five percent (25%) of base price through\nshipment, subject to a two percent (2%) deadband trigger and a maximum cap of five percent (5%) of total contract value.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": true,
+          "note": "The indexed share is measured against the base price; the cap is measured against total contract value.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "chiller_3_alpenglow_hvac:tariff_passthrough",
+          "bid_id": "chiller_3_alpenglow_hvac",
+          "type": "tariff_passthrough",
+          "status": "present",
+          "params": {
+            "applies": true,
+            "note": "Buyer reimburses documented costs of new or increased import tariffs or duties imposed after 2026-11-10 on foreign-sourced compressors or VFD semiconductors."
+          },
+          "sources": [
+            {
+              "doc_id": "chiller_3_alpenglow_hvac.pdf",
+              "page": 2,
+              "line": 17,
+              "quote": "§8. Import Tariffs. Any newly enacted or increased import tariffs or duties on foreign-sourced compressors or VFD semiconductors\nimposed after November 10, 2026 shall be reimbursed by Buyer at documented cost.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": false,
+          "note": "The clause identifies the covered components and states no reimbursement cap.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "chiller_3_alpenglow_hvac:payment_terms",
+          "bid_id": "chiller_3_alpenglow_hvac",
+          "type": "payment_terms",
+          "status": "present",
+          "params": {
+            "deposit_pct": 20.0,
+            "milestones": [
+              "20% mobilization deposit upon purchase order",
+              "70% upon delivery to jobsite",
+              "10% net 30 days after delivery"
+            ],
+            "net_days": 30
+          },
+          "sources": [
+            {
+              "doc_id": "chiller_3_alpenglow_hvac.pdf",
+              "page": 2,
+              "line": 9,
+              "quote": "§4. Payment Terms. Twenty percent (20%) mobilization deposit upon Purchase Order; seventy percent (70%) upon delivery to jobsite;\nand ten percent (10%) net thirty (30) days after delivery.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": false,
+          "note": "The net payment period applies only to the final installment.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "chiller_3_alpenglow_hvac:liquidated_damages",
+          "bid_id": "chiller_3_alpenglow_hvac",
+          "type": "liquidated_damages",
+          "status": "present",
+          "params": {
+            "rate_per_week_pct": 0.25,
+            "cap_pct": 5.0,
+            "excluded": false
+          },
+          "sources": [
+            {
+              "doc_id": "chiller_3_alpenglow_hvac.pdf",
+              "page": 2,
+              "line": 15,
+              "quote": "§7. Liquidated Damages. For unexcused late delivery beyond a ten (10) day grace period, Seller accepts liquidated damages at zero\npoint two five percent (0.25%) per week of delay, up to an aggregate cap of five percent (5%) of the delayed equipment price.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": true,
+          "note": "Applies to unexcused late delivery beyond a 10-day grace period. The cap is based on the delayed equipment price.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "chiller_3_alpenglow_hvac:warranty",
+          "bid_id": "chiller_3_alpenglow_hvac",
+          "type": "warranty",
+          "status": "ambiguous",
+          "params": {
+            "months": 18,
+            "starts": "substantial_completion",
+            "alt_months_from_shipment": 12
+          },
+          "sources": [
+            {
+              "doc_id": "chiller_3_alpenglow_hvac.pdf",
+              "page": 2,
+              "line": 13,
+              "quote": "§6. Equipment Warranty (See Addendum Note B). Alpenglow warrants the AG-1100W chillers against defects in material and\nworkmanship for eighteen (18) months from substantial completion of the central plant.",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "chiller_3_alpenglow_hvac.pdf",
+              "page": 3,
+              "line": 9,
+              "quote": "Addendum Note B (Warranty Commencement): Notwithstanding §6 above, under Alpenglow's corporate underwriting rules, the equipment warranty\nperiod is strictly limited to twelve (12) months commencing upon factory shipment (bill of lading date), with no extension to substantial completion.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.5,
+          "needs_human": true,
+          "critical": false,
+          "note": "The quoted provisions conflict. Addendum Note B expressly supersedes §6: the operative warranty is 12 months from factory shipment, with no extension to substantial completion.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "chiller_3_alpenglow_hvac:delivery_terms",
+          "bid_id": "chiller_3_alpenglow_hvac",
+          "type": "delivery_terms",
+          "status": "present",
+          "params": {
+            "incoterm_or_fob": "FOB Destination",
+            "freight_included": true
+          },
+          "sources": [
+            {
+              "doc_id": "chiller_3_alpenglow_hvac.pdf",
+              "page": 2,
+              "line": 7,
+              "quote": "§3. Freight & Title Transfer. Equipment is furnished FOB Destination (Northgate Campus Central Plant), with flatbed freight and\ntransit insurance included.",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "chiller_3_alpenglow_hvac.pdf",
+              "page": 3,
+              "line": 4,
+              "quote": "Crane offloading, rigging into mechanical room, and isolation pad installation are by Buyer.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": false,
+          "note": "Flatbed freight and transit insurance are included; the buyer handles offloading, rigging, and isolation pad installation.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "chiller_3_alpenglow_hvac:storage",
+          "bid_id": "chiller_3_alpenglow_hvac",
+          "type": "storage",
+          "status": "silent",
+          "params": {},
+          "sources": [],
+          "confidence": 0.8,
+          "needs_human": false,
+          "critical": false,
+          "note": "No storage terms are stated.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "chiller_3_alpenglow_hvac:cancellation",
+          "bid_id": "chiller_3_alpenglow_hvac",
+          "type": "cancellation",
+          "status": "silent",
+          "params": {},
+          "sources": [],
+          "confidence": 0.8,
+          "needs_human": false,
+          "critical": false,
+          "note": "No cancellation terms are stated.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "chiller_3_alpenglow_hvac:change_order_rates",
+          "bid_id": "chiller_3_alpenglow_hvac",
+          "type": "change_order_rates",
+          "status": "present",
+          "params": {
+            "labor_rate_per_hour": 190,
+            "markup_pct": 15.0
+          },
+          "sources": [
+            {
+              "doc_id": "chiller_3_alpenglow_hvac.pdf",
+              "page": 2,
+              "line": 19,
+              "quote": "§9. Change Order Rates. Post-award engineering or shop modifications shall be billed at $190 per hour labor plus a fifteen percent\n(15%) markup on materials.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": false,
+          "note": "The markup applies to materials for post-award engineering or shop modifications.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "chiller_3_alpenglow_hvac:lead_time",
+          "bid_id": "chiller_3_alpenglow_hvac",
+          "type": "lead_time",
+          "status": "present",
+          "params": {
+            "weeks_min": 30,
+            "weeks_max": 34,
+            "basis": "ARO"
+          },
+          "sources": [
+            {
+              "doc_id": "chiller_3_alpenglow_hvac.pdf",
+              "page": 2,
+              "line": 6,
+              "quote": "§2. Delivery Schedule. Estimated manufacturing lead time is thirty (30) to thirty-four (34) weeks ARO (after receipt of Purchase Order).",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": true,
+          "note": "This is an estimated manufacturing lead time, not a committed jobsite delivery date.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "chiller_3_alpenglow_hvac:startup_commissioning",
+          "bid_id": "chiller_3_alpenglow_hvac",
+          "type": "startup_commissioning",
+          "status": "present",
+          "params": {
+            "included": true
+          },
+          "sources": [
+            {
+              "doc_id": "chiller_3_alpenglow_hvac.pdf",
+              "page": 1,
+              "line": 11,
+              "quote": "Field On-Site Startup, Commissioning & Owner Training (Included) $92,000",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "chiller_3_alpenglow_hvac.pdf",
+              "page": 1,
+              "line": 14,
+              "quote": "Factory startup and commissioning\nare included in the bid price.",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "chiller_3_alpenglow_hvac.pdf",
+              "page": 3,
+              "line": 8,
+              "quote": "Addendum Note A: Refrigerant R-1234ze factory holding charge is included; final trim charge is performed during included commissioning.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": false,
+          "note": "The bid includes on-site startup, commissioning, owner training, and the final refrigerant trim charge during commissioning. No daily rate is stated.",
+          "dropped_claims": []
+        }
+      ],
+      "model": "gpt-6.2-sol",
+      "cost_usd": 0.021592,
+      "latency_s": 19.537,
+      "cached": false
+    }
+  ],
+  "exposures": [
+    {
+      "bid_id": "chiller_1_borealis_thermal",
+      "base_price": 2210000.0,
+      "items": [
+        {
+          "clause_id": "chiller_1_borealis_thermal:escalation",
+          "type": "escalation",
+          "usd_p10": 0.0,
+          "usd_p50": 0.0,
+          "usd_p90": 55250.0,
+          "formula": "base × share_pct (20.0%) × max(0, lognormal(drift=0.03t, vol=0.21√t) − 1 − trigger=4.0%) [min(..., base × 2.5% cap)]; t = quote→delivery",
+          "inputs": [
+            {
+              "name": "base_price",
+              "value": 2210000.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_1_borealis_thermal.pdf",
+                "page": 1,
+                "line": 13,
+                "quote": "SUM Total Lump-Sum Proposal Price (USD) $2,210,000",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "index",
+              "value": "CRU Steel & Copper index",
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_1_borealis_thermal.pdf",
+                "page": 2,
+                "line": 12,
+                "quote": "Metals Escalation Applies to 20% of base price tied to CRU Steel & Copper index through delivery; 4% trigger\ndeadband; hard cap of 2.5%.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "share_pct",
+              "value": "20%",
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_1_borealis_thermal.pdf",
+                "page": 2,
+                "line": 12,
+                "quote": "Metals Escalation Applies to 20% of base price tied to CRU Steel & Copper index through delivery; 4% trigger\ndeadband; hard cap of 2.5%.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "trigger_pct",
+              "value": "4%",
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_1_borealis_thermal.pdf",
+                "page": 2,
+                "line": 12,
+                "quote": "Metals Escalation Applies to 20% of base price tied to CRU Steel & Copper index through delivery; 4% trigger\ndeadband; hard cap of 2.5%.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "cap_pct",
+              "value": "2.5%",
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_1_borealis_thermal.pdf",
+                "page": 2,
+                "line": 12,
+                "quote": "Metals Escalation Applies to 20% of base price tied to CRU Steel & Copper index through delivery; 4% trigger\ndeadband; hard cap of 2.5%.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "until",
+              "value": "delivery",
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_1_borealis_thermal.pdf",
+                "page": 2,
+                "line": 12,
+                "quote": "Metals Escalation Applies to 20% of base price tied to CRU Steel & Copper index through delivery; 4% trigger\ndeadband; hard cap of 2.5%.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "commodity_annual_drift[copper+steel]",
+              "value": 0.0287,
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "commodity_annual_vol[copper+steel]",
+              "value": 0.2063,
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "lead_time_weeks_p10_p50_p90",
+              "value": [
+                26.7,
+                29.1,
+                37.4
+              ],
+              "origin": "forecast",
+              "source": null
+            }
+          ],
+          "unpriced": false,
+          "note": "Escalation capped at 2.5% of base."
+        },
+        {
+          "clause_id": "chiller_1_borealis_thermal:price_validity",
+          "type": "price_validity",
+          "usd_p10": 0.0,
+          "usd_p50": 0.0,
+          "usd_p90": 0.0,
+          "formula": "I(award_date ~ U[2026-12-15, 2027-01-25] > expiry 2027-02-08) × base × U[2.0%, 6.0%] (P_expired=0%)",
+          "inputs": [
+            {
+              "name": "base_price",
+              "value": 2210000.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_1_borealis_thermal.pdf",
+                "page": 1,
+                "line": 13,
+                "quote": "SUM Total Lump-Sum Proposal Price (USD) $2,210,000",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "quote_date",
+              "value": "2026-11-10",
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "expected_award_date",
+              "value": "2026-12-15",
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "award_date_latest",
+              "value": "2027-01-25",
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "expiry_date",
+              "value": "2027-02-08",
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_1_borealis_thermal.pdf",
+                "page": 2,
+                "line": 6,
+                "quote": "Proposal Validity Firm for ninety (90) calendar days from November 10, 2026 (through February 8, 2027).",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "requote_uplift_pct",
+              "value": [
+                0.02,
+                0.06
+              ],
+              "origin": "assumption",
+              "source": null
+            }
+          ],
+          "unpriced": false,
+          "note": "Quote expires 2027-02-08; 0% chance award occurs after expiry."
+        },
+        {
+          "clause_id": "chiller_1_borealis_thermal:liquidated_damages",
+          "type": "liquidated_damages",
+          "usd_p10": 0.0,
+          "usd_p50": 0.0,
+          "usd_p90": 0.0,
+          "formula": "max(0, recovery_ref − recovery_actual) where slip = max(0, ship + 2w transit − need_on_site), reference = 0.5%/wk capped at 10%, actual = 0.50%/wk cap 10.0%; isolates exposure from weak LD terms",
+          "inputs": [
+            {
+              "name": "base_price",
+              "value": 2210000.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_1_borealis_thermal.pdf",
+                "page": 1,
+                "line": 13,
+                "quote": "SUM Total Lump-Sum Proposal Price (USD) $2,210,000",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "need_on_site_date",
+              "value": "2027-09-15",
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "delay_cost_per_week",
+              "value": 65000.0,
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "transit_weeks",
+              "value": 2.0,
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "reference_ld_term",
+              "value": "0.5%/wk capped at 10%",
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "lead_time_weeks_p10_p50_p90",
+              "value": [
+                26.7,
+                29.1,
+                37.4
+              ],
+              "origin": "forecast",
+              "source": null
+            },
+            {
+              "name": "rate_per_week_pct",
+              "value": "0.5%",
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_1_borealis_thermal.pdf",
+                "page": 2,
+                "line": 15,
+                "quote": "Schedule Liquidated Damages 0.5% of delayed equipment value per full week of unexcused delay, capped at 10% of total contract\nvalue.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "cap_pct",
+              "value": "10%",
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_1_borealis_thermal.pdf",
+                "page": 2,
+                "line": 15,
+                "quote": "Schedule Liquidated Damages 0.5% of delayed equipment value per full week of unexcused delay, capped at 10% of total contract\nvalue.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            }
+          ],
+          "unpriced": false,
+          "note": "LD shortfall vs 0.5%/wk (10% cap) reference."
+        },
+        {
+          "clause_id": "chiller_1_borealis_thermal:warranty",
+          "type": "warranty",
+          "usd_p10": 0.0,
+          "usd_p50": 0.0,
+          "usd_p90": 0.0,
+          "formula": "base × warranty_value_pct_per_year (1.50%/yr) × months_lost_before_energization / 12",
+          "inputs": [
+            {
+              "name": "base_price",
+              "value": 2210000.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_1_borealis_thermal.pdf",
+                "page": 1,
+                "line": 13,
+                "quote": "SUM Total Lump-Sum Proposal Price (USD) $2,210,000",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "warranty_starts",
+              "value": "substantial_completion",
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_1_borealis_thermal.pdf",
+                "page": 2,
+                "line": 17,
+                "quote": "Warranty Coverage Twenty-four (24) months parts and labor commencing upon substantial completion of the central\nplant.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "energization_date",
+              "value": "2027-12-01",
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "warranty_value_pct_per_year",
+              "value": 0.015,
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "warranty_months",
+              "value": 24,
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_1_borealis_thermal.pdf",
+                "page": 2,
+                "line": 17,
+                "quote": "Warranty Coverage Twenty-four (24) months parts and labor commencing upon substantial completion of the central\nplant.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "lead_time_weeks_p10_p50_p90",
+              "value": [
+                26.7,
+                29.1,
+                37.4
+              ],
+              "origin": "forecast",
+              "source": null
+            }
+          ],
+          "unpriced": false,
+          "note": "Warranty aligns with energization; no pre-energization coverage erosion."
+        },
+        {
+          "clause_id": "chiller_1_borealis_thermal:delivery_terms",
+          "type": "delivery_terms",
+          "usd_p10": 0.0,
+          "usd_p50": 0.0,
+          "usd_p90": 0.0,
+          "formula": "Freight included or delivery terms silent — $0 freight adder.",
+          "inputs": [
+            {
+              "name": "delivery_terms",
+              "value": {
+                "incoterm_or_fob": "DDP",
+                "freight_included": true
+              },
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_1_borealis_thermal.pdf",
+                "page": 2,
+                "line": 8,
+                "quote": "Delivery / Incoterm DDP (Delivered Duty Paid) Northgate Campus jobsite; heavy-haul freight and transit insurance\nincluded.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            }
+          ],
+          "unpriced": false,
+          "note": "Freight included in base price."
+        },
+        {
+          "clause_id": "chiller_1_borealis_thermal:storage",
+          "type": "storage",
+          "usd_p10": 0.0,
+          "usd_p50": 0.0,
+          "usd_p90": 3488.91,
+          "formula": "Bernoulli(p=0.30) × max(0, U[1, 4] mo − 45d/30) × $2,200/mo",
+          "inputs": [
+            {
+              "name": "site_not_ready_probability",
+              "value": 0.3,
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "site_not_ready_months",
+              "value": [
+                1.0,
+                4.0
+              ],
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "free_days",
+              "value": 45,
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_1_borealis_thermal.pdf",
+                "page": 3,
+                "line": 10,
+                "quote": "† Yard Storage & Holding Policy: If the central plant is not ready to accept delivery on the scheduled ship date, Borealis will store completed chillers\nin our climate-protected Milwaukee warehouse for forty-five (45) calendar days at zero cost; thereafter a storage fee of $2,200 per month shall be\ninvoiced until dispatch.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "fee_per_month",
+              "value": 2200.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_1_borealis_thermal.pdf",
+                "page": 3,
+                "line": 10,
+                "quote": "† Yard Storage & Holding Policy: If the central plant is not ready to accept delivery on the scheduled ship date, Borealis will store completed chillers\nin our climate-protected Milwaukee warehouse for forty-five (45) calendar days at zero cost; thereafter a storage fee of $2,200 per month shall be\ninvoiced until dispatch.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            }
+          ],
+          "unpriced": false,
+          "note": "Storage fees apply after 45 free days if site is not ready."
+        },
+        {
+          "clause_id": "chiller_1_borealis_thermal:payment_terms",
+          "type": "payment_terms",
+          "usd_p10": 10796.66,
+          "usd_p50": 11734.87,
+          "usd_p90": 13115.71,
+          "formula": "deposit_pct (10%) × base × cost_of_capital (9.0%/yr) × (months_award_to_ship / 12)",
+          "inputs": [
+            {
+              "name": "base_price",
+              "value": 2210000.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_1_borealis_thermal.pdf",
+                "page": 1,
+                "line": 13,
+                "quote": "SUM Total Lump-Sum Proposal Price (USD) $2,210,000",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "deposit_pct",
+              "value": "10%",
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_1_borealis_thermal.pdf",
+                "page": 2,
+                "line": 10,
+                "quote": "Payment Milestones 10% deposit with PO; 80% upon delivery to jobsite; 10% retention net forty-five (45) days after\ncommissioning.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "cost_of_capital_annual",
+              "value": 0.09,
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "lead_time_weeks_p10_p50_p90",
+              "value": [
+                26.7,
+                29.1,
+                37.4
+              ],
+              "origin": "forecast",
+              "source": null
+            }
+          ],
+          "unpriced": false,
+          "note": "Financing cost of 10% upfront deposit held until shipment."
+        },
+        {
+          "clause_id": "chiller_1_borealis_thermal:cancellation",
+          "type": "cancellation",
+          "usd_p10": 7956.0,
+          "usd_p50": 7956.0,
+          "usd_p90": 7956.0,
+          "formula": "cancel_probability (3.0%) × fee_pct (12%) × base (expected cost)",
+          "inputs": [
+            {
+              "name": "base_price",
+              "value": 2210000.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_1_borealis_thermal.pdf",
+                "page": 1,
+                "line": 13,
+                "quote": "SUM Total Lump-Sum Proposal Price (USD) $2,210,000",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "fee_pct",
+              "value": "12%",
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_1_borealis_thermal.pdf",
+                "page": 2,
+                "line": 21,
+                "quote": "Cancellation Terms 12% cancellation fee if terminated for Buyer convenience prior to shipment.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "cancel_probability",
+              "value": 0.03,
+              "origin": "assumption",
+              "source": null
+            }
+          ],
+          "unpriced": false,
+          "note": "Expected cancellation fee exposure at 3.0% cancellation probability."
+        },
+        {
+          "clause_id": "chiller_1_borealis_thermal:change_order_rates",
+          "type": "change_order_rates",
+          "usd_p10": 0.0,
+          "usd_p50": 0.0,
+          "usd_p90": 0.0,
+          "formula": "U[100, 320] hrs × max(0, $165/hr − peer median $190/hr)",
+          "inputs": [
+            {
+              "name": "labor_rate_per_hour",
+              "value": 165.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_1_borealis_thermal.pdf",
+                "page": 2,
+                "line": 22,
+                "quote": "Change Order Schedule Authorized post-release modifications billed at $165 per hour labor plus 10% material markup.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "change_order_hours_expected",
+              "value": [
+                100.0,
+                320.0
+              ],
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "peer_median_labor_rate",
+              "value": 190.0,
+              "origin": "document",
+              "source": null
+            }
+          ],
+          "unpriced": false,
+          "note": "Labor rate ($165/hr) is at or below peer median ($190/hr)."
+        },
+        {
+          "clause_id": "chiller_1_borealis_thermal:tariff_passthrough",
+          "type": "tariff_passthrough",
+          "usd_p10": 0.0,
+          "usd_p50": 0.0,
+          "usd_p90": 0.0,
+          "formula": "No tariff passthrough clause — $0 tariff exposure.",
+          "inputs": [],
+          "unpriced": false,
+          "note": "Tariffs included or clause silent."
+        },
+        {
+          "clause_id": "chiller_1_borealis_thermal:startup_commissioning",
+          "type": "startup_commissioning",
+          "usd_p10": 0.0,
+          "usd_p50": 0.0,
+          "usd_p90": 0.0,
+          "formula": "Startup/commissioning included or silent — $0 adder.",
+          "inputs": [],
+          "unpriced": false,
+          "note": "Startup and commissioning included."
+        },
+        {
+          "clause_id": "chiller_1_borealis_thermal:lead_time",
+          "type": "lead_time",
+          "usd_p10": 0.0,
+          "usd_p50": 0.0,
+          "usd_p90": 0.0,
+          "formula": "Schedule risk priced indirectly via escalation, liquidated_damages, warranty, and payment_terms.",
+          "inputs": [
+            {
+              "name": "quoted_lead_time",
+              "value": {
+                "weeks_min": 26,
+                "weeks_max": 30,
+                "basis": "ARO"
+              },
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_1_borealis_thermal.pdf",
+                "page": 2,
+                "line": 7,
+                "quote": "Production Lead Time Twenty-six (26) to thirty (30) weeks ARO (after receipt of Purchase Order).",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "forecast_p10_p50_p90_weeks",
+              "value": [
+                26.7,
+                29.1,
+                37.4
+              ],
+              "origin": "forecast",
+              "source": null
+            }
+          ],
+          "unpriced": false,
+          "note": "Forecast lead time: 26.7–37.4 wks (P50 29.1 wks)."
+        }
+      ],
+      "total_p10": 19097.78,
+      "total_p50": 23129.77,
+      "total_p90": 75677.93,
+      "adjusted_p10": 2229097.78,
+      "adjusted_p50": 2233129.77,
+      "adjusted_p90": 2285677.93,
+      "lead_time": {
+        "equipment_class": "chiller",
+        "quoted_weeks": [
+          26,
+          30
+        ],
+        "p10_weeks": 26.7,
+        "p50_weeks": 29.1,
+        "p90_weeks": 37.4,
+        "ship_date_p10": "2027-06-20",
+        "ship_date_p50": "2027-07-07",
+        "ship_date_p90": "2027-09-03",
+        "method": "split_conformal_ratio",
+        "coverage_heldout": 0.76,
+        "n_history": 84,
+        "drivers": [
+          "Historical chiller median slip: 1.12x quoted (+12%) across 84 orders.",
+          "Vendor-tier median actual/quoted ratios: tier1: 1.13x, tier2: 1.11x, tier3: 1.31x.",
+          "Split-conformal calibration: fit on older 59 orders, calibrated on newer 25 orders (held-out P10–P90 empirical coverage: 76%)."
+        ],
+        "sources": [
+          "lead_time_history.csv (84 historical chiller orders)"
+        ]
+      },
+      "unpriced_risks": []
+    },
+    {
+      "bid_id": "chiller_2_veridian_cooling",
+      "base_price": 2145000.0,
+      "items": [
+        {
+          "clause_id": "chiller_2_veridian_cooling:escalation",
+          "type": "escalation",
+          "usd_p10": 0.0,
+          "usd_p50": 23813.18,
+          "usd_p90": 314166.32,
+          "formula": "base × share_pct (40.0%) × max(0, lognormal(drift=0.03t, vol=0.21√t) − 1 − trigger=0.0%) [UNCAPPED]; t = quote→shipment",
+          "inputs": [
+            {
+              "name": "base_price",
+              "value": 2145000.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_2_veridian_cooling.pdf",
+                "page": 1,
+                "line": 13,
+                "quote": "Pricing: We have sharpened our pencil to offer a total lump-sum base price of $2,145,000 USD (Two Million One Hundred\nForty-Five Thousand US Dollars) for the three chiller units, factory run-test certificates, and standard export crating.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "index",
+              "value": "LME Metals & HRC Steel indices",
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_2_veridian_cooling.pdf",
+                "page": 2,
+                "line": 6,
+                "quote": "2. Metals Escalation (Uncapped): Equipment pricing is subject to uncapped escalation until shipment tied to LME Metals &\nHRC Steel indices. Escalation applies to forty percent (40%) of the base contract price with a zero percent (0%) trigger\nthreshold and no cap or ceiling.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "share_pct",
+              "value": "40%",
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_2_veridian_cooling.pdf",
+                "page": 2,
+                "line": 6,
+                "quote": "2. Metals Escalation (Uncapped): Equipment pricing is subject to uncapped escalation until shipment tied to LME Metals &\nHRC Steel indices. Escalation applies to forty percent (40%) of the base contract price with a zero percent (0%) trigger\nthreshold and no cap or ceiling.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "trigger_pct",
+              "value": "0%",
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_2_veridian_cooling.pdf",
+                "page": 2,
+                "line": 6,
+                "quote": "2. Metals Escalation (Uncapped): Equipment pricing is subject to uncapped escalation until shipment tied to LME Metals &\nHRC Steel indices. Escalation applies to forty percent (40%) of the base contract price with a zero percent (0%) trigger\nthreshold and no cap or ceiling.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "cap_pct",
+              "value": "uncapped",
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_2_veridian_cooling.pdf",
+                "page": 2,
+                "line": 6,
+                "quote": "2. Metals Escalation (Uncapped): Equipment pricing is subject to uncapped escalation until shipment tied to LME Metals &\nHRC Steel indices. Escalation applies to forty percent (40%) of the base contract price with a zero percent (0%) trigger\nthreshold and no cap or ceiling.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "until",
+              "value": "shipment",
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_2_veridian_cooling.pdf",
+                "page": 2,
+                "line": 6,
+                "quote": "2. Metals Escalation (Uncapped): Equipment pricing is subject to uncapped escalation until shipment tied to LME Metals &\nHRC Steel indices. Escalation applies to forty percent (40%) of the base contract price with a zero percent (0%) trigger\nthreshold and no cap or ceiling.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "commodity_annual_drift[copper+steel]",
+              "value": 0.0287,
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "commodity_annual_vol[copper+steel]",
+              "value": 0.2063,
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "lead_time_weeks_p10_p50_p90",
+              "value": [
+                43.1,
+                48.6,
+                62.8
+              ],
+              "origin": "forecast",
+              "source": null
+            }
+          ],
+          "unpriced": false,
+          "note": "Uncapped escalation exposure."
+        },
+        {
+          "clause_id": "chiller_2_veridian_cooling:price_validity",
+          "type": "price_validity",
+          "usd_p10": 51131.87,
+          "usd_p50": 86557.88,
+          "usd_p90": 120030.94,
+          "formula": "I(award_date ~ U[2026-12-15, 2027-01-25] > expiry 2026-12-01) × base × U[2.0%, 6.0%] (P_expired=100%)",
+          "inputs": [
+            {
+              "name": "base_price",
+              "value": 2145000.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_2_veridian_cooling.pdf",
+                "page": 1,
+                "line": 13,
+                "quote": "Pricing: We have sharpened our pencil to offer a total lump-sum base price of $2,145,000 USD (Two Million One Hundred\nForty-Five Thousand US Dollars) for the three chiller units, factory run-test certificates, and standard export crating.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "quote_date",
+              "value": "2026-11-10",
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "expected_award_date",
+              "value": "2026-12-15",
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "award_date_latest",
+              "value": "2027-01-25",
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "expiry_date",
+              "value": "2026-12-01",
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_2_veridian_cooling.pdf",
+                "page": 1,
+                "line": 17,
+                "quote": "this offer is valid for twenty-one (21) calendar\ndays only (through December 1, 2026).",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "requote_uplift_pct",
+              "value": [
+                0.02,
+                0.06
+              ],
+              "origin": "assumption",
+              "source": null
+            }
+          ],
+          "unpriced": false,
+          "note": "Quote expires 2026-12-01; 100% chance award occurs after expiry."
+        },
+        {
+          "clause_id": "chiller_2_veridian_cooling:liquidated_damages",
+          "type": "liquidated_damages",
+          "usd_p10": 99589.29,
+          "usd_p50": 148617.86,
+          "usd_p90": 214500.0,
+          "formula": "max(0, recovery_ref − recovery_actual) where slip = max(0, ship + 2w transit − need_on_site), reference = 0.5%/wk capped at 10%, actual = excluded (recovery=$0); isolates exposure from weak LD terms",
+          "inputs": [
+            {
+              "name": "base_price",
+              "value": 2145000.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_2_veridian_cooling.pdf",
+                "page": 1,
+                "line": 13,
+                "quote": "Pricing: We have sharpened our pencil to offer a total lump-sum base price of $2,145,000 USD (Two Million One Hundred\nForty-Five Thousand US Dollars) for the three chiller units, factory run-test certificates, and standard export crating.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "need_on_site_date",
+              "value": "2027-09-15",
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "delay_cost_per_week",
+              "value": 65000.0,
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "transit_weeks",
+              "value": 2.0,
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "reference_ld_term",
+              "value": "0.5%/wk capped at 10%",
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "lead_time_weeks_p10_p50_p90",
+              "value": [
+                43.1,
+                48.6,
+                62.8
+              ],
+              "origin": "forecast",
+              "source": null
+            },
+            {
+              "name": "ld_excluded",
+              "value": true,
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_2_veridian_cooling.pdf",
+                "page": 2,
+                "line": 11,
+                "quote": "4. Delay Liability / Liquidated Damages: Veridian expressly excludes all liquidated damages, delay penalties, and\nconsequential damages. Delivery dates are non-binding estimates.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            }
+          ],
+          "unpriced": false,
+          "note": "LDs excluded: buyer bears full shortfall vs 0.5%/wk (10% cap) reference."
+        },
+        {
+          "clause_id": "chiller_2_veridian_cooling:warranty",
+          "type": "warranty",
+          "usd_p10": 0.0,
+          "usd_p50": 0.0,
+          "usd_p90": 2290.35,
+          "formula": "base × warranty_value_pct_per_year (1.50%/yr) × months_lost_before_energization / 12",
+          "inputs": [
+            {
+              "name": "base_price",
+              "value": 2145000.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_2_veridian_cooling.pdf",
+                "page": 1,
+                "line": 13,
+                "quote": "Pricing: We have sharpened our pencil to offer a total lump-sum base price of $2,145,000 USD (Two Million One Hundred\nForty-Five Thousand US Dollars) for the three chiller units, factory run-test certificates, and standard export crating.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "warranty_starts",
+              "value": "shipment",
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_2_veridian_cooling.pdf",
+                "page": 2,
+                "line": 13,
+                "quote": "5. Equipment Warranty: Standard limited warranty is twelve (12) months from shipment (factory bill of lading date), covering\nreplacement parts EXW Factory only.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "energization_date",
+              "value": "2027-12-01",
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "warranty_value_pct_per_year",
+              "value": 0.015,
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "warranty_months",
+              "value": 12,
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_2_veridian_cooling.pdf",
+                "page": 2,
+                "line": 13,
+                "quote": "5. Equipment Warranty: Standard limited warranty is twelve (12) months from shipment (factory bill of lading date), covering\nreplacement parts EXW Factory only.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "lead_time_weeks_p10_p50_p90",
+              "value": [
+                43.1,
+                48.6,
+                62.8
+              ],
+              "origin": "forecast",
+              "source": null
+            }
+          ],
+          "unpriced": false,
+          "note": "Warranty clock starts before energization, eroding in-service coverage."
+        },
+        {
+          "clause_id": "chiller_2_veridian_cooling:delivery_terms",
+          "type": "delivery_terms",
+          "usd_p10": 36581.57,
+          "usd_p50": 53298.43,
+          "usd_p90": 70441.03,
+          "formula": "base × U[1.50%, 3.50%] (freight excluded / FOB origin)",
+          "inputs": [
+            {
+              "name": "base_price",
+              "value": 2145000.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_2_veridian_cooling.pdf",
+                "page": 1,
+                "line": 13,
+                "quote": "Pricing: We have sharpened our pencil to offer a total lump-sum base price of $2,145,000 USD (Two Million One Hundred\nForty-Five Thousand US Dollars) for the three chiller units, factory run-test certificates, and standard export crating.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "delivery_terms",
+              "value": "EXW",
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_2_veridian_cooling.pdf",
+                "page": 1,
+                "line": 15,
+                "quote": "note this price is EXW Factory (Monterrey plant), meaning freight, heavy-haul transport, and insurance are excluded and\narranged by Buyer.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "freight_pct_if_excluded",
+              "value": [
+                0.015,
+                0.035
+              ],
+              "origin": "assumption",
+              "source": null
+            }
+          ],
+          "unpriced": false,
+          "note": "Buyer pays freight under FOB origin / freight-excluded terms."
+        },
+        {
+          "clause_id": "chiller_2_veridian_cooling:storage",
+          "type": "storage",
+          "usd_p10": 0.0,
+          "usd_p50": 0.0,
+          "usd_p90": 20127.21,
+          "formula": "Bernoulli(p=0.30) × max(0, U[1, 4] mo − 10d/30) × $7,500/mo",
+          "inputs": [
+            {
+              "name": "site_not_ready_probability",
+              "value": 0.3,
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "site_not_ready_months",
+              "value": [
+                1.0,
+                4.0
+              ],
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "free_days",
+              "value": 10,
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_2_veridian_cooling.pdf",
+                "page": 2,
+                "line": 15,
+                "quote": "6. Holding & Storage Fees: Units not picked up within ten (10) calendar days of readiness notice incur storage charges of\n$7,500 per month (prorated weekly).",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "fee_per_month",
+              "value": 7500.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_2_veridian_cooling.pdf",
+                "page": 2,
+                "line": 15,
+                "quote": "6. Holding & Storage Fees: Units not picked up within ten (10) calendar days of readiness notice incur storage charges of\n$7,500 per month (prorated weekly).",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            }
+          ],
+          "unpriced": false,
+          "note": "Storage fees apply after 10 free days if site is not ready."
+        },
+        {
+          "clause_id": "chiller_2_veridian_cooling:payment_terms",
+          "type": "payment_terms",
+          "usd_p10": 51539.76,
+          "usd_p50": 56672.73,
+          "usd_p90": 63808.58,
+          "formula": "deposit_pct (30%) × base × cost_of_capital (9.0%/yr) × (months_award_to_ship / 12)",
+          "inputs": [
+            {
+              "name": "base_price",
+              "value": 2145000.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_2_veridian_cooling.pdf",
+                "page": 1,
+                "line": 13,
+                "quote": "Pricing: We have sharpened our pencil to offer a total lump-sum base price of $2,145,000 USD (Two Million One Hundred\nForty-Five Thousand US Dollars) for the three chiller units, factory run-test certificates, and standard export crating.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "deposit_pct",
+              "value": "30%",
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_2_veridian_cooling.pdf",
+                "page": 2,
+                "line": 4,
+                "quote": "1. Payment Terms: Thirty percent (30%) non-refundable deposit with Purchase Order; sixty percent (60%) prior to factory\nrelease; and ten percent (10%) payable net fifteen (15) days from shipment date.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "cost_of_capital_annual",
+              "value": 0.09,
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "lead_time_weeks_p10_p50_p90",
+              "value": [
+                43.1,
+                48.6,
+                62.8
+              ],
+              "origin": "forecast",
+              "source": null
+            }
+          ],
+          "unpriced": false,
+          "note": "Financing cost of 30% upfront deposit held until shipment."
+        },
+        {
+          "clause_id": "chiller_2_veridian_cooling:cancellation",
+          "type": "cancellation",
+          "usd_p10": 19305.0,
+          "usd_p50": 19305.0,
+          "usd_p90": 19305.0,
+          "formula": "cancel_probability (3.0%) × fee_pct (30%) × base (expected cost)",
+          "inputs": [
+            {
+              "name": "base_price",
+              "value": 2145000.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_2_veridian_cooling.pdf",
+                "page": 1,
+                "line": 13,
+                "quote": "Pricing: We have sharpened our pencil to offer a total lump-sum base price of $2,145,000 USD (Two Million One Hundred\nForty-Five Thousand US Dollars) for the three chiller units, factory run-test certificates, and standard export crating.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "fee_pct",
+              "value": "30%",
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_2_veridian_cooling.pdf",
+                "page": 2,
+                "line": 17,
+                "quote": "7. Cancellation: Cancellation by Buyer after order acknowledgement incurs a thirty percent (30%) cancellation fee.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "cancel_probability",
+              "value": 0.03,
+              "origin": "assumption",
+              "source": null
+            }
+          ],
+          "unpriced": false,
+          "note": "Expected cancellation fee exposure at 3.0% cancellation probability."
+        },
+        {
+          "clause_id": "chiller_2_veridian_cooling:change_order_rates",
+          "type": "change_order_rates",
+          "usd_p10": 5530.17,
+          "usd_p50": 9404.72,
+          "usd_p90": 13387.03,
+          "formula": "U[100, 320] hrs × max(0, $235/hr − peer median $190/hr)",
+          "inputs": [
+            {
+              "name": "labor_rate_per_hour",
+              "value": 235.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_2_veridian_cooling.pdf",
+                "page": 2,
+                "line": 18,
+                "quote": "8. Change Order Rates: Engineering or fabrication changes requested after PO are billed at $235 per hour plus a\ntwenty-two percent (22%) material markup.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "change_order_hours_expected",
+              "value": [
+                100.0,
+                320.0
+              ],
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "peer_median_labor_rate",
+              "value": 190.0,
+              "origin": "document",
+              "source": null
+            }
+          ],
+          "unpriced": false,
+          "note": "Labor rate is $45/hr above peer median."
+        },
+        {
+          "clause_id": "chiller_2_veridian_cooling:tariff_passthrough",
+          "type": "tariff_passthrough",
+          "usd_p10": 0.0,
+          "usd_p50": 0.0,
+          "usd_p90": 80271.67,
+          "formula": "Bernoulli(p=0.25) × U[5.0%, 15.0%] × imported_share (35%) × base",
+          "inputs": [
+            {
+              "name": "base_price",
+              "value": 2145000.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_2_veridian_cooling.pdf",
+                "page": 1,
+                "line": 13,
+                "quote": "Pricing: We have sharpened our pencil to offer a total lump-sum base price of $2,145,000 USD (Two Million One Hundred\nForty-Five Thousand US Dollars) for the three chiller units, factory run-test certificates, and standard export crating.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "tariff_passthrough_applies",
+              "value": true,
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_2_veridian_cooling.pdf",
+                "page": 2,
+                "line": 9,
+                "quote": "3. Tariffs & Cross-Border Duties: Any new or increased US import tariffs, border adjustment taxes, or customs duties\nlevied on units or sub-assemblies shall be passed through to Buyer at actual cost.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "tariff_change_probability",
+              "value": 0.25,
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "tariff_change_pct",
+              "value": [
+                0.05,
+                0.15
+              ],
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "imported_share",
+              "value": 0.35,
+              "origin": "assumption",
+              "source": null
+            }
+          ],
+          "unpriced": false,
+          "note": "New or increased tariffs/duties passed through to buyer."
+        },
+        {
+          "clause_id": "chiller_2_veridian_cooling:startup_commissioning",
+          "type": "startup_commissioning",
+          "usd_p10": 17465.76,
+          "usd_p50": 23935.72,
+          "usd_p90": 30318.11,
+          "formula": "U[5, 10] commissioning days × $3,200/day",
+          "inputs": [
+            {
+              "name": "startup_commissioning_included",
+              "value": false,
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_2_veridian_cooling.pdf",
+                "page": 1,
+                "line": 20,
+                "quote": "Startup Note: On-site startup and commissioning are excluded from the $2,145,000 price. We can provide a factory\ncommissioning technician on a T&M; basis at $3,200 per day plus travel expenses.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "rate_per_day",
+              "value": 3200.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_2_veridian_cooling.pdf",
+                "page": 1,
+                "line": 20,
+                "quote": "Startup Note: On-site startup and commissioning are excluded from the $2,145,000 price. We can provide a factory\ncommissioning technician on a T&M; basis at $3,200 per day plus travel expenses.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "commissioning_days",
+              "value": [
+                5.0,
+                10.0
+              ],
+              "origin": "assumption",
+              "source": null
+            }
+          ],
+          "unpriced": false,
+          "note": "Startup/commissioning excluded; priced at $3,200/day for 5–10 days."
+        },
+        {
+          "clause_id": "chiller_2_veridian_cooling:lead_time",
+          "type": "lead_time",
+          "usd_p10": 0.0,
+          "usd_p50": 0.0,
+          "usd_p90": 0.0,
+          "formula": "Schedule risk priced indirectly via escalation, liquidated_damages, warranty, and payment_terms.",
+          "inputs": [
+            {
+              "name": "quoted_lead_time",
+              "value": {
+                "weeks_min": 38,
+                "weeks_max": 44,
+                "basis": "after_approved_drawings"
+              },
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_2_veridian_cooling.pdf",
+                "page": 1,
+                "line": 18,
+                "quote": "Current factory lead time is thirty-eight (38) to forty-four (44) weeks after approved\ndrawings (clock starts upon our receipt of final signed submittal approval and the initial deposit).",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "forecast_p10_p50_p90_weeks",
+              "value": [
+                43.1,
+                48.6,
+                62.8
+              ],
+              "origin": "forecast",
+              "source": null
+            }
+          ],
+          "unpriced": false,
+          "note": "Forecast lead time: 43.1–62.8 wks (P50 48.6 wks)."
+        }
+      ],
+      "total_p10": 368937.03,
+      "total_p50": 483847.04,
+      "total_p90": 750058.27,
+      "adjusted_p10": 2513937.03,
+      "adjusted_p50": 2628847.04,
+      "adjusted_p90": 2895058.27,
+      "lead_time": {
+        "equipment_class": "chiller",
+        "quoted_weeks": [
+          38,
+          44
+        ],
+        "p10_weeks": 43.1,
+        "p50_weeks": 48.6,
+        "p90_weeks": 62.8,
+        "ship_date_p10": "2027-10-13",
+        "ship_date_p50": "2027-11-20",
+        "ship_date_p90": "2028-02-28",
+        "method": "split_conformal_ratio",
+        "coverage_heldout": 0.76,
+        "n_history": 84,
+        "drivers": [
+          "Historical chiller median slip: 1.12x quoted (+12%) across 84 orders.",
+          "Vendor-tier median actual/quoted ratios: tier1: 1.13x, tier2: 1.11x, tier3: 1.31x.",
+          "Split-conformal calibration: fit on older 59 orders, calibrated on newer 25 orders (held-out P10–P90 empirical coverage: 76%).",
+          "Quote basis is 'after approved drawings': added 4–8 weeks (P10 +4w, P50 +6w, P90 +8w) for submittal approval."
+        ],
+        "sources": [
+          "lead_time_history.csv (84 historical chiller orders)"
+        ]
+      },
+      "unpriced_risks": []
+    },
+    {
+      "bid_id": "chiller_3_alpenglow_hvac",
+      "base_price": 2340000.0,
+      "items": [
+        {
+          "clause_id": "chiller_3_alpenglow_hvac:escalation",
+          "type": "escalation",
+          "usd_p10": 0.0,
+          "usd_p50": 0.0,
+          "usd_p90": 117000.0,
+          "formula": "base × share_pct (25.0%) × max(0, lognormal(drift=0.03t, vol=0.21√t) − 1 − trigger=2.0%) [min(..., base × 5.0% cap)]; t = quote→shipment",
+          "inputs": [
+            {
+              "name": "base_price",
+              "value": 2340000.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_3_alpenglow_hvac.pdf",
+                "page": 1,
+                "line": 12,
+                "quote": "TOTAL BID Total Lump-Sum Bid Price (USD) $2,340,000",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "index",
+              "value": "Steel & Copper Index",
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_3_alpenglow_hvac.pdf",
+                "page": 2,
+                "line": 11,
+                "quote": "§5. Commodity Escalation. Escalation indexed to the Steel & Copper Index applies to twenty-five percent (25%) of base price through\nshipment, subject to a two percent (2%) deadband trigger and a maximum cap of five percent (5%) of total contract value.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "share_pct",
+              "value": "25%",
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_3_alpenglow_hvac.pdf",
+                "page": 2,
+                "line": 11,
+                "quote": "§5. Commodity Escalation. Escalation indexed to the Steel & Copper Index applies to twenty-five percent (25%) of base price through\nshipment, subject to a two percent (2%) deadband trigger and a maximum cap of five percent (5%) of total contract value.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "trigger_pct",
+              "value": "2%",
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_3_alpenglow_hvac.pdf",
+                "page": 2,
+                "line": 11,
+                "quote": "§5. Commodity Escalation. Escalation indexed to the Steel & Copper Index applies to twenty-five percent (25%) of base price through\nshipment, subject to a two percent (2%) deadband trigger and a maximum cap of five percent (5%) of total contract value.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "cap_pct",
+              "value": "5%",
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_3_alpenglow_hvac.pdf",
+                "page": 2,
+                "line": 11,
+                "quote": "§5. Commodity Escalation. Escalation indexed to the Steel & Copper Index applies to twenty-five percent (25%) of base price through\nshipment, subject to a two percent (2%) deadband trigger and a maximum cap of five percent (5%) of total contract value.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "until",
+              "value": "shipment",
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_3_alpenglow_hvac.pdf",
+                "page": 2,
+                "line": 11,
+                "quote": "§5. Commodity Escalation. Escalation indexed to the Steel & Copper Index applies to twenty-five percent (25%) of base price through\nshipment, subject to a two percent (2%) deadband trigger and a maximum cap of five percent (5%) of total contract value.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "commodity_annual_drift[copper+steel]",
+              "value": 0.0287,
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "commodity_annual_vol[copper+steel]",
+              "value": 0.2063,
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "lead_time_weeks_p10_p50_p90",
+              "value": [
+                30.5,
+                33.2,
+                42.7
+              ],
+              "origin": "forecast",
+              "source": null
+            }
+          ],
+          "unpriced": false,
+          "note": "Escalation capped at 5.0% of base."
+        },
+        {
+          "clause_id": "chiller_3_alpenglow_hvac:price_validity",
+          "type": "price_validity",
+          "usd_p10": 0.0,
+          "usd_p50": 0.0,
+          "usd_p90": 117411.62,
+          "formula": "I(award_date ~ U[2026-12-15, 2027-01-25] > expiry 2027-01-09) × base × U[2.0%, 6.0%] (P_expired=37%)",
+          "inputs": [
+            {
+              "name": "base_price",
+              "value": 2340000.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_3_alpenglow_hvac.pdf",
+                "page": 1,
+                "line": 12,
+                "quote": "TOTAL BID Total Lump-Sum Bid Price (USD) $2,340,000",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "quote_date",
+              "value": "2026-11-10",
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "expected_award_date",
+              "value": "2026-12-15",
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "award_date_latest",
+              "value": "2027-01-25",
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "expiry_date",
+              "value": "2027-01-09",
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_3_alpenglow_hvac.pdf",
+                "page": 2,
+                "line": 4,
+                "quote": "§1. Bid Validity. This bid shall remain firm for acceptance for sixty (60) calendar days from November 10, 2026 (expiring January 9,\n2027).",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "requote_uplift_pct",
+              "value": [
+                0.02,
+                0.06
+              ],
+              "origin": "assumption",
+              "source": null
+            }
+          ],
+          "unpriced": false,
+          "note": "Quote expires 2027-01-09; 37% chance award occurs after expiry."
+        },
+        {
+          "clause_id": "chiller_3_alpenglow_hvac:liquidated_damages",
+          "type": "liquidated_damages",
+          "usd_p10": 0.0,
+          "usd_p50": 0.0,
+          "usd_p90": 11700.0,
+          "formula": "max(0, recovery_ref − recovery_actual) where slip = max(0, ship + 2w transit − need_on_site), reference = 0.5%/wk capped at 10%, actual = 0.25%/wk cap 5.0%; isolates exposure from weak LD terms",
+          "inputs": [
+            {
+              "name": "base_price",
+              "value": 2340000.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_3_alpenglow_hvac.pdf",
+                "page": 1,
+                "line": 12,
+                "quote": "TOTAL BID Total Lump-Sum Bid Price (USD) $2,340,000",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "need_on_site_date",
+              "value": "2027-09-15",
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "delay_cost_per_week",
+              "value": 65000.0,
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "transit_weeks",
+              "value": 2.0,
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "reference_ld_term",
+              "value": "0.5%/wk capped at 10%",
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "lead_time_weeks_p10_p50_p90",
+              "value": [
+                30.5,
+                33.2,
+                42.7
+              ],
+              "origin": "forecast",
+              "source": null
+            },
+            {
+              "name": "rate_per_week_pct",
+              "value": "0.25%",
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_3_alpenglow_hvac.pdf",
+                "page": 2,
+                "line": 15,
+                "quote": "§7. Liquidated Damages. For unexcused late delivery beyond a ten (10) day grace period, Seller accepts liquidated damages at zero\npoint two five percent (0.25%) per week of delay, up to an aggregate cap of five percent (5%) of the delayed equipment price.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "cap_pct",
+              "value": "5%",
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_3_alpenglow_hvac.pdf",
+                "page": 2,
+                "line": 15,
+                "quote": "§7. Liquidated Damages. For unexcused late delivery beyond a ten (10) day grace period, Seller accepts liquidated damages at zero\npoint two five percent (0.25%) per week of delay, up to an aggregate cap of five percent (5%) of the delayed equipment price.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            }
+          ],
+          "unpriced": false,
+          "note": "LD shortfall vs 0.5%/wk (10% cap) reference."
+        },
+        {
+          "clause_id": "chiller_3_alpenglow_hvac:warranty",
+          "type": "warranty",
+          "usd_p10": 24949.59,
+          "usd_p50": 27688.4,
+          "usd_p90": 29562.32,
+          "formula": "base × warranty_value_pct_per_year (1.50%/yr) × months_lost_before_energization / 12",
+          "inputs": [
+            {
+              "name": "base_price",
+              "value": 2340000.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_3_alpenglow_hvac.pdf",
+                "page": 1,
+                "line": 12,
+                "quote": "TOTAL BID Total Lump-Sum Bid Price (USD) $2,340,000",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "warranty_starts",
+              "value": "substantial_completion",
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_3_alpenglow_hvac.pdf",
+                "page": 2,
+                "line": 13,
+                "quote": "§6. Equipment Warranty (See Addendum Note B). Alpenglow warrants the AG-1100W chillers against defects in material and\nworkmanship for eighteen (18) months from substantial completion of the central plant.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "energization_date",
+              "value": "2027-12-01",
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "warranty_value_pct_per_year",
+              "value": 0.015,
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "warranty_months",
+              "value": 18,
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_3_alpenglow_hvac.pdf",
+                "page": 2,
+                "line": 13,
+                "quote": "§6. Equipment Warranty (See Addendum Note B). Alpenglow warrants the AG-1100W chillers against defects in material and\nworkmanship for eighteen (18) months from substantial completion of the central plant.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "alt_months_from_shipment",
+              "value": 12,
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_3_alpenglow_hvac.pdf",
+                "page": 2,
+                "line": 13,
+                "quote": "§6. Equipment Warranty (See Addendum Note B). Alpenglow warrants the AG-1100W chillers against defects in material and\nworkmanship for eighteen (18) months from substantial completion of the central plant.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "lead_time_weeks_p10_p50_p90",
+              "value": [
+                30.5,
+                33.2,
+                42.7
+              ],
+              "origin": "forecast",
+              "source": null
+            }
+          ],
+          "unpriced": false,
+          "note": "Warranty clock starts before energization, eroding in-service coverage."
+        },
+        {
+          "clause_id": "chiller_3_alpenglow_hvac:delivery_terms",
+          "type": "delivery_terms",
+          "usd_p10": 0.0,
+          "usd_p50": 0.0,
+          "usd_p90": 0.0,
+          "formula": "Freight included or delivery terms silent — $0 freight adder.",
+          "inputs": [
+            {
+              "name": "delivery_terms",
+              "value": {
+                "incoterm_or_fob": "FOB Destination",
+                "freight_included": true
+              },
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_3_alpenglow_hvac.pdf",
+                "page": 2,
+                "line": 7,
+                "quote": "§3. Freight & Title Transfer. Equipment is furnished FOB Destination (Northgate Campus Central Plant), with flatbed freight and\ntransit insurance included.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            }
+          ],
+          "unpriced": false,
+          "note": "Freight included in base price."
+        },
+        {
+          "clause_id": "chiller_3_alpenglow_hvac:storage",
+          "type": "storage",
+          "usd_p10": 0.0,
+          "usd_p50": 0.0,
+          "usd_p90": 0.0,
+          "formula": "No quantified storage fee — $0 priced.",
+          "inputs": [],
+          "unpriced": false,
+          "note": "Storage fee not specified or silent."
+        },
+        {
+          "clause_id": "chiller_3_alpenglow_hvac:payment_terms",
+          "type": "payment_terms",
+          "usd_p10": 26104.72,
+          "usd_p50": 28368.31,
+          "usd_p90": 31708.78,
+          "formula": "deposit_pct (20%) × base × cost_of_capital (9.0%/yr) × (months_award_to_ship / 12)",
+          "inputs": [
+            {
+              "name": "base_price",
+              "value": 2340000.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_3_alpenglow_hvac.pdf",
+                "page": 1,
+                "line": 12,
+                "quote": "TOTAL BID Total Lump-Sum Bid Price (USD) $2,340,000",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "deposit_pct",
+              "value": "20%",
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_3_alpenglow_hvac.pdf",
+                "page": 2,
+                "line": 9,
+                "quote": "§4. Payment Terms. Twenty percent (20%) mobilization deposit upon Purchase Order; seventy percent (70%) upon delivery to jobsite;\nand ten percent (10%) net thirty (30) days after delivery.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "cost_of_capital_annual",
+              "value": 0.09,
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "lead_time_weeks_p10_p50_p90",
+              "value": [
+                30.5,
+                33.2,
+                42.7
+              ],
+              "origin": "forecast",
+              "source": null
+            }
+          ],
+          "unpriced": false,
+          "note": "Financing cost of 20% upfront deposit held until shipment."
+        },
+        {
+          "clause_id": "chiller_3_alpenglow_hvac:cancellation",
+          "type": "cancellation",
+          "usd_p10": 0.0,
+          "usd_p50": 0.0,
+          "usd_p90": 0.0,
+          "formula": "No fixed cancellation fee percentage stated — $0 priced.",
+          "inputs": [],
+          "unpriced": false,
+          "note": "Cancellation fee not quantified or silent."
+        },
+        {
+          "clause_id": "chiller_3_alpenglow_hvac:change_order_rates",
+          "type": "change_order_rates",
+          "usd_p10": 0.0,
+          "usd_p50": 0.0,
+          "usd_p90": 0.0,
+          "formula": "U[100, 320] hrs × max(0, $190/hr − peer median $190/hr)",
+          "inputs": [
+            {
+              "name": "labor_rate_per_hour",
+              "value": 190.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_3_alpenglow_hvac.pdf",
+                "page": 2,
+                "line": 19,
+                "quote": "§9. Change Order Rates. Post-award engineering or shop modifications shall be billed at $190 per hour labor plus a fifteen percent\n(15%) markup on materials.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "change_order_hours_expected",
+              "value": [
+                100.0,
+                320.0
+              ],
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "peer_median_labor_rate",
+              "value": 190.0,
+              "origin": "document",
+              "source": null
+            }
+          ],
+          "unpriced": false,
+          "note": "Labor rate ($190/hr) is at or below peer median ($190/hr)."
+        },
+        {
+          "clause_id": "chiller_3_alpenglow_hvac:tariff_passthrough",
+          "type": "tariff_passthrough",
+          "usd_p10": 0.0,
+          "usd_p50": 0.0,
+          "usd_p90": 89962.2,
+          "formula": "Bernoulli(p=0.25) × U[5.0%, 15.0%] × imported_share (35%) × base",
+          "inputs": [
+            {
+              "name": "base_price",
+              "value": 2340000.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_3_alpenglow_hvac.pdf",
+                "page": 1,
+                "line": 12,
+                "quote": "TOTAL BID Total Lump-Sum Bid Price (USD) $2,340,000",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "tariff_passthrough_applies",
+              "value": true,
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_3_alpenglow_hvac.pdf",
+                "page": 2,
+                "line": 17,
+                "quote": "§8. Import Tariffs. Any newly enacted or increased import tariffs or duties on foreign-sourced compressors or VFD semiconductors\nimposed after November 10, 2026 shall be reimbursed by Buyer at documented cost.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "tariff_change_probability",
+              "value": 0.25,
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "tariff_change_pct",
+              "value": [
+                0.05,
+                0.15
+              ],
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "imported_share",
+              "value": 0.35,
+              "origin": "assumption",
+              "source": null
+            }
+          ],
+          "unpriced": false,
+          "note": "New or increased tariffs/duties passed through to buyer."
+        },
+        {
+          "clause_id": "chiller_3_alpenglow_hvac:startup_commissioning",
+          "type": "startup_commissioning",
+          "usd_p10": 0.0,
+          "usd_p50": 0.0,
+          "usd_p90": 0.0,
+          "formula": "Startup/commissioning included or silent — $0 adder.",
+          "inputs": [],
+          "unpriced": false,
+          "note": "Startup and commissioning included."
+        },
+        {
+          "clause_id": "chiller_3_alpenglow_hvac:lead_time",
+          "type": "lead_time",
+          "usd_p10": 0.0,
+          "usd_p50": 0.0,
+          "usd_p90": 0.0,
+          "formula": "Schedule risk priced indirectly via escalation, liquidated_damages, warranty, and payment_terms.",
+          "inputs": [
+            {
+              "name": "quoted_lead_time",
+              "value": {
+                "weeks_min": 30,
+                "weeks_max": 34,
+                "basis": "ARO"
+              },
+              "origin": "document",
+              "source": {
+                "doc_id": "chiller_3_alpenglow_hvac.pdf",
+                "page": 2,
+                "line": 6,
+                "quote": "§2. Delivery Schedule. Estimated manufacturing lead time is thirty (30) to thirty-four (34) weeks ARO (after receipt of Purchase Order).",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "forecast_p10_p50_p90_weeks",
+              "value": [
+                30.5,
+                33.2,
+                42.7
+              ],
+              "origin": "forecast",
+              "source": null
+            }
+          ],
+          "unpriced": false,
+          "note": "Forecast lead time: 30.5–42.7 wks (P50 33.2 wks)."
+        }
+      ],
+      "total_p10": 55990.36,
+      "total_p50": 149952.98,
+      "total_p90": 261567.42,
+      "adjusted_p10": 2395990.36,
+      "adjusted_p50": 2489952.98,
+      "adjusted_p90": 2601567.42,
+      "lead_time": {
+        "equipment_class": "chiller",
+        "quoted_weeks": [
+          30,
+          34
+        ],
+        "p10_weeks": 30.5,
+        "p50_weeks": 33.2,
+        "p90_weeks": 42.7,
+        "ship_date_p10": "2027-07-17",
+        "ship_date_p50": "2027-08-04",
+        "ship_date_p90": "2027-10-10",
+        "method": "split_conformal_ratio",
+        "coverage_heldout": 0.76,
+        "n_history": 84,
+        "drivers": [
+          "Historical chiller median slip: 1.12x quoted (+12%) across 84 orders.",
+          "Vendor-tier median actual/quoted ratios: tier1: 1.13x, tier2: 1.11x, tier3: 1.31x.",
+          "Split-conformal calibration: fit on older 59 orders, calibrated on newer 25 orders (held-out P10–P90 empirical coverage: 76%)."
+        ],
+        "sources": [
+          "lead_time_history.csv (84 historical chiller orders)"
+        ]
+      },
+      "unpriced_risks": []
+    }
+  ],
+  "level": {
+    "package_id": "CHLR-HQ-01",
+    "ranking": [
+      {
+        "bid_id": "chiller_1_borealis_thermal",
+        "rank": 1,
+        "base_price": 2210000.0,
+        "adjusted_p10": 2229097.78,
+        "adjusted_p50": 2233129.77,
+        "adjusted_p90": 2285677.93
+      },
+      {
+        "bid_id": "chiller_3_alpenglow_hvac",
+        "rank": 2,
+        "base_price": 2340000.0,
+        "adjusted_p10": 2395990.36,
+        "adjusted_p50": 2489952.98,
+        "adjusted_p90": 2601567.42
+      },
+      {
+        "bid_id": "chiller_2_veridian_cooling",
+        "rank": 3,
+        "base_price": 2145000.0,
+        "adjusted_p10": 2513937.03,
+        "adjusted_p50": 2628847.04,
+        "adjusted_p90": 2895058.27
+      }
+    ],
+    "recommendation": "award",
+    "recommended_bid": "chiller_1_borealis_thermal",
+    "reasons": [
+      "Borealis Thermal Systems Inc. clears runner-up Alpenglow Mechanical & HVAC Corp.: best P90 ($2,285,678) < runner-up P50 ($2,489,953) by $204,275.",
+      "Borealis Thermal Systems Inc. has no critical clauses flagged for human review.",
+      "Ranking flipped vs cover-sheet price: Veridian Industrial Cooling Ltd. was lowest on paper, but Borealis Thermal Systems Inc. is lowest on a risk-adjusted basis."
+    ],
+    "paper_lowest_bid": "chiller_2_veridian_cooling",
+    "flipped": true,
+    "clarifications": [
+      {
+        "bid_id": "chiller_2_veridian_cooling",
+        "clause_type": "escalation",
+        "question": "Dear Veridian Industrial Cooling Ltd., your quotation includes an uncapped LME Metals & HRC Steel indices escalation clause (Ref: chiller_2_veridian_cooling.pdf, p. 2, line 6 — \"2. Metals Escalation (Uncapped): Equipment pricing is subject to uncapped escalation until shipment tied to LME Metals & HRC Steel indices. Escalation applie...\"). Please provide either (a) a firm-fixed price option with escalation removed, or (b) a hard maximum escalation cap (e.g., 3%–5% of base price) and explicit material share percentage.",
+        "why": "Uncapped escalation exposes buyer to open-ended commodity price risk through shipment.",
+        "source": {
+          "doc_id": "chiller_2_veridian_cooling.pdf",
+          "page": 2,
+          "line": 6,
+          "quote": "2. Metals Escalation (Uncapped): Equipment pricing is subject to uncapped escalation until shipment tied to LME Metals &\nHRC Steel indices. Escalation applies to forty percent (40%) of the base contract price with a zero percent (0%) trigger\nthreshold and no cap or ceiling.",
+          "match": "exact",
+          "match_score": 1.0
+        }
+      },
+      {
+        "bid_id": "chiller_2_veridian_cooling",
+        "clause_type": "liquidated_damages",
+        "question": "Dear Veridian Industrial Cooling Ltd., your quotation explicitly excludes liquidated damages (Ref: chiller_2_veridian_cooling.pdf, p. 2, line 11 — \"4. Delay Liability / Liquidated Damages: Veridian expressly excludes all liquidated damages, delay penalties, and consequential damages. Delivery dates are n...\"). Given project schedule sensitivity, please confirm whether you will accept liquidated damages at 0.5% per week capped at 10% (or provide your best counterproposal and associated price impact).",
+        "why": "Liquidated damages are excluded, leaving the buyer uncompensated for delivery delays.",
+        "source": {
+          "doc_id": "chiller_2_veridian_cooling.pdf",
+          "page": 2,
+          "line": 11,
+          "quote": "4. Delay Liability / Liquidated Damages: Veridian expressly excludes all liquidated damages, delay penalties, and\nconsequential damages. Delivery dates are non-binding estimates.",
+          "match": "exact",
+          "match_score": 1.0
+        }
+      }
+    ],
+    "needs_human": [
+      "chiller_3_alpenglow_hvac:warranty (ambiguous, conf=0.50)"
+    ]
+  },
+  "run": {
+    "model": "gpt-6.2-sol",
+    "cost_usd": 0.062776,
+    "latency_s": 19.782,
+    "llm_latency_s": 56.999,
+    "started_at": "2026-12-06T14:19:48.099072+00:00",
+    "finished_at": "2026-12-06T14:20:07.880512+00:00",
+    "bids_total": 3,
+    "bids_cached": 0,
+    "offline": false
+  }
+}

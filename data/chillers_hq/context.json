@@ -1,0 +1,52 @@
+{
+  "package_id": "CHLR-HQ-01",
+  "project": "Northgate Campus Central Plant (synthetic headquarters)",
+  "equipment_class": "chiller",
+  "currency": "USD",
+  "quote_date": "2026-11-10",
+  "expected_award_date": "2026-12-15",
+  "award_date_latest": "2027-01-25",
+  "need_on_site_date": "2027-09-15",
+  "energization_date": "2027-12-01",
+  "delay_cost_per_week": 65000,
+  "assumptions": {
+    "commodity_share": {
+      "copper": 0.14,
+      "steel": 0.18
+    },
+    "commodity_annual_vol": {
+      "copper": 0.24,
+      "steel": 0.18
+    },
+    "commodity_annual_drift": {
+      "copper": 0.04,
+      "steel": 0.02
+    },
+    "requote_uplift_pct": [
+      0.02,
+      0.06
+    ],
+    "freight_pct_if_excluded": [
+      0.015,
+      0.035
+    ],
+    "cost_of_capital_annual": 0.09,
+    "warranty_value_pct_per_year": 0.015,
+    "cancel_probability": 0.03,
+    "tariff_change_probability": 0.25,
+    "tariff_change_pct": [
+      0.05,
+      0.15
+    ],
+    "imported_share": 0.35,
+    "site_not_ready_probability": 0.3,
+    "site_not_ready_months": [
+      1,
+      4
+    ],
+    "change_order_hours_expected": [
+      100,
+      320
+    ]
+  }
+}

@@ -1,0 +1,4322 @@
+{
+  "package_id": "SWGR-480V",
+  "context": {
+    "package_id": "SWGR-480V",
+    "project": "Project Alpha (synthetic data center)",
+    "equipment_class": "switchgear",
+    "currency": "USD",
+    "quote_date": "2026-11-20",
+    "expected_award_date": "2026-12-20",
+    "award_date_latest": "2027-01-31",
+    "need_on_site_date": "2027-11-15",
+    "energization_date": "2028-02-01",
+    "delay_cost_per_week": 85000,
+    "assumptions": {
+      "commodity_share": {
+        "copper": 0.22,
+        "steel": 0.12
+      },
+      "commodity_annual_vol": {
+        "copper": 0.24,
+        "steel": 0.18
+      },
+      "commodity_annual_drift": {
+        "copper": 0.04,
+        "steel": 0.02
+      },
+      "requote_uplift_pct": [
+        0.02,
+        0.06
+      ],
+      "freight_pct_if_excluded": [
+        0.015,
+        0.035
+      ],
+      "cost_of_capital_annual": 0.09,
+      "warranty_value_pct_per_year": 0.015,
+      "cancel_probability": 0.03,
+      "tariff_change_probability": 0.25,
+      "tariff_change_pct": [
+        0.05,
+        0.15
+      ],
+      "imported_share": 0.4,
+      "site_not_ready_probability": 0.3,
+      "site_not_ready_months": [
+        1,
+        4
+      ],
+      "change_order_hours_expected": [
+        120,
+        400
+      ]
+    }
+  },
+  "bids": [
+    {
+      "bid_id": "vendor_a_meridian_switchgear",
+      "vendor": "Meridian Power Assemblies LLC",
+      "doc_id": "vendor_a_meridian_switchgear.pdf",
+      "clauses": [
+        {
+          "clause_id": "vendor_a_meridian_switchgear:base_price",
+          "bid_id": "vendor_a_meridian_switchgear",
+          "type": "base_price",
+          "status": "present",
+          "params": {
+            "total": 1785000,
+            "currency": "USD"
+          },
+          "sources": [
+            {
+              "doc_id": "vendor_a_meridian_switchgear.pdf",
+              "page": 1,
+              "line": 21,
+              "quote": "TOTAL Total Lump-Sum Base Price (USD) $1,785,000",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "vendor_a_meridian_switchgear.pdf",
+              "page": 1,
+              "line": 22,
+              "quote": "Total Contract Base Price: USD $1,785,000 (One Million Seven Hundred Eighty-Five Thousand US Dollars), subject to the\ncommercial adjustments and footnotes stated in Sections 3 and 4.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": true,
+          "note": "The lump-sum base price is subject to the stated commercial adjustments and footnotes.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "vendor_a_meridian_switchgear:price_validity",
+          "bid_id": "vendor_a_meridian_switchgear",
+          "type": "price_validity",
+          "status": "present",
+          "params": {
+            "days": 60,
+            "expiry_date": "2027-01-19"
+          },
+          "sources": [
+            {
+              "doc_id": "vendor_a_meridian_switchgear.pdf",
+              "page": 2,
+              "line": 5,
+              "quote": "This quotation shall remain valid and open for acceptance for sixty (60) calendar days from the quotation date of November\n20, 2026 (expiring January 19, 2027). Thereafter, pricing and manufacturing slot allocation are subject to written\nreconfirmation by Seller.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": true,
+          "note": "After expiry, the seller must reconfirm pricing and manufacturing slot availability in writing.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "vendor_a_meridian_switchgear:escalation",
+          "bid_id": "vendor_a_meridian_switchgear",
+          "type": "escalation",
+          "status": "ambiguous",
+          "params": {
+            "index": "COMEX Copper and CRU Steel",
+            "share_pct": 30.0,
+            "until": "shipment",
+            "trigger_pct": 3.0,
+            "cap_pct": null
+          },
+          "sources": [
+            {
+              "doc_id": "vendor_a_meridian_switchgear.pdf",
+              "page": 2,
+              "line": 19,
+              "quote": "Quoted pricing is based on COMEX Copper and CRU Steel benchmark indices as of the quotation date. Commodity\nescalation applies to thirty percent (30%) of the base contract price through shipment, subject to a deadband trigger of three\npercent (3%) and a maximum price escalation cap of five percent (5%) of the base contract price.",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "vendor_a_meridian_switchgear.pdf",
+              "page": 3,
+              "line": 29,
+              "quote": "*Footnote 3 (Raw Material Surcharge Override): Notwithstanding the 5% cap referenced in Section 3.5, in the event COMEX Copper or CRU Steel\nmill indices rise by more than three percent (3%) between quotation date and factory shipment, Seller reserves the right to pass through actual\ndocumented copper and electrical steel surcharges to Buyer in full without an upper ceiling.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.5,
+          "needs_human": true,
+          "critical": true,
+          "note": "Section 3.5 applies the index formula to 30% of the base price and states a 5% cap on the base price. Footnote 3 overrides that cap for documented copper and electrical steel surcharges if either index rises more than 3% before shipment. The 30% share is for the Section 3.5 formula only; there is no overall cap on exposure.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "vendor_a_meridian_switchgear:tariff_passthrough",
+          "bid_id": "vendor_a_meridian_switchgear",
+          "type": "tariff_passthrough",
+          "status": "present",
+          "params": {
+            "applies": true,
+            "note": "Buyer reimburses actual documented costs for new or increased import tariffs, countervailing duties, or border taxes on imported sub-components imposed after the quotation date."
+          },
+          "sources": [
+            {
+              "doc_id": "vendor_a_meridian_switchgear.pdf",
+              "page": 3,
+              "line": 8,
+              "quote": "Quoted pricing reflects customs duties and tariffs in effect on the quotation date. Buyer shall reimburse Seller at actual\ndocumented cost for any newly enacted or increased import tariffs, countervailing duties, or border taxes imposed on\nimported sub-components after the quotation date.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": false,
+          "note": "Tariffs and customs duties in effect on the quotation date are reflected in the quoted price.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "vendor_a_meridian_switchgear:payment_terms",
+          "bid_id": "vendor_a_meridian_switchgear",
+          "type": "payment_terms",
+          "status": "present",
+          "params": {
+            "deposit_pct": 15.0,
+            "milestones": [
+              "15% non-refundable deposit upon purchase order issuance",
+              "25% upon submittal drawing approval",
+              "50% upon shipment from factory",
+              "10% retention payable net 30 days following delivery"
+            ],
+            "net_days": 30
+          },
+          "sources": [
+            {
+              "doc_id": "vendor_a_meridian_switchgear.pdf",
+              "page": 2,
+              "line": 15,
+              "quote": "Payment shall be made in US Dollars in accordance with the following milestone schedule: fifteen percent (15%)\nnon-refundable deposit upon Purchase Order issuance; twenty-five percent (25%) upon submittal drawing approval; fifty\npercent (50%) upon shipment from factory; and ten percent (10%) retention payable net thirty (30) days following delivery.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": false,
+          "note": "Net 30 applies only to the retention and runs from delivery. Payments are in USD.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "vendor_a_meridian_switchgear:liquidated_damages",
+          "bid_id": "vendor_a_meridian_switchgear",
+          "type": "liquidated_damages",
+          "status": "present",
+          "params": {
+            "rate_per_week_pct": 0.5,
+            "cap_pct": 7.5,
+            "excluded": false
+          },
+          "sources": [
+            {
+              "doc_id": "vendor_a_meridian_switchgear.pdf",
+              "page": 2,
+              "line": 24,
+              "quote": "For unexcused delivery delays solely attributable to Seller exceeding a fourteen (14) day grace period beyond the committed\nship date, Seller agrees to liquidated damages at the rate of zero point five percent (0.5%) of the delayed equipment value\nper full week of delay, up to an aggregate maximum cap of seven point five percent (7.5%) of the total Purchase Order value.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": true,
+          "note": "Applies only to unexcused delays solely attributable to the seller beyond the 14-day grace period. The weekly rate is based on delayed equipment value; the cap is based on total purchase order value.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "vendor_a_meridian_switchgear:warranty",
+          "bid_id": "vendor_a_meridian_switchgear",
+          "type": "warranty",
+          "status": "present",
+          "params": {
+            "months": 12,
+            "starts": "energization",
+            "alt_months_from_shipment": 18
+          },
+          "sources": [
+            {
+              "doc_id": "vendor_a_meridian_switchgear.pdf",
+              "page": 3,
+              "line": 5,
+              "quote": "Seller warrants all QX-480 Series equipment against defects in materials and workmanship for a period of twelve (12)\nmonths from energization or eighteen (18) months from shipment, whichever occurs first.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": false,
+          "note": "The warranty covers defects in materials and workmanship and expires at the earlier of the two stated deadlines.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "vendor_a_meridian_switchgear:delivery_terms",
+          "bid_id": "vendor_a_meridian_switchgear",
+          "type": "delivery_terms",
+          "status": "present",
+          "params": {
+            "incoterm_or_fob": "FOB Destination",
+            "freight_included": true
+          },
+          "sources": [
+            {
+              "doc_id": "vendor_a_meridian_switchgear.pdf",
+              "page": 2,
+              "line": 12,
+              "quote": "Equipment shall be delivered FOB Destination (Project Alpha jobsite), with standard flatbed freight and transit insurance\nincluded in the quoted base price. Offloading and rigging at site remain Buyer's responsibility.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": false,
+          "note": "Standard flatbed freight and transit insurance are included. The buyer is responsible for offloading and rigging.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "vendor_a_meridian_switchgear:storage",
+          "bid_id": "vendor_a_meridian_switchgear",
+          "type": "storage",
+          "status": "present",
+          "params": {
+            "free_days": 30,
+            "fee_per_month": 4500
+          },
+          "sources": [
+            {
+              "doc_id": "vendor_a_meridian_switchgear.pdf",
+              "page": 3,
+              "line": 12,
+              "quote": "If Buyer is unable to accept delivery on the scheduled ship date, Seller will provide up to thirty (30) calendar days of\nclimate-controlled warehouse storage at no charge. Storage beyond thirty (30) days shall be invoiced at $4,500 per month\n(prorated weekly), plus double-handling charges if applicable.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": false,
+          "note": "Paid storage is prorated weekly. Double-handling charges may apply and are not quantified.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "vendor_a_meridian_switchgear:cancellation",
+          "bid_id": "vendor_a_meridian_switchgear",
+          "type": "cancellation",
+          "status": "present",
+          "params": {
+            "fee_pct": 20.0,
+            "schedule_note": "For buyer cancellation for convenience after engineering release, the fee is the greater of 20% of total contract value or actual documented costs plus reasonable profit."
+          },
+          "sources": [
+            {
+              "doc_id": "vendor_a_meridian_switchgear.pdf",
+              "page": 3,
+              "line": 16,
+              "quote": "In the event Buyer cancels this order for convenience after engineering release, Buyer shall pay a cancellation fee equal to\ntwenty percent (20%) of the total contract value, or actual documented costs plus reasonable profit, whichever is greater.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": false,
+          "note": "The 20% fee is a floor, not a cap. No cancellation fee is stated for the period before engineering release.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "vendor_a_meridian_switchgear:change_order_rates",
+          "bid_id": "vendor_a_meridian_switchgear",
+          "type": "change_order_rates",
+          "status": "present",
+          "params": {
+            "labor_rate_per_hour": 185,
+            "markup_pct": 15.0
+          },
+          "sources": [
+            {
+              "doc_id": "vendor_a_meridian_switchgear.pdf",
+              "page": 3,
+              "line": 19,
+              "quote": "Buyer-directed engineering or scope changes after submittal freeze shall be billed on a time-and-materials basis at a\nstandard engineering/shop labor rate of $185 per hour plus a fifteen percent (15%) markup on purchased materials and\nsubcontracted services.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": false,
+          "note": "The rates apply to buyer-directed changes after submittal freeze. The markup applies to purchased materials and subcontracted services.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "vendor_a_meridian_switchgear:lead_time",
+          "bid_id": "vendor_a_meridian_switchgear",
+          "type": "lead_time",
+          "status": "present",
+          "params": {
+            "weeks_min": 36,
+            "weeks_max": 40,
+            "basis": "ARO"
+          },
+          "sources": [
+            {
+              "doc_id": "vendor_a_meridian_switchgear.pdf",
+              "page": 2,
+              "line": 9,
+              "quote": "Estimated manufacturing lead time is thirty-six (36) to forty (40) weeks ARO (after receipt of an unconditional Purchase\nOrder and initial milestone payment). Submittal drawings will be issued within four (4) weeks ARO.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": true,
+          "note": "The range is a manufacturing estimate, not a delivery commitment. The clock starts once the seller receives both the unconditional purchase order and the initial milestone payment.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "vendor_a_meridian_switchgear:startup_commissioning",
+          "bid_id": "vendor_a_meridian_switchgear",
+          "type": "startup_commissioning",
+          "status": "present",
+          "params": {
+            "included": true
+          },
+          "sources": [
+            {
+              "doc_id": "vendor_a_meridian_switchgear.pdf",
+              "page": 1,
+              "line": 20,
+              "quote": "04 On-Site Startup, Functional Testing, and Commissioning Support (Included) 1 Lot $75,000",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "vendor_a_meridian_switchgear.pdf",
+              "page": 1,
+              "line": 27,
+              "quote": "Field startup and commissioning services by a certified Meridian field\nengineer are included in the base price above.",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "vendor_a_meridian_switchgear.pdf",
+              "page": 3,
+              "line": 24,
+              "quote": "Third-party NETA acceptance testing and utility interconnect fees are excluded.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": false,
+          "note": "On-site startup, functional testing, and commissioning support are included as a lump-sum line item, not a daily rate. Third-party NETA acceptance testing and utility interconnect fees are excluded.",
+          "dropped_claims": []
+        }
+      ],
+      "model": "gpt-6.2-sol",
+      "cost_usd": 0.026644,
+      "latency_s": 24.583,
+      "cached": false
+    },
+    {
+      "bid_id": "vendor_b_kestrel_electrics",
+      "vendor": "Kestrel Electrics Corp.",
+      "doc_id": "vendor_b_kestrel_electrics.pdf",
+      "clauses": [
+        {
+          "clause_id": "vendor_b_kestrel_electrics:base_price",
+          "bid_id": "vendor_b_kestrel_electrics",
+          "type": "base_price",
+          "status": "present",
+          "params": {
+            "total": 1680000,
+            "currency": "USD"
+          },
+          "sources": [
+            {
+              "doc_id": "vendor_b_kestrel_electrics.pdf",
+              "page": 1,
+              "line": 17,
+              "quote": "TOTAL Firm Total Package Price (USD) $1,680,000",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "vendor_b_kestrel_electrics.pdf",
+              "page": 1,
+              "line": 18,
+              "quote": "Lump-Sum Base Price: $1,680,000 USD (One Million Six Hundred Eighty Thousand US Dollars), inclusive of freight, factory\nwitness testing, and on-site startup and commissioning.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": true,
+          "note": "The lump sum includes freight, factory witness testing, and on-site startup and commissioning. Section 3.3 separately permits limited commodity escalation.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "vendor_b_kestrel_electrics:price_validity",
+          "bid_id": "vendor_b_kestrel_electrics",
+          "type": "price_validity",
+          "status": "present",
+          "params": {
+            "days": 90,
+            "expiry_date": "2027-02-18"
+          },
+          "sources": [
+            {
+              "doc_id": "vendor_b_kestrel_electrics.pdf",
+              "page": 2,
+              "line": 5,
+              "quote": "Pricing and terms in this proposal are valid for ninety (90) calendar days from the proposal date of November 20, 2026\n(through February 18, 2027).",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": true,
+          "note": "The validity period is measured in calendar days from the proposal date.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "vendor_b_kestrel_electrics:escalation",
+          "bid_id": "vendor_b_kestrel_electrics",
+          "type": "escalation",
+          "status": "present",
+          "params": {
+            "index": "COMEX Copper & Steel composite index",
+            "share_pct": 15.0,
+            "cap_pct": 2.0,
+            "until": "delivery",
+            "trigger_pct": 5.0
+          },
+          "sources": [
+            {
+              "doc_id": "vendor_b_kestrel_electrics.pdf",
+              "page": 2,
+              "line": 11,
+              "quote": "Kestrel absorbs normal commodity fluctuations through our forward hedging program. Any commodity escalation is strictly\nlimited to copper and steel representing fifteen percent (15%) of base price, applies only if the COMEX Copper & Steel\ncomposite index rises by more than five percent (5%) above the quotation-date baseline prior to delivery, and is hard-capped\nat a maximum of two percent (2%) of total contract value.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": true,
+          "note": "The trigger is strictly greater than 5% above the quotation-date baseline. The exposed share is measured against base price; the cap is measured against total contract value.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "vendor_b_kestrel_electrics:tariff_passthrough",
+          "bid_id": "vendor_b_kestrel_electrics",
+          "type": "tariff_passthrough",
+          "status": "present",
+          "params": {
+            "applies": false,
+            "note": "Applicable customs duties, import tariffs, and federal excise taxes are included in the quoted price."
+          },
+          "sources": [
+            {
+              "doc_id": "vendor_b_kestrel_electrics.pdf",
+              "page": 2,
+              "line": 16,
+              "quote": "All applicable customs duties, import tariffs, and federal excise taxes are included in the quoted price. No tariff pass-through\nor duty surcharge applies to this contract.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": false,
+          "note": "The quotation expressly excludes tariff pass-through and duty surcharges.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "vendor_b_kestrel_electrics:payment_terms",
+          "bid_id": "vendor_b_kestrel_electrics",
+          "type": "payment_terms",
+          "status": "present",
+          "params": {
+            "deposit_pct": 10.0,
+            "milestones": [
+              "10% upon Purchase Order issuance",
+              "80% upon delivery to the jobsite",
+              "10% upon successful commissioning"
+            ],
+            "net_days": 45
+          },
+          "sources": [
+            {
+              "doc_id": "vendor_b_kestrel_electrics.pdf",
+              "page": 2,
+              "line": 22,
+              "quote": "Payment terms are: ten percent (10%) deposit upon Purchase Order issuance; eighty percent (80%) upon delivery to the\njobsite; and ten percent (10%) upon successful commissioning, all invoices payable net forty-five (45) days.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": false,
+          "note": "Net 45 applies to all invoices, including the deposit invoice.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "vendor_b_kestrel_electrics:liquidated_damages",
+          "bid_id": "vendor_b_kestrel_electrics",
+          "type": "liquidated_damages",
+          "status": "present",
+          "params": {
+            "rate_per_week_pct": 0.5,
+            "cap_pct": 10.0,
+            "excluded": false
+          },
+          "sources": [
+            {
+              "doc_id": "vendor_b_kestrel_electrics.pdf",
+              "page": 3,
+              "line": 5,
+              "quote": "Kestrel accepts liquidated damages for unexcused delivery delays at zero point five percent (0.5%) of the contract value per\nweek of delay, subject to an aggregate cap of ten percent (10%) of the total Purchase Order price.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": true,
+          "note": "Applies to unexcused delivery delays. The weekly rate is based on contract value; the aggregate cap is based on total purchase order price.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "vendor_b_kestrel_electrics:warranty",
+          "bid_id": "vendor_b_kestrel_electrics",
+          "type": "warranty",
+          "status": "present",
+          "params": {
+            "months": 24,
+            "starts": "energization"
+          },
+          "sources": [
+            {
+              "doc_id": "vendor_b_kestrel_electrics.pdf",
+              "page": 3,
+              "line": 8,
+              "quote": "Kestrel provides a full twenty-four (24) month parts-and-labor warranty commencing on the date of system energization at\nProject Alpha.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": false,
+          "note": "Covers parts and labor. No alternative shipment-based warranty period is stated.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "vendor_b_kestrel_electrics:delivery_terms",
+          "bid_id": "vendor_b_kestrel_electrics",
+          "type": "delivery_terms",
+          "status": "present",
+          "params": {
+            "incoterm_or_fob": "DDP",
+            "freight_included": true
+          },
+          "sources": [
+            {
+              "doc_id": "vendor_b_kestrel_electrics.pdf",
+              "page": 2,
+              "line": 19,
+              "quote": "Equipment is quoted DDP (Delivered Duty Paid) Project Alpha Jobsite, with dedicated air-ride freight and full replacement\ntransit insurance included.",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "vendor_b_kestrel_electrics.pdf",
+              "page": 3,
+              "line": 20,
+              "quote": "Site offloading crane, housekeeping pads, and external conduit/cable terminations are by Buyer.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": false,
+          "note": "Delivery is to the project jobsite. Dedicated air-ride freight and full replacement transit insurance are included; the buyer provides the offloading crane.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "vendor_b_kestrel_electrics:storage",
+          "bid_id": "vendor_b_kestrel_electrics",
+          "type": "storage",
+          "status": "present",
+          "params": {
+            "free_days": 60,
+            "fee_per_month": 1500
+          },
+          "sources": [
+            {
+              "doc_id": "vendor_b_kestrel_electrics.pdf",
+              "page": 3,
+              "line": 11,
+              "quote": "Should the jobsite not be ready to receive equipment on the agreed ship date, Kestrel provides sixty (60) calendar days of\nindoor conditioned storage free of charge. Thereafter, storage is billed at $1,500 per month.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": false,
+          "note": "Free indoor conditioned storage applies when the jobsite cannot receive the equipment on the agreed ship date. A flat monthly fee applies after the free period.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "vendor_b_kestrel_electrics:cancellation",
+          "bid_id": "vendor_b_kestrel_electrics",
+          "type": "cancellation",
+          "status": "present",
+          "params": {
+            "fee_pct": 10.0,
+            "schedule_note": "Buyer may cancel for convenience before final assembly for 10% of the Purchase Order value. No terms are stated for cancellation at or after final assembly."
+          },
+          "sources": [
+            {
+              "doc_id": "vendor_b_kestrel_electrics.pdf",
+              "page": 3,
+              "line": 14,
+              "quote": "Prior to final assembly, Buyer may cancel for convenience subject to a cancellation fee of ten percent (10%) of the Purchase\nOrder value.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": false,
+          "note": "The stated fee applies only to the pre-final-assembly cancellation right.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "vendor_b_kestrel_electrics:change_order_rates",
+          "bid_id": "vendor_b_kestrel_electrics",
+          "type": "change_order_rates",
+          "status": "present",
+          "params": {
+            "labor_rate_per_hour": 150,
+            "markup_pct": 10.0
+          },
+          "sources": [
+            {
+              "doc_id": "vendor_b_kestrel_electrics.pdf",
+              "page": 3,
+              "line": 17,
+              "quote": "Authorized scope modifications after design freeze will be priced at $150 per hour for engineering and shop labor, plus a ten\npercent (10%) markup on direct materials.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": false,
+          "note": "These rates apply to authorized scope changes after design freeze. The labor rate covers engineering and shop labor; the markup applies to direct materials.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "vendor_b_kestrel_electrics:lead_time",
+          "bid_id": "vendor_b_kestrel_electrics",
+          "type": "lead_time",
+          "status": "present",
+          "params": {
+            "weeks_min": 30,
+            "weeks_max": 34,
+            "basis": "ARO"
+          },
+          "sources": [
+            {
+              "doc_id": "vendor_b_kestrel_electrics.pdf",
+              "page": 2,
+              "line": 8,
+              "quote": "Committed manufacturing lead time is thirty (30) to thirty-four (34) weeks ARO (after receipt of Purchase Order).",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": true,
+          "note": "The stated range is for manufacturing, not transit or jobsite delivery.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "vendor_b_kestrel_electrics:startup_commissioning",
+          "bid_id": "vendor_b_kestrel_electrics",
+          "type": "startup_commissioning",
+          "status": "present",
+          "params": {
+            "included": true
+          },
+          "sources": [
+            {
+              "doc_id": "vendor_b_kestrel_electrics.pdf",
+              "page": 1,
+              "line": 16,
+              "quote": "4 Field Startup, Commissioning & Operator Training (Included) 1 Lot $68,000",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "vendor_b_kestrel_electrics.pdf",
+              "page": 1,
+              "line": 22,
+              "quote": "Full factory-authorized startup\nand commissioning (up to ten (10) engineer-days on site) is included in the base contract price.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": false,
+          "note": "The package includes operator training and up to 10 on-site engineer-days of factory-authorized startup and commissioning. The $68,000 line item is a lump sum, not a daily rate.",
+          "dropped_claims": []
+        }
+      ],
+      "model": "gpt-6.2-sol",
+      "cost_usd": 0.022282,
+      "latency_s": 20.542,
+      "cached": false
+    },
+    {
+      "bid_id": "vendor_c_ironclad_power",
+      "vendor": "Ironclad Switchgear Systems Pvt. Ltd.",
+      "doc_id": "vendor_c_ironclad_power.pdf",
+      "clauses": [
+        {
+          "clause_id": "vendor_c_ironclad_power:base_price",
+          "bid_id": "vendor_c_ironclad_power",
+          "type": "base_price",
+          "status": "present",
+          "params": {
+            "total": 1642000,
+            "currency": "USD"
+          },
+          "sources": [
+            {
+              "doc_id": "vendor_c_ironclad_power.pdf",
+              "page": 1,
+              "line": 19,
+              "quote": "Total Base Equipment Price (Ex-Works / FOB Factory) $1,642,000",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "vendor_c_ironclad_power.pdf",
+              "page": 1,
+              "line": 20,
+              "quote": "Quoted Base Price: USD 1,642,000 (One Million Six Hundred Forty-Two Thousand US Dollars), exclusive of ocean/inland freight,\ncustoms clearance, site commissioning, and metal price variations per Page 3.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": true,
+          "note": "The base price excludes freight, customs clearance, site commissioning, and metal price adjustments.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "vendor_c_ironclad_power:price_validity",
+          "bid_id": "vendor_c_ironclad_power",
+          "type": "price_validity",
+          "status": "present",
+          "params": {
+            "days": 30,
+            "expiry_date": "2026-12-20"
+          },
+          "sources": [
+            {
+              "doc_id": "vendor_c_ironclad_power.pdf",
+              "page": 2,
+              "line": 11,
+              "quote": "this quotation is valid for thirty (30) calendar days only from the\ndate of issue (expiring December 20, 2026), after which all prices and delivery slots automatically lapse and require formal requotation.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": true,
+          "note": "Both pricing and delivery slots lapse at expiry; a formal requotation is required.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "vendor_c_ironclad_power:escalation",
+          "bid_id": "vendor_c_ironclad_power",
+          "type": "escalation",
+          "status": "present",
+          "params": {
+            "index": "LME Copper and HRC Steel",
+            "share_pct": 45.0,
+            "until": "shipment",
+            "trigger_pct": 0.0,
+            "cap_pct": null
+          },
+          "sources": [
+            {
+              "doc_id": "vendor_c_ironclad_power.pdf",
+              "page": 3,
+              "line": 11,
+              "quote": "Quoted prices are subject to uncapped commodity price escalation until shipment based on the LME Copper and HRC Steel benchmark\nindices. Price variation applies to forty-five percent (45%) of the total contract value with zero percent (0%) deadband trigger and no\nupper cap or ceiling whatsoever. Final escalation adjustment shall be invoiced prior to factory release.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": true,
+          "note": "The adjustment is uncapped and is invoiced before factory release.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "vendor_c_ironclad_power:tariff_passthrough",
+          "bid_id": "vendor_c_ironclad_power",
+          "type": "tariff_passthrough",
+          "status": "present",
+          "params": {
+            "applies": true,
+            "note": "Buyer pays existing and newly introduced US import tariffs, Section 301/232 duties, anti-dumping levies, and customs brokerage fees."
+          },
+          "sources": [
+            {
+              "doc_id": "vendor_c_ironclad_power.pdf",
+              "page": 3,
+              "line": 15,
+              "quote": "All US import tariffs, Section 301/232 duties, anti-dumping levies, and customs brokerage fees—whether currently enacted or introduced\nafter quotation date—shall be passed through to and paid by Buyer.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": false,
+          "note": "The pass-through covers charges introduced after the quotation date as well as existing charges.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "vendor_c_ironclad_power:payment_terms",
+          "bid_id": "vendor_c_ironclad_power",
+          "type": "payment_terms",
+          "status": "present",
+          "params": {
+            "deposit_pct": 30.0,
+            "milestones": [
+              "30% advance deposit with purchase order",
+              "60% before factory dispatch against proforma invoice",
+              "10% net 15 days from the bill of lading date"
+            ],
+            "net_days": 15
+          },
+          "sources": [
+            {
+              "doc_id": "vendor_c_ironclad_power.pdf",
+              "page": 3,
+              "line": 8,
+              "quote": "Payment shall be by irrevocable wire transfer in USD: thirty percent (30%) advance deposit with Purchase Order; sixty percent (60%)\npayable prior to factory dispatch against proforma invoice; and ten percent (10%) payable net fifteen (15) days from bill of lading date.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": false,
+          "note": "Payment is by irrevocable USD wire transfer. The net term applies only to the final installment.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "vendor_c_ironclad_power:liquidated_damages",
+          "bid_id": "vendor_c_ironclad_power",
+          "type": "liquidated_damages",
+          "status": "present",
+          "params": {
+            "excluded": true
+          },
+          "sources": [
+            {
+              "doc_id": "vendor_c_ironclad_power.pdf",
+              "page": 4,
+              "line": 5,
+              "quote": "Delivery schedules are good-faith estimates only and time is not of the essence. Vendor expressly excludes all liquidated damages, delay\npenalties, back-charges, and consequential or indirect damages of any nature arising from late delivery.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": true,
+          "note": "The exclusion also covers delay penalties, back-charges, and consequential or indirect damages arising from late delivery.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "vendor_c_ironclad_power:warranty",
+          "bid_id": "vendor_c_ironclad_power",
+          "type": "warranty",
+          "status": "present",
+          "params": {
+            "months": 12,
+            "starts": "shipment"
+          },
+          "sources": [
+            {
+              "doc_id": "vendor_c_ironclad_power.pdf",
+              "page": 4,
+              "line": 8,
+              "quote": "Vendor warrants the equipment to be free from manufacturing defects for twelve (12) months from shipment (date of factory bill of\nlading). Repair or replacement is strictly Ex-Works Pune; field removal and reinstallation labor are excluded.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": false,
+          "note": "The factory bill of lading date starts the warranty. Repair or replacement is ex works; field removal and reinstallation labor are excluded.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "vendor_c_ironclad_power:delivery_terms",
+          "bid_id": "vendor_c_ironclad_power",
+          "type": "delivery_terms",
+          "status": "present",
+          "params": {
+            "incoterm_or_fob": "FOB Factory",
+            "freight_included": false
+          },
+          "sources": [
+            {
+              "doc_id": "vendor_c_ironclad_power.pdf",
+              "page": 1,
+              "line": 19,
+              "quote": "Total Base Equipment Price (Ex-Works / FOB Factory) $1,642,000",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "vendor_c_ironclad_power.pdf",
+              "page": 3,
+              "line": 5,
+              "quote": "All equipment is quoted FOB Factory (Pune Works); freight is excluded. Risk of loss transfers to Buyer upon readiness for loading at\nVendor's factory gate. Ocean shipping, marine insurance, port handling, and US inland transport are entirely for Buyer's account.",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "vendor_c_ironclad_power.pdf",
+              "page": 4,
+              "line": 17,
+              "quote": "Freight, marine insurance, import customs duties, and drayage are excluded.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": false,
+          "note": "The pricing summary uses both labels, but the specific delivery clause states FOB Factory and transfers risk when the equipment is ready for loading at the factory gate.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "vendor_c_ironclad_power:storage",
+          "bid_id": "vendor_c_ironclad_power",
+          "type": "storage",
+          "status": "present",
+          "params": {
+            "free_days": 14,
+            "fee_pct_per_month": 1.5
+          },
+          "sources": [
+            {
+              "doc_id": "vendor_c_ironclad_power.pdf",
+              "page": 3,
+              "line": 18,
+              "quote": "Buyer must arrange pickup within fourteen (14) calendar days of Vendor's Notice of Readiness for Dispatch. Thereafter, factory storage\nand insurance charges shall accrue at one point five percent (1.5%) of the total order value per month (or fraction thereof).",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": false,
+          "note": "The pickup period starts at the dispatch-readiness notice. Afterward, the storage and insurance charge applies to the total order value for each month or fraction of a month.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "vendor_c_ironclad_power:cancellation",
+          "bid_id": "vendor_c_ironclad_power",
+          "type": "cancellation",
+          "status": "present",
+          "params": {
+            "fee_pct": 35.0,
+            "schedule_note": "Orders become non-cancellable once engineering begins. If Buyer nevertheless cancels, a minimum of 35% of the contract price is immediately due."
+          },
+          "sources": [
+            {
+              "doc_id": "vendor_c_ironclad_power.pdf",
+              "page": 4,
+              "line": 11,
+              "quote": "Orders are non-cancellable once engineering commences. If Buyer nevertheless elects to cancel, a minimum cancellation fee of\nthirty-five percent (35%) of the contract price shall be immediately due.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": false,
+          "note": "The stated fee is a minimum, not a cap. No pre-engineering cancellation fee is stated.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "vendor_c_ironclad_power:change_order_rates",
+          "bid_id": "vendor_c_ironclad_power",
+          "type": "change_order_rates",
+          "status": "present",
+          "params": {
+            "labor_rate_per_hour": 245,
+            "markup_pct": 25.0
+          },
+          "sources": [
+            {
+              "doc_id": "vendor_c_ironclad_power.pdf",
+              "page": 4,
+              "line": 14,
+              "quote": "Any technical modifications after Purchase Order acceptance shall be charged at $245 per hour for engineering/manufacturing labor plus\na twenty-five percent (25%) markup on materials.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": false,
+          "note": "The labor rate and materials markup apply to technical modifications after purchase order acceptance.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "vendor_c_ironclad_power:lead_time",
+          "bid_id": "vendor_c_ironclad_power",
+          "type": "lead_time",
+          "status": "present",
+          "params": {
+            "weeks_min": 44,
+            "weeks_max": 50,
+            "basis": "after_approved_drawings"
+          },
+          "sources": [
+            {
+              "doc_id": "vendor_c_ironclad_power.pdf",
+              "page": 2,
+              "line": 7,
+              "quote": "Manufacturing and factory dispatch lead time is forty-four (44) to fifty (50) weeks after approved drawings (specifically, from the date of\nVendor's receipt of Buyer's unconditional written approval of final GA and schematic drawings, plus clearance of the advance deposit).",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "vendor_c_ironclad_power.pdf",
+              "page": 2,
+              "line": 9,
+              "quote": "Engineering submittal preparation and Buyer review cycles are excluded from the manufacturing period.",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "vendor_c_ironclad_power.pdf",
+              "page": 4,
+              "line": 5,
+              "quote": "Delivery schedules are good-faith estimates only and time is not of the essence.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": true,
+          "note": "The estimate covers manufacturing through factory dispatch, not site delivery. It requires both written drawing approval and deposit clearance, and excludes submittal preparation and buyer review.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "vendor_c_ironclad_power:startup_commissioning",
+          "bid_id": "vendor_c_ironclad_power",
+          "type": "startup_commissioning",
+          "status": "present",
+          "params": {
+            "included": false,
+            "rate_per_day": 2800
+          },
+          "sources": [
+            {
+              "doc_id": "vendor_c_ironclad_power.pdf",
+              "page": 2,
+              "line": 14,
+              "quote": "Site erection, testing, startup, and commissioning are strictly excluded from the base equipment price. If requested by Buyer, Vendor can\ndepute a commissioning specialist on a per-diem basis at $2,800 per day plus round-trip business airfare, visa, lodging, and local\ntransport.",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "vendor_c_ironclad_power.pdf",
+              "page": 4,
+              "line": 18,
+              "quote": "On-site commissioning, NETA testing, and field supervision are excluded.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": false,
+          "note": "A commissioning specialist is available on request at the daily rate plus airfare, visa, lodging, and local transport.",
+          "dropped_claims": []
+        }
+      ],
+      "model": "gpt-6.2-sol",
+      "cost_usd": 0.025762,
+      "latency_s": 23.703,
+      "cached": false
+    },
+    {
+      "bid_id": "vendor_d_solstice_grid",
+      "vendor": "Solstice Grid Technologies Inc.",
+      "doc_id": "vendor_d_solstice_grid.pdf",
+      "clauses": [
+        {
+          "clause_id": "vendor_d_solstice_grid:base_price",
+          "bid_id": "vendor_d_solstice_grid",
+          "type": "base_price",
+          "status": "present",
+          "params": {
+            "total": 1865000,
+            "currency": "USD"
+          },
+          "sources": [
+            {
+              "doc_id": "vendor_d_solstice_grid.pdf",
+              "page": 1,
+              "line": 18,
+              "quote": "Total Base Price: $1,865,000 USD (One Million Eight Hundred Sixty-Five Thousand US Dollars).",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "vendor_d_solstice_grid.pdf",
+              "page": 3,
+              "line": 16,
+              "quote": "Applicable state and local sales taxes are excluded and will be billed as required by law.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": true,
+          "note": "The quoted base price excludes applicable state and local sales taxes.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "vendor_d_solstice_grid:price_validity",
+          "bid_id": "vendor_d_solstice_grid",
+          "type": "price_validity",
+          "status": "present",
+          "params": {
+            "days": 60,
+            "expiry_date": "2027-01-19"
+          },
+          "sources": [
+            {
+              "doc_id": "vendor_d_solstice_grid.pdf",
+              "page": 2,
+              "line": 5,
+              "quote": "This proposal remains valid for sixty (60) days from November 20, 2026 (through January 19, 2027).",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": true,
+          "note": "The offer is valid through the stated expiry date.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "vendor_d_solstice_grid:escalation",
+          "bid_id": "vendor_d_solstice_grid",
+          "type": "escalation",
+          "status": "present",
+          "params": {
+            "index": "Copper and Steel producer price index",
+            "share_pct": 25.0,
+            "cap_pct": 4.0,
+            "until": "shipment",
+            "trigger_pct": 2.0
+          },
+          "sources": [
+            {
+              "doc_id": "vendor_d_solstice_grid.pdf",
+              "page": 2,
+              "line": 14,
+              "quote": "Price escalation tied to the Copper and Steel producer price index applies to twenty-five percent (25%) of the base contract\nprice through shipment, only for index increases exceeding a two percent (2%) trigger, and is capped at a maximum of four\npercent (4%) of the base contract price.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": true,
+          "note": "Escalation applies only when the index increase exceeds the trigger. The cap is measured against the full base contract price.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "vendor_d_solstice_grid:tariff_passthrough",
+          "bid_id": "vendor_d_solstice_grid",
+          "type": "tariff_passthrough",
+          "status": "present",
+          "params": {
+            "applies": false,
+            "note": "No import tariff pass-through applies; switchgear enclosures and bus assemblies are domestically fabricated."
+          },
+          "sources": [
+            {
+              "doc_id": "vendor_d_solstice_grid.pdf",
+              "page": 2,
+              "line": 18,
+              "quote": "All SG-480X enclosures and bus assemblies are domestically fabricated; no import tariff pass-through applies to this\nquotation.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": false,
+          "note": "Import tariff pass-through is expressly excluded.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "vendor_d_solstice_grid:payment_terms",
+          "bid_id": "vendor_d_solstice_grid",
+          "type": "payment_terms",
+          "status": "present",
+          "params": {
+            "deposit_pct": 20.0,
+            "milestones": [
+              "20% deposit upon Purchase Order",
+              "70% upon factory shipment",
+              "10% net 30 days after delivery"
+            ],
+            "net_days": 30
+          },
+          "sources": [
+            {
+              "doc_id": "vendor_d_solstice_grid.pdf",
+              "page": 2,
+              "line": 11,
+              "quote": "Terms of payment: twenty percent (20%) deposit upon Purchase Order; seventy percent (70%) upon factory shipment; and\nten percent (10%) net thirty (30) days after delivery.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": false,
+          "note": "The net payment period applies only to the final installment and runs from delivery.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "vendor_d_solstice_grid:liquidated_damages",
+          "bid_id": "vendor_d_solstice_grid",
+          "type": "liquidated_damages",
+          "status": "silent",
+          "params": {},
+          "sources": [],
+          "confidence": 0.8,
+          "needs_human": true,
+          "critical": true,
+          "note": "The quotation neither provides for nor expressly excludes liquidated damages.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "vendor_d_solstice_grid:warranty",
+          "bid_id": "vendor_d_solstice_grid",
+          "type": "warranty",
+          "status": "present",
+          "params": {
+            "months": 18,
+            "starts": "delivery"
+          },
+          "sources": [
+            {
+              "doc_id": "vendor_d_solstice_grid.pdf",
+              "page": 3,
+              "line": 5,
+              "quote": "Solstice warrants the SG-480X equipment against defects in material and workmanship for eighteen (18) months from\ndelivery to the project site.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": false,
+          "note": "The warranty covers defects in material and workmanship and starts at delivery to the project site.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "vendor_d_solstice_grid:delivery_terms",
+          "bid_id": "vendor_d_solstice_grid",
+          "type": "delivery_terms",
+          "status": "present",
+          "params": {
+            "incoterm_or_fob": "FOB Destination",
+            "freight_included": true
+          },
+          "sources": [
+            {
+              "doc_id": "vendor_d_solstice_grid.pdf",
+              "page": 2,
+              "line": 9,
+              "quote": "Pricing is FOB Destination (Project Alpha site) with domestic overland freight included.",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "vendor_d_solstice_grid.pdf",
+              "page": 3,
+              "line": 14,
+              "quote": "Offloading, rigging, and final anchoring to concrete pads are by Buyer's electrical contractor.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": false,
+          "note": "Domestic overland freight to the project site is included; the buyer's electrical contractor handles offloading, rigging, and final anchoring.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "vendor_d_solstice_grid:storage",
+          "bid_id": "vendor_d_solstice_grid",
+          "type": "storage",
+          "status": "silent",
+          "params": {},
+          "sources": [],
+          "confidence": 0.8,
+          "needs_human": false,
+          "critical": false,
+          "note": "No storage terms or fees are stated.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "vendor_d_solstice_grid:cancellation",
+          "bid_id": "vendor_d_solstice_grid",
+          "type": "cancellation",
+          "status": "present",
+          "params": {
+            "fee_pct": 15.0,
+            "schedule_note": "A flat cancellation fee applies to the total order value when the buyer cancels by written notice; no tiered schedule is stated."
+          },
+          "sources": [
+            {
+              "doc_id": "vendor_d_solstice_grid.pdf",
+              "page": 3,
+              "line": 8,
+              "quote": "Buyer may cancel this Purchase Order upon written notice subject to a fifteen percent (15%) cancellation fee applied to the\ntotal order value.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": false,
+          "note": "The fee is based on the total order value.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "vendor_d_solstice_grid:change_order_rates",
+          "bid_id": "vendor_d_solstice_grid",
+          "type": "change_order_rates",
+          "status": "present",
+          "params": {
+            "labor_rate_per_hour": 195,
+            "markup_pct": 15.0
+          },
+          "sources": [
+            {
+              "doc_id": "vendor_d_solstice_grid.pdf",
+              "page": 3,
+              "line": 11,
+              "quote": "Customer-requested changes after submittal approval are billed at $195 per hour for engineering and fabrication labor plus a\nfifteen percent (15%) material markup.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": false,
+          "note": "These rates apply to customer-requested changes after submittal approval. The hourly rate covers engineering and fabrication labor; the markup applies to materials.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "vendor_d_solstice_grid:lead_time",
+          "bid_id": "vendor_d_solstice_grid",
+          "type": "lead_time",
+          "status": "present",
+          "params": {
+            "weeks_min": 34,
+            "weeks_max": 38,
+            "basis": "ARO"
+          },
+          "sources": [
+            {
+              "doc_id": "vendor_d_solstice_grid.pdf",
+              "page": 2,
+              "line": 7,
+              "quote": "Standard production lead time is thirty-four (34) to thirty-eight (38) weeks ARO (after receipt of Purchase Order).",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": true,
+          "note": "The stated range is for production, not transit or site delivery.",
+          "dropped_claims": []
+        },
+        {
+          "clause_id": "vendor_d_solstice_grid:startup_commissioning",
+          "bid_id": "vendor_d_solstice_grid",
+          "type": "startup_commissioning",
+          "status": "present",
+          "params": {
+            "included": true
+          },
+          "sources": [
+            {
+              "doc_id": "vendor_d_solstice_grid.pdf",
+              "page": 1,
+              "line": 16,
+              "quote": "D On-Site Startup & Commissioning Package (Included) 1 Lot $75,000",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "vendor_d_solstice_grid.pdf",
+              "page": 1,
+              "line": 21,
+              "quote": "Startup and commissioning by Solstice field\nservice technicians is included in the lump-sum price.",
+              "match": "exact",
+              "match_score": 1.0
+            },
+            {
+              "doc_id": "vendor_d_solstice_grid.pdf",
+              "page": 3,
+              "line": 15,
+              "quote": "Third-party arc-flash study and NETA field acceptance testing are excluded.",
+              "match": "exact",
+              "match_score": 1.0
+            }
+          ],
+          "confidence": 0.95,
+          "needs_human": false,
+          "critical": false,
+          "note": "On-site startup and commissioning are included in the lump sum. No daily rate is stated. Third-party arc-flash study and NETA field acceptance testing are excluded.",
+          "dropped_claims": []
+        }
+      ],
+      "model": "gpt-6.2-sol",
+      "cost_usd": 0.019062,
+      "latency_s": 17.927,
+      "cached": false
+    }
+  ],
+  "exposures": [
+    {
+      "bid_id": "vendor_a_meridian_switchgear",
+      "base_price": 1785000.0,
+      "items": [
+        {
+          "clause_id": "vendor_a_meridian_switchgear:escalation",
+          "type": "escalation",
+          "usd_p10": 0.0,
+          "usd_p50": 0.0,
+          "usd_p90": 175386.4,
+          "formula": "base × share_pct (30.0%) × max(0, lognormal(drift=0.03t, vol=0.22√t) − 1 − trigger=3.0%) [UNCAPPED]; t = quote→shipment",
+          "inputs": [
+            {
+              "name": "base_price",
+              "value": 1785000.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_a_meridian_switchgear.pdf",
+                "page": 1,
+                "line": 21,
+                "quote": "TOTAL Total Lump-Sum Base Price (USD) $1,785,000",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "index",
+              "value": "COMEX Copper and CRU Steel",
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_a_meridian_switchgear.pdf",
+                "page": 2,
+                "line": 19,
+                "quote": "Quoted pricing is based on COMEX Copper and CRU Steel benchmark indices as of the quotation date. Commodity\nescalation applies to thirty percent (30%) of the base contract price through shipment, subject to a deadband trigger of three\npercent (3%) and a maximum price escalation cap of five percent (5%) of the base contract price.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "share_pct",
+              "value": "30%",
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_a_meridian_switchgear.pdf",
+                "page": 2,
+                "line": 19,
+                "quote": "Quoted pricing is based on COMEX Copper and CRU Steel benchmark indices as of the quotation date. Commodity\nescalation applies to thirty percent (30%) of the base contract price through shipment, subject to a deadband trigger of three\npercent (3%) and a maximum price escalation cap of five percent (5%) of the base contract price.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "trigger_pct",
+              "value": "3%",
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_a_meridian_switchgear.pdf",
+                "page": 2,
+                "line": 19,
+                "quote": "Quoted pricing is based on COMEX Copper and CRU Steel benchmark indices as of the quotation date. Commodity\nescalation applies to thirty percent (30%) of the base contract price through shipment, subject to a deadband trigger of three\npercent (3%) and a maximum price escalation cap of five percent (5%) of the base contract price.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "cap_pct",
+              "value": "uncapped",
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_a_meridian_switchgear.pdf",
+                "page": 2,
+                "line": 19,
+                "quote": "Quoted pricing is based on COMEX Copper and CRU Steel benchmark indices as of the quotation date. Commodity\nescalation applies to thirty percent (30%) of the base contract price through shipment, subject to a deadband trigger of three\npercent (3%) and a maximum price escalation cap of five percent (5%) of the base contract price.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "until",
+              "value": "shipment",
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_a_meridian_switchgear.pdf",
+                "page": 2,
+                "line": 19,
+                "quote": "Quoted pricing is based on COMEX Copper and CRU Steel benchmark indices as of the quotation date. Commodity\nescalation applies to thirty percent (30%) of the base contract price through shipment, subject to a deadband trigger of three\npercent (3%) and a maximum price escalation cap of five percent (5%) of the base contract price.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "commodity_annual_drift[copper+steel]",
+              "value": 0.0329,
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "commodity_annual_vol[copper+steel]",
+              "value": 0.2188,
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "lead_time_weeks_p10_p50_p90",
+              "value": [
+                38.3,
+                42.9,
+                50.5
+              ],
+              "origin": "forecast",
+              "source": null
+            }
+          ],
+          "unpriced": false,
+          "note": "Uncapped escalation exposure."
+        },
+        {
+          "clause_id": "vendor_a_meridian_switchgear:price_validity",
+          "type": "price_validity",
+          "usd_p10": 0.0,
+          "usd_p50": 0.0,
+          "usd_p90": 82594.0,
+          "formula": "I(award_date ~ U[2026-12-20, 2027-01-31] > expiry 2027-01-19) × base × U[2.0%, 6.0%] (P_expired=27%)",
+          "inputs": [
+            {
+              "name": "base_price",
+              "value": 1785000.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_a_meridian_switchgear.pdf",
+                "page": 1,
+                "line": 21,
+                "quote": "TOTAL Total Lump-Sum Base Price (USD) $1,785,000",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "quote_date",
+              "value": "2026-11-20",
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "expected_award_date",
+              "value": "2026-12-20",
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "award_date_latest",
+              "value": "2027-01-31",
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "expiry_date",
+              "value": "2027-01-19",
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_a_meridian_switchgear.pdf",
+                "page": 2,
+                "line": 5,
+                "quote": "This quotation shall remain valid and open for acceptance for sixty (60) calendar days from the quotation date of November\n20, 2026 (expiring January 19, 2027). Thereafter, pricing and manufacturing slot allocation are subject to written\nreconfirmation by Seller.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "requote_uplift_pct",
+              "value": [
+                0.02,
+                0.06
+              ],
+              "origin": "assumption",
+              "source": null
+            }
+          ],
+          "unpriced": false,
+          "note": "Quote expires 2027-01-19; 27% chance award occurs after expiry."
+        },
+        {
+          "clause_id": "vendor_a_meridian_switchgear:liquidated_damages",
+          "type": "liquidated_damages",
+          "usd_p10": 0.0,
+          "usd_p50": 0.0,
+          "usd_p90": 0.0,
+          "formula": "max(0, recovery_ref − recovery_actual) where slip = max(0, ship + 2w transit − need_on_site), reference = 0.5%/wk capped at 10%, actual = 0.50%/wk cap 7.5%; isolates exposure from weak LD terms",
+          "inputs": [
+            {
+              "name": "base_price",
+              "value": 1785000.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_a_meridian_switchgear.pdf",
+                "page": 1,
+                "line": 21,
+                "quote": "TOTAL Total Lump-Sum Base Price (USD) $1,785,000",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "need_on_site_date",
+              "value": "2027-11-15",
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "delay_cost_per_week",
+              "value": 85000.0,
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "transit_weeks",
+              "value": 2.0,
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "reference_ld_term",
+              "value": "0.5%/wk capped at 10%",
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "lead_time_weeks_p10_p50_p90",
+              "value": [
+                38.3,
+                42.9,
+                50.5
+              ],
+              "origin": "forecast",
+              "source": null
+            },
+            {
+              "name": "rate_per_week_pct",
+              "value": "0.5%",
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_a_meridian_switchgear.pdf",
+                "page": 2,
+                "line": 24,
+                "quote": "For unexcused delivery delays solely attributable to Seller exceeding a fourteen (14) day grace period beyond the committed\nship date, Seller agrees to liquidated damages at the rate of zero point five percent (0.5%) of the delayed equipment value\nper full week of delay, up to an aggregate maximum cap of seven point five percent (7.5%) of the total Purchase Order value.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "cap_pct",
+              "value": "7.5%",
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_a_meridian_switchgear.pdf",
+                "page": 2,
+                "line": 24,
+                "quote": "For unexcused delivery delays solely attributable to Seller exceeding a fourteen (14) day grace period beyond the committed\nship date, Seller agrees to liquidated damages at the rate of zero point five percent (0.5%) of the delayed equipment value\nper full week of delay, up to an aggregate maximum cap of seven point five percent (7.5%) of the total Purchase Order value.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            }
+          ],
+          "unpriced": false,
+          "note": "LD shortfall vs 0.5%/wk (10% cap) reference."
+        },
+        {
+          "clause_id": "vendor_a_meridian_switchgear:warranty",
+          "type": "warranty",
+          "usd_p10": 0.0,
+          "usd_p50": 0.0,
+          "usd_p90": 0.0,
+          "formula": "base × warranty_value_pct_per_year (1.50%/yr) × months_lost_before_energization / 12",
+          "inputs": [
+            {
+              "name": "base_price",
+              "value": 1785000.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_a_meridian_switchgear.pdf",
+                "page": 1,
+                "line": 21,
+                "quote": "TOTAL Total Lump-Sum Base Price (USD) $1,785,000",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "warranty_starts",
+              "value": "energization",
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_a_meridian_switchgear.pdf",
+                "page": 3,
+                "line": 5,
+                "quote": "Seller warrants all QX-480 Series equipment against defects in materials and workmanship for a period of twelve (12)\nmonths from energization or eighteen (18) months from shipment, whichever occurs first.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "energization_date",
+              "value": "2028-02-01",
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "warranty_value_pct_per_year",
+              "value": 0.015,
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "warranty_months",
+              "value": 12,
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_a_meridian_switchgear.pdf",
+                "page": 3,
+                "line": 5,
+                "quote": "Seller warrants all QX-480 Series equipment against defects in materials and workmanship for a period of twelve (12)\nmonths from energization or eighteen (18) months from shipment, whichever occurs first.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "alt_months_from_shipment",
+              "value": 18,
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_a_meridian_switchgear.pdf",
+                "page": 3,
+                "line": 5,
+                "quote": "Seller warrants all QX-480 Series equipment against defects in materials and workmanship for a period of twelve (12)\nmonths from energization or eighteen (18) months from shipment, whichever occurs first.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "lead_time_weeks_p10_p50_p90",
+              "value": [
+                38.3,
+                42.9,
+                50.5
+              ],
+              "origin": "forecast",
+              "source": null
+            }
+          ],
+          "unpriced": false,
+          "note": "Warranty aligns with energization; no pre-energization coverage erosion."
+        },
+        {
+          "clause_id": "vendor_a_meridian_switchgear:delivery_terms",
+          "type": "delivery_terms",
+          "usd_p10": 0.0,
+          "usd_p50": 0.0,
+          "usd_p90": 0.0,
+          "formula": "Freight included or delivery terms silent — $0 freight adder.",
+          "inputs": [
+            {
+              "name": "delivery_terms",
+              "value": {
+                "incoterm_or_fob": "FOB Destination",
+                "freight_included": true
+              },
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_a_meridian_switchgear.pdf",
+                "page": 2,
+                "line": 12,
+                "quote": "Equipment shall be delivered FOB Destination (Project Alpha jobsite), with standard flatbed freight and transit insurance\nincluded in the quoted base price. Offloading and rigging at site remain Buyer's responsibility.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            }
+          ],
+          "unpriced": false,
+          "note": "Freight included in base price."
+        },
+        {
+          "clause_id": "vendor_a_meridian_switchgear:storage",
+          "type": "storage",
+          "usd_p10": 0.0,
+          "usd_p50": 0.0,
+          "usd_p90": 9272.07,
+          "formula": "Bernoulli(p=0.30) × max(0, U[1, 4] mo − 30d/30) × $4,500/mo",
+          "inputs": [
+            {
+              "name": "site_not_ready_probability",
+              "value": 0.3,
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "site_not_ready_months",
+              "value": [
+                1.0,
+                4.0
+              ],
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "free_days",
+              "value": 30,
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_a_meridian_switchgear.pdf",
+                "page": 3,
+                "line": 12,
+                "quote": "If Buyer is unable to accept delivery on the scheduled ship date, Seller will provide up to thirty (30) calendar days of\nclimate-controlled warehouse storage at no charge. Storage beyond thirty (30) days shall be invoiced at $4,500 per month\n(prorated weekly), plus double-handling charges if applicable.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "fee_per_month",
+              "value": 4500.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_a_meridian_switchgear.pdf",
+                "page": 3,
+                "line": 12,
+                "quote": "If Buyer is unable to accept delivery on the scheduled ship date, Seller will provide up to thirty (30) calendar days of\nclimate-controlled warehouse storage at no charge. Storage beyond thirty (30) days shall be invoiced at $4,500 per month\n(prorated weekly), plus double-handling charges if applicable.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            }
+          ],
+          "unpriced": false,
+          "note": "Storage fees apply after 30 free days if site is not ready."
+        },
+        {
+          "clause_id": "vendor_a_meridian_switchgear:payment_terms",
+          "type": "payment_terms",
+          "usd_p10": 18796.38,
+          "usd_p50": 20200.66,
+          "usd_p90": 21910.03,
+          "formula": "deposit_pct (15%) × base × cost_of_capital (9.0%/yr) × (months_award_to_ship / 12)",
+          "inputs": [
+            {
+              "name": "base_price",
+              "value": 1785000.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_a_meridian_switchgear.pdf",
+                "page": 1,
+                "line": 21,
+                "quote": "TOTAL Total Lump-Sum Base Price (USD) $1,785,000",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "deposit_pct",
+              "value": "15%",
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_a_meridian_switchgear.pdf",
+                "page": 2,
+                "line": 15,
+                "quote": "Payment shall be made in US Dollars in accordance with the following milestone schedule: fifteen percent (15%)\nnon-refundable deposit upon Purchase Order issuance; twenty-five percent (25%) upon submittal drawing approval; fifty\npercent (50%) upon shipment from factory; and ten percent (10%) retention payable net thirty (30) days following delivery.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "cost_of_capital_annual",
+              "value": 0.09,
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "lead_time_weeks_p10_p50_p90",
+              "value": [
+                38.3,
+                42.9,
+                50.5
+              ],
+              "origin": "forecast",
+              "source": null
+            }
+          ],
+          "unpriced": false,
+          "note": "Financing cost of 15% upfront deposit held until shipment."
+        },
+        {
+          "clause_id": "vendor_a_meridian_switchgear:cancellation",
+          "type": "cancellation",
+          "usd_p10": 10710.0,
+          "usd_p50": 10710.0,
+          "usd_p90": 10710.0,
+          "formula": "cancel_probability (3.0%) × fee_pct (20%) × base (expected cost)",
+          "inputs": [
+            {
+              "name": "base_price",
+              "value": 1785000.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_a_meridian_switchgear.pdf",
+                "page": 1,
+                "line": 21,
+                "quote": "TOTAL Total Lump-Sum Base Price (USD) $1,785,000",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "fee_pct",
+              "value": "20%",
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_a_meridian_switchgear.pdf",
+                "page": 3,
+                "line": 16,
+                "quote": "In the event Buyer cancels this order for convenience after engineering release, Buyer shall pay a cancellation fee equal to\ntwenty percent (20%) of the total contract value, or actual documented costs plus reasonable profit, whichever is greater.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "cancel_probability",
+              "value": 0.03,
+              "origin": "assumption",
+              "source": null
+            }
+          ],
+          "unpriced": false,
+          "note": "Expected cancellation fee exposure at 3.0% cancellation probability."
+        },
+        {
+          "clause_id": "vendor_a_meridian_switchgear:change_order_rates",
+          "type": "change_order_rates",
+          "usd_p10": 0.0,
+          "usd_p50": 0.0,
+          "usd_p90": 0.0,
+          "formula": "U[120, 400] hrs × max(0, $185/hr − peer median $190/hr)",
+          "inputs": [
+            {
+              "name": "labor_rate_per_hour",
+              "value": 185.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_a_meridian_switchgear.pdf",
+                "page": 3,
+                "line": 19,
+                "quote": "Buyer-directed engineering or scope changes after submittal freeze shall be billed on a time-and-materials basis at a\nstandard engineering/shop labor rate of $185 per hour plus a fifteen percent (15%) markup on purchased materials and\nsubcontracted services.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "change_order_hours_expected",
+              "value": [
+                120.0,
+                400.0
+              ],
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "peer_median_labor_rate",
+              "value": 190.0,
+              "origin": "document",
+              "source": null
+            }
+          ],
+          "unpriced": false,
+          "note": "Labor rate ($185/hr) is at or below peer median ($190/hr)."
+        },
+        {
+          "clause_id": "vendor_a_meridian_switchgear:tariff_passthrough",
+          "type": "tariff_passthrough",
+          "usd_p10": 0.0,
+          "usd_p50": 0.0,
+          "usd_p90": 78994.83,
+          "formula": "Bernoulli(p=0.25) × U[5.0%, 15.0%] × imported_share (40%) × base",
+          "inputs": [
+            {
+              "name": "base_price",
+              "value": 1785000.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_a_meridian_switchgear.pdf",
+                "page": 1,
+                "line": 21,
+                "quote": "TOTAL Total Lump-Sum Base Price (USD) $1,785,000",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "tariff_passthrough_applies",
+              "value": true,
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_a_meridian_switchgear.pdf",
+                "page": 3,
+                "line": 8,
+                "quote": "Quoted pricing reflects customs duties and tariffs in effect on the quotation date. Buyer shall reimburse Seller at actual\ndocumented cost for any newly enacted or increased import tariffs, countervailing duties, or border taxes imposed on\nimported sub-components after the quotation date.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "tariff_change_probability",
+              "value": 0.25,
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "tariff_change_pct",
+              "value": [
+                0.05,
+                0.15
+              ],
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "imported_share",
+              "value": 0.4,
+              "origin": "assumption",
+              "source": null
+            }
+          ],
+          "unpriced": false,
+          "note": "New or increased tariffs/duties passed through to buyer."
+        },
+        {
+          "clause_id": "vendor_a_meridian_switchgear:startup_commissioning",
+          "type": "startup_commissioning",
+          "usd_p10": 0.0,
+          "usd_p50": 0.0,
+          "usd_p90": 0.0,
+          "formula": "Startup/commissioning included or silent — $0 adder.",
+          "inputs": [],
+          "unpriced": false,
+          "note": "Startup and commissioning included."
+        },
+        {
+          "clause_id": "vendor_a_meridian_switchgear:lead_time",
+          "type": "lead_time",
+          "usd_p10": 0.0,
+          "usd_p50": 0.0,
+          "usd_p90": 0.0,
+          "formula": "Schedule risk priced indirectly via escalation, liquidated_damages, warranty, and payment_terms.",
+          "inputs": [
+            {
+              "name": "quoted_lead_time",
+              "value": {
+                "weeks_min": 36,
+                "weeks_max": 40,
+                "basis": "ARO"
+              },
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_a_meridian_switchgear.pdf",
+                "page": 2,
+                "line": 9,
+                "quote": "Estimated manufacturing lead time is thirty-six (36) to forty (40) weeks ARO (after receipt of an unconditional Purchase\nOrder and initial milestone payment). Submittal drawings will be issued within four (4) weeks ARO.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "forecast_p10_p50_p90_weeks",
+              "value": [
+                38.3,
+                42.9,
+                50.5
+              ],
+              "origin": "forecast",
+              "source": null
+            }
+          ],
+          "unpriced": false,
+          "note": "Forecast lead time: 38.3–50.5 wks (P50 42.9 wks)."
+        }
+      ],
+      "total_p10": 30873.15,
+      "total_p50": 105127.27,
+      "total_p90": 256486.11,
+      "adjusted_p10": 1815873.15,
+      "adjusted_p50": 1890127.27,
+      "adjusted_p90": 2041486.11,
+      "lead_time": {
+        "equipment_class": "switchgear",
+        "quoted_weeks": [
+          36,
+          40
+        ],
+        "p10_weeks": 38.3,
+        "p50_weeks": 42.9,
+        "p90_weeks": 50.5,
+        "ship_date_p10": "2027-09-14",
+        "ship_date_p50": "2027-10-16",
+        "ship_date_p90": "2027-12-09",
+        "method": "split_conformal_ratio",
+        "coverage_heldout": 0.88,
+        "n_history": 84,
+        "drivers": [
+          "Historical switchgear median slip: 1.15x quoted (+15%) across 84 orders.",
+          "Vendor-tier median actual/quoted ratios: tier1: 1.09x, tier2: 1.17x, tier3: 1.20x.",
+          "Split-conformal calibration: fit on older 59 orders, calibrated on newer 25 orders (held-out P10–P90 empirical coverage: 88%)."
+        ],
+        "sources": [
+          "lead_time_history.csv (84 historical switchgear orders)"
+        ]
+      },
+      "unpriced_risks": []
+    },
+    {
+      "bid_id": "vendor_b_kestrel_electrics",
+      "base_price": 1680000.0,
+      "items": [
+        {
+          "clause_id": "vendor_b_kestrel_electrics:escalation",
+          "type": "escalation",
+          "usd_p10": 0.0,
+          "usd_p50": 0.0,
+          "usd_p90": 33600.0,
+          "formula": "base × share_pct (15.0%) × max(0, lognormal(drift=0.03t, vol=0.22√t) − 1 − trigger=5.0%) [min(..., base × 2.0% cap)]; t = quote→delivery",
+          "inputs": [
+            {
+              "name": "base_price",
+              "value": 1680000.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_b_kestrel_electrics.pdf",
+                "page": 1,
+                "line": 17,
+                "quote": "TOTAL Firm Total Package Price (USD) $1,680,000",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "index",
+              "value": "COMEX Copper & Steel composite index",
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_b_kestrel_electrics.pdf",
+                "page": 2,
+                "line": 11,
+                "quote": "Kestrel absorbs normal commodity fluctuations through our forward hedging program. Any commodity escalation is strictly\nlimited to copper and steel representing fifteen percent (15%) of base price, applies only if the COMEX Copper & Steel\ncomposite index rises by more than five percent (5%) above the quotation-date baseline prior to delivery, and is hard-capped\nat a maximum of two percent (2%) of total contract value.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "share_pct",
+              "value": "15%",
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_b_kestrel_electrics.pdf",
+                "page": 2,
+                "line": 11,
+                "quote": "Kestrel absorbs normal commodity fluctuations through our forward hedging program. Any commodity escalation is strictly\nlimited to copper and steel representing fifteen percent (15%) of base price, applies only if the COMEX Copper & Steel\ncomposite index rises by more than five percent (5%) above the quotation-date baseline prior to delivery, and is hard-capped\nat a maximum of two percent (2%) of total contract value.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "trigger_pct",
+              "value": "5%",
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_b_kestrel_electrics.pdf",
+                "page": 2,
+                "line": 11,
+                "quote": "Kestrel absorbs normal commodity fluctuations through our forward hedging program. Any commodity escalation is strictly\nlimited to copper and steel representing fifteen percent (15%) of base price, applies only if the COMEX Copper & Steel\ncomposite index rises by more than five percent (5%) above the quotation-date baseline prior to delivery, and is hard-capped\nat a maximum of two percent (2%) of total contract value.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "cap_pct",
+              "value": "2%",
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_b_kestrel_electrics.pdf",
+                "page": 2,
+                "line": 11,
+                "quote": "Kestrel absorbs normal commodity fluctuations through our forward hedging program. Any commodity escalation is strictly\nlimited to copper and steel representing fifteen percent (15%) of base price, applies only if the COMEX Copper & Steel\ncomposite index rises by more than five percent (5%) above the quotation-date baseline prior to delivery, and is hard-capped\nat a maximum of two percent (2%) of total contract value.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "until",
+              "value": "delivery",
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_b_kestrel_electrics.pdf",
+                "page": 2,
+                "line": 11,
+                "quote": "Kestrel absorbs normal commodity fluctuations through our forward hedging program. Any commodity escalation is strictly\nlimited to copper and steel representing fifteen percent (15%) of base price, applies only if the COMEX Copper & Steel\ncomposite index rises by more than five percent (5%) above the quotation-date baseline prior to delivery, and is hard-capped\nat a maximum of two percent (2%) of total contract value.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "commodity_annual_drift[copper+steel]",
+              "value": 0.0329,
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "commodity_annual_vol[copper+steel]",
+              "value": 0.2188,
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "lead_time_weeks_p10_p50_p90",
+              "value": [
+                32.3,
+                36.1,
+                42.5
+              ],
+              "origin": "forecast",
+              "source": null
+            }
+          ],
+          "unpriced": false,
+          "note": "Escalation capped at 2.0% of base."
+        },
+        {
+          "clause_id": "vendor_b_kestrel_electrics:price_validity",
+          "type": "price_validity",
+          "usd_p10": 0.0,
+          "usd_p50": 0.0,
+          "usd_p90": 0.0,
+          "formula": "I(award_date ~ U[2026-12-20, 2027-01-31] > expiry 2027-02-18) × base × U[2.0%, 6.0%] (P_expired=0%)",
+          "inputs": [
+            {
+              "name": "base_price",
+              "value": 1680000.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_b_kestrel_electrics.pdf",
+                "page": 1,
+                "line": 17,
+                "quote": "TOTAL Firm Total Package Price (USD) $1,680,000",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "quote_date",
+              "value": "2026-11-20",
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "expected_award_date",
+              "value": "2026-12-20",
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "award_date_latest",
+              "value": "2027-01-31",
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "expiry_date",
+              "value": "2027-02-18",
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_b_kestrel_electrics.pdf",
+                "page": 2,
+                "line": 5,
+                "quote": "Pricing and terms in this proposal are valid for ninety (90) calendar days from the proposal date of November 20, 2026\n(through February 18, 2027).",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "requote_uplift_pct",
+              "value": [
+                0.02,
+                0.06
+              ],
+              "origin": "assumption",
+              "source": null
+            }
+          ],
+          "unpriced": false,
+          "note": "Quote expires 2027-02-18; 0% chance award occurs after expiry."
+        },
+        {
+          "clause_id": "vendor_b_kestrel_electrics:liquidated_damages",
+          "type": "liquidated_damages",
+          "usd_p10": 0.0,
+          "usd_p50": 0.0,
+          "usd_p90": 0.0,
+          "formula": "max(0, recovery_ref − recovery_actual) where slip = max(0, ship + 2w transit − need_on_site), reference = 0.5%/wk capped at 10%, actual = 0.50%/wk cap 10.0%; isolates exposure from weak LD terms",
+          "inputs": [
+            {
+              "name": "base_price",
+              "value": 1680000.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_b_kestrel_electrics.pdf",
+                "page": 1,
+                "line": 17,
+                "quote": "TOTAL Firm Total Package Price (USD) $1,680,000",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "need_on_site_date",
+              "value": "2027-11-15",
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "delay_cost_per_week",
+              "value": 85000.0,
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "transit_weeks",
+              "value": 2.0,
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "reference_ld_term",
+              "value": "0.5%/wk capped at 10%",
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "lead_time_weeks_p10_p50_p90",
+              "value": [
+                32.3,
+                36.1,
+                42.5
+              ],
+              "origin": "forecast",
+              "source": null
+            },
+            {
+              "name": "rate_per_week_pct",
+              "value": "0.5%",
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_b_kestrel_electrics.pdf",
+                "page": 3,
+                "line": 5,
+                "quote": "Kestrel accepts liquidated damages for unexcused delivery delays at zero point five percent (0.5%) of the contract value per\nweek of delay, subject to an aggregate cap of ten percent (10%) of the total Purchase Order price.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "cap_pct",
+              "value": "10%",
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_b_kestrel_electrics.pdf",
+                "page": 3,
+                "line": 5,
+                "quote": "Kestrel accepts liquidated damages for unexcused delivery delays at zero point five percent (0.5%) of the contract value per\nweek of delay, subject to an aggregate cap of ten percent (10%) of the total Purchase Order price.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            }
+          ],
+          "unpriced": false,
+          "note": "LD shortfall vs 0.5%/wk (10% cap) reference."
+        },
+        {
+          "clause_id": "vendor_b_kestrel_electrics:warranty",
+          "type": "warranty",
+          "usd_p10": 0.0,
+          "usd_p50": 0.0,
+          "usd_p90": 0.0,
+          "formula": "base × warranty_value_pct_per_year (1.50%/yr) × months_lost_before_energization / 12",
+          "inputs": [
+            {
+              "name": "base_price",
+              "value": 1680000.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_b_kestrel_electrics.pdf",
+                "page": 1,
+                "line": 17,
+                "quote": "TOTAL Firm Total Package Price (USD) $1,680,000",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "warranty_starts",
+              "value": "energization",
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_b_kestrel_electrics.pdf",
+                "page": 3,
+                "line": 8,
+                "quote": "Kestrel provides a full twenty-four (24) month parts-and-labor warranty commencing on the date of system energization at\nProject Alpha.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "energization_date",
+              "value": "2028-02-01",
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "warranty_value_pct_per_year",
+              "value": 0.015,
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "warranty_months",
+              "value": 24,
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_b_kestrel_electrics.pdf",
+                "page": 3,
+                "line": 8,
+                "quote": "Kestrel provides a full twenty-four (24) month parts-and-labor warranty commencing on the date of system energization at\nProject Alpha.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "lead_time_weeks_p10_p50_p90",
+              "value": [
+                32.3,
+                36.1,
+                42.5
+              ],
+              "origin": "forecast",
+              "source": null
+            }
+          ],
+          "unpriced": false,
+          "note": "Warranty aligns with energization; no pre-energization coverage erosion."
+        },
+        {
+          "clause_id": "vendor_b_kestrel_electrics:delivery_terms",
+          "type": "delivery_terms",
+          "usd_p10": 0.0,
+          "usd_p50": 0.0,
+          "usd_p90": 0.0,
+          "formula": "Freight included or delivery terms silent — $0 freight adder.",
+          "inputs": [
+            {
+              "name": "delivery_terms",
+              "value": {
+                "incoterm_or_fob": "DDP",
+                "freight_included": true
+              },
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_b_kestrel_electrics.pdf",
+                "page": 2,
+                "line": 19,
+                "quote": "Equipment is quoted DDP (Delivered Duty Paid) Project Alpha Jobsite, with dedicated air-ride freight and full replacement\ntransit insurance included.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            }
+          ],
+          "unpriced": false,
+          "note": "Freight included in base price."
+        },
+        {
+          "clause_id": "vendor_b_kestrel_electrics:storage",
+          "type": "storage",
+          "usd_p10": 0.0,
+          "usd_p50": 0.0,
+          "usd_p90": 1628.8,
+          "formula": "Bernoulli(p=0.30) × max(0, U[1, 4] mo − 60d/30) × $1,500/mo",
+          "inputs": [
+            {
+              "name": "site_not_ready_probability",
+              "value": 0.3,
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "site_not_ready_months",
+              "value": [
+                1.0,
+                4.0
+              ],
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "free_days",
+              "value": 60,
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_b_kestrel_electrics.pdf",
+                "page": 3,
+                "line": 11,
+                "quote": "Should the jobsite not be ready to receive equipment on the agreed ship date, Kestrel provides sixty (60) calendar days of\nindoor conditioned storage free of charge. Thereafter, storage is billed at $1,500 per month.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "fee_per_month",
+              "value": 1500.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_b_kestrel_electrics.pdf",
+                "page": 3,
+                "line": 11,
+                "quote": "Should the jobsite not be ready to receive equipment on the agreed ship date, Kestrel provides sixty (60) calendar days of\nindoor conditioned storage free of charge. Thereafter, storage is billed at $1,500 per month.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            }
+          ],
+          "unpriced": false,
+          "note": "Storage fees apply after 60 free days if site is not ready."
+        },
+        {
+          "clause_id": "vendor_b_kestrel_electrics:payment_terms",
+          "type": "payment_terms",
+          "usd_p10": 9937.67,
+          "usd_p50": 10671.92,
+          "usd_p90": 11571.87,
+          "formula": "deposit_pct (10%) × base × cost_of_capital (9.0%/yr) × (months_award_to_ship / 12)",
+          "inputs": [
+            {
+              "name": "base_price",
+              "value": 1680000.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_b_kestrel_electrics.pdf",
+                "page": 1,
+                "line": 17,
+                "quote": "TOTAL Firm Total Package Price (USD) $1,680,000",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "deposit_pct",
+              "value": "10%",
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_b_kestrel_electrics.pdf",
+                "page": 2,
+                "line": 22,
+                "quote": "Payment terms are: ten percent (10%) deposit upon Purchase Order issuance; eighty percent (80%) upon delivery to the\njobsite; and ten percent (10%) upon successful commissioning, all invoices payable net forty-five (45) days.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "cost_of_capital_annual",
+              "value": 0.09,
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "lead_time_weeks_p10_p50_p90",
+              "value": [
+                32.3,
+                36.1,
+                42.5
+              ],
+              "origin": "forecast",
+              "source": null
+            }
+          ],
+          "unpriced": false,
+          "note": "Financing cost of 10% upfront deposit held until shipment."
+        },
+        {
+          "clause_id": "vendor_b_kestrel_electrics:cancellation",
+          "type": "cancellation",
+          "usd_p10": 5040.0,
+          "usd_p50": 5040.0,
+          "usd_p90": 5040.0,
+          "formula": "cancel_probability (3.0%) × fee_pct (10%) × base (expected cost)",
+          "inputs": [
+            {
+              "name": "base_price",
+              "value": 1680000.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_b_kestrel_electrics.pdf",
+                "page": 1,
+                "line": 17,
+                "quote": "TOTAL Firm Total Package Price (USD) $1,680,000",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "fee_pct",
+              "value": "10%",
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_b_kestrel_electrics.pdf",
+                "page": 3,
+                "line": 14,
+                "quote": "Prior to final assembly, Buyer may cancel for convenience subject to a cancellation fee of ten percent (10%) of the Purchase\nOrder value.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "cancel_probability",
+              "value": 0.03,
+              "origin": "assumption",
+              "source": null
+            }
+          ],
+          "unpriced": false,
+          "note": "Expected cancellation fee exposure at 3.0% cancellation probability."
+        },
+        {
+          "clause_id": "vendor_b_kestrel_electrics:change_order_rates",
+          "type": "change_order_rates",
+          "usd_p10": 0.0,
+          "usd_p50": 0.0,
+          "usd_p90": 0.0,
+          "formula": "U[120, 400] hrs × max(0, $150/hr − peer median $190/hr)",
+          "inputs": [
+            {
+              "name": "labor_rate_per_hour",
+              "value": 150.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_b_kestrel_electrics.pdf",
+                "page": 3,
+                "line": 17,
+                "quote": "Authorized scope modifications after design freeze will be priced at $150 per hour for engineering and shop labor, plus a ten\npercent (10%) markup on direct materials.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "change_order_hours_expected",
+              "value": [
+                120.0,
+                400.0
+              ],
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "peer_median_labor_rate",
+              "value": 190.0,
+              "origin": "document",
+              "source": null
+            }
+          ],
+          "unpriced": false,
+          "note": "Labor rate ($150/hr) is at or below peer median ($190/hr)."
+        },
+        {
+          "clause_id": "vendor_b_kestrel_electrics:tariff_passthrough",
+          "type": "tariff_passthrough",
+          "usd_p10": 0.0,
+          "usd_p50": 0.0,
+          "usd_p90": 0.0,
+          "formula": "No tariff passthrough clause — $0 tariff exposure.",
+          "inputs": [],
+          "unpriced": false,
+          "note": "Tariffs included or clause silent."
+        },
+        {
+          "clause_id": "vendor_b_kestrel_electrics:startup_commissioning",
+          "type": "startup_commissioning",
+          "usd_p10": 0.0,
+          "usd_p50": 0.0,
+          "usd_p90": 0.0,
+          "formula": "Startup/commissioning included or silent — $0 adder.",
+          "inputs": [],
+          "unpriced": false,
+          "note": "Startup and commissioning included."
+        },
+        {
+          "clause_id": "vendor_b_kestrel_electrics:lead_time",
+          "type": "lead_time",
+          "usd_p10": 0.0,
+          "usd_p50": 0.0,
+          "usd_p90": 0.0,
+          "formula": "Schedule risk priced indirectly via escalation, liquidated_damages, warranty, and payment_terms.",
+          "inputs": [
+            {
+              "name": "quoted_lead_time",
+              "value": {
+                "weeks_min": 30,
+                "weeks_max": 34,
+                "basis": "ARO"
+              },
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_b_kestrel_electrics.pdf",
+                "page": 2,
+                "line": 8,
+                "quote": "Committed manufacturing lead time is thirty (30) to thirty-four (34) weeks ARO (after receipt of Purchase Order).",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "forecast_p10_p50_p90_weeks",
+              "value": [
+                32.3,
+                36.1,
+                42.5
+              ],
+              "origin": "forecast",
+              "source": null
+            }
+          ],
+          "unpriced": false,
+          "note": "Forecast lead time: 32.3–42.5 wks (P50 36.1 wks)."
+        }
+      ],
+      "total_p10": 15256.77,
+      "total_p50": 17304.43,
+      "total_p90": 49716.2,
+      "adjusted_p10": 1695256.77,
+      "adjusted_p50": 1697304.43,
+      "adjusted_p90": 1729716.2,
+      "lead_time": {
+        "equipment_class": "switchgear",
+        "quoted_weeks": [
+          30,
+          34
+        ],
+        "p10_weeks": 32.3,
+        "p50_weeks": 36.1,
+        "p90_weeks": 42.5,
+        "ship_date_p10": "2027-08-03",
+        "ship_date_p50": "2027-08-30",
+        "ship_date_p90": "2027-10-14",
+        "method": "split_conformal_ratio",
+        "coverage_heldout": 0.88,
+        "n_history": 84,
+        "drivers": [
+          "Historical switchgear median slip: 1.15x quoted (+15%) across 84 orders.",
+          "Vendor-tier median actual/quoted ratios: tier1: 1.09x, tier2: 1.17x, tier3: 1.20x.",
+          "Split-conformal calibration: fit on older 59 orders, calibrated on newer 25 orders (held-out P10–P90 empirical coverage: 88%)."
+        ],
+        "sources": [
+          "lead_time_history.csv (84 historical switchgear orders)"
+        ]
+      },
+      "unpriced_risks": []
+    },
+    {
+      "bid_id": "vendor_c_ironclad_power",
+      "base_price": 1642000.0,
+      "items": [
+        {
+          "clause_id": "vendor_c_ironclad_power:escalation",
+          "type": "escalation",
+          "usd_p10": 0.0,
+          "usd_p50": 27454.3,
+          "usd_p90": 319014.08,
+          "formula": "base × share_pct (45.0%) × max(0, lognormal(drift=0.03t, vol=0.22√t) − 1 − trigger=0.0%) [UNCAPPED]; t = quote→shipment",
+          "inputs": [
+            {
+              "name": "base_price",
+              "value": 1642000.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_c_ironclad_power.pdf",
+                "page": 1,
+                "line": 19,
+                "quote": "Total Base Equipment Price (Ex-Works / FOB Factory) $1,642,000",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "index",
+              "value": "LME Copper and HRC Steel",
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_c_ironclad_power.pdf",
+                "page": 3,
+                "line": 11,
+                "quote": "Quoted prices are subject to uncapped commodity price escalation until shipment based on the LME Copper and HRC Steel benchmark\nindices. Price variation applies to forty-five percent (45%) of the total contract value with zero percent (0%) deadband trigger and no\nupper cap or ceiling whatsoever. Final escalation adjustment shall be invoiced prior to factory release.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "share_pct",
+              "value": "45%",
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_c_ironclad_power.pdf",
+                "page": 3,
+                "line": 11,
+                "quote": "Quoted prices are subject to uncapped commodity price escalation until shipment based on the LME Copper and HRC Steel benchmark\nindices. Price variation applies to forty-five percent (45%) of the total contract value with zero percent (0%) deadband trigger and no\nupper cap or ceiling whatsoever. Final escalation adjustment shall be invoiced prior to factory release.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "trigger_pct",
+              "value": "0%",
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_c_ironclad_power.pdf",
+                "page": 3,
+                "line": 11,
+                "quote": "Quoted prices are subject to uncapped commodity price escalation until shipment based on the LME Copper and HRC Steel benchmark\nindices. Price variation applies to forty-five percent (45%) of the total contract value with zero percent (0%) deadband trigger and no\nupper cap or ceiling whatsoever. Final escalation adjustment shall be invoiced prior to factory release.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "cap_pct",
+              "value": "uncapped",
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_c_ironclad_power.pdf",
+                "page": 3,
+                "line": 11,
+                "quote": "Quoted prices are subject to uncapped commodity price escalation until shipment based on the LME Copper and HRC Steel benchmark\nindices. Price variation applies to forty-five percent (45%) of the total contract value with zero percent (0%) deadband trigger and no\nupper cap or ceiling whatsoever. Final escalation adjustment shall be invoiced prior to factory release.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "until",
+              "value": "shipment",
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_c_ironclad_power.pdf",
+                "page": 3,
+                "line": 11,
+                "quote": "Quoted prices are subject to uncapped commodity price escalation until shipment based on the LME Copper and HRC Steel benchmark\nindices. Price variation applies to forty-five percent (45%) of the total contract value with zero percent (0%) deadband trigger and no\nupper cap or ceiling whatsoever. Final escalation adjustment shall be invoiced prior to factory release.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "commodity_annual_drift[copper+steel]",
+              "value": 0.0329,
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "commodity_annual_vol[copper+steel]",
+              "value": 0.2188,
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "lead_time_weeks_p10_p50_p90",
+              "value": [
+                51.4,
+                59.0,
+                70.4
+              ],
+              "origin": "forecast",
+              "source": null
+            }
+          ],
+          "unpriced": false,
+          "note": "Uncapped escalation exposure."
+        },
+        {
+          "clause_id": "vendor_c_ironclad_power:price_validity",
+          "type": "price_validity",
+          "usd_p10": 37968.92,
+          "usd_p50": 65743.94,
+          "usd_p90": 91744.7,
+          "formula": "I(award_date ~ U[2026-12-20, 2027-01-31] > expiry 2026-12-20) × base × U[2.0%, 6.0%] (P_expired=97%)",
+          "inputs": [
+            {
+              "name": "base_price",
+              "value": 1642000.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_c_ironclad_power.pdf",
+                "page": 1,
+                "line": 19,
+                "quote": "Total Base Equipment Price (Ex-Works / FOB Factory) $1,642,000",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "quote_date",
+              "value": "2026-11-20",
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "expected_award_date",
+              "value": "2026-12-20",
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "award_date_latest",
+              "value": "2027-01-31",
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "expiry_date",
+              "value": "2026-12-20",
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_c_ironclad_power.pdf",
+                "page": 2,
+                "line": 11,
+                "quote": "this quotation is valid for thirty (30) calendar days only from the\ndate of issue (expiring December 20, 2026), after which all prices and delivery slots automatically lapse and require formal requotation.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "requote_uplift_pct",
+              "value": [
+                0.02,
+                0.06
+              ],
+              "origin": "assumption",
+              "source": null
+            }
+          ],
+          "unpriced": false,
+          "note": "Quote expires 2026-12-20; 97% chance award occurs after expiry."
+        },
+        {
+          "clause_id": "vendor_c_ironclad_power:liquidated_damages",
+          "type": "liquidated_damages",
+          "usd_p10": 82100.0,
+          "usd_p50": 121977.14,
+          "usd_p90": 164200.0,
+          "formula": "max(0, recovery_ref − recovery_actual) where slip = max(0, ship + 2w transit − need_on_site), reference = 0.5%/wk capped at 10%, actual = excluded (recovery=$0); isolates exposure from weak LD terms",
+          "inputs": [
+            {
+              "name": "base_price",
+              "value": 1642000.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_c_ironclad_power.pdf",
+                "page": 1,
+                "line": 19,
+                "quote": "Total Base Equipment Price (Ex-Works / FOB Factory) $1,642,000",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "need_on_site_date",
+              "value": "2027-11-15",
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "delay_cost_per_week",
+              "value": 85000.0,
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "transit_weeks",
+              "value": 2.0,
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "reference_ld_term",
+              "value": "0.5%/wk capped at 10%",
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "lead_time_weeks_p10_p50_p90",
+              "value": [
+                51.4,
+                59.0,
+                70.4
+              ],
+              "origin": "forecast",
+              "source": null
+            },
+            {
+              "name": "ld_excluded",
+              "value": true,
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_c_ironclad_power.pdf",
+                "page": 4,
+                "line": 5,
+                "quote": "Delivery schedules are good-faith estimates only and time is not of the essence. Vendor expressly excludes all liquidated damages, delay\npenalties, back-charges, and consequential or indirect damages of any nature arising from late delivery.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            }
+          ],
+          "unpriced": false,
+          "note": "LDs excluded: buyer bears full shortfall vs 0.5%/wk (10% cap) reference."
+        },
+        {
+          "clause_id": "vendor_c_ironclad_power:warranty",
+          "type": "warranty",
+          "usd_p10": 0.0,
+          "usd_p50": 0.0,
+          "usd_p90": 1483.53,
+          "formula": "base × warranty_value_pct_per_year (1.50%/yr) × months_lost_before_energization / 12",
+          "inputs": [
+            {
+              "name": "base_price",
+              "value": 1642000.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_c_ironclad_power.pdf",
+                "page": 1,
+                "line": 19,
+                "quote": "Total Base Equipment Price (Ex-Works / FOB Factory) $1,642,000",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "warranty_starts",
+              "value": "shipment",
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_c_ironclad_power.pdf",
+                "page": 4,
+                "line": 8,
+                "quote": "Vendor warrants the equipment to be free from manufacturing defects for twelve (12) months from shipment (date of factory bill of\nlading). Repair or replacement is strictly Ex-Works Pune; field removal and reinstallation labor are excluded.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "energization_date",
+              "value": "2028-02-01",
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "warranty_value_pct_per_year",
+              "value": 0.015,
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "warranty_months",
+              "value": 12,
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_c_ironclad_power.pdf",
+                "page": 4,
+                "line": 8,
+                "quote": "Vendor warrants the equipment to be free from manufacturing defects for twelve (12) months from shipment (date of factory bill of\nlading). Repair or replacement is strictly Ex-Works Pune; field removal and reinstallation labor are excluded.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "lead_time_weeks_p10_p50_p90",
+              "value": [
+                51.4,
+                59.0,
+                70.4
+              ],
+              "origin": "forecast",
+              "source": null
+            }
+          ],
+          "unpriced": false,
+          "note": "Warranty clock starts before energization, eroding in-service coverage."
+        },
+        {
+          "clause_id": "vendor_c_ironclad_power:delivery_terms",
+          "type": "delivery_terms",
+          "usd_p10": 28003.23,
+          "usd_p50": 40813.94,
+          "usd_p90": 53976.82,
+          "formula": "base × U[1.50%, 3.50%] (freight excluded / FOB origin)",
+          "inputs": [
+            {
+              "name": "base_price",
+              "value": 1642000.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_c_ironclad_power.pdf",
+                "page": 1,
+                "line": 19,
+                "quote": "Total Base Equipment Price (Ex-Works / FOB Factory) $1,642,000",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "delivery_terms",
+              "value": "FOB Factory",
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_c_ironclad_power.pdf",
+                "page": 1,
+                "line": 19,
+                "quote": "Total Base Equipment Price (Ex-Works / FOB Factory) $1,642,000",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "freight_pct_if_excluded",
+              "value": [
+                0.015,
+                0.035
+              ],
+              "origin": "assumption",
+              "source": null
+            }
+          ],
+          "unpriced": false,
+          "note": "Buyer pays freight under FOB origin / freight-excluded terms."
+        },
+        {
+          "clause_id": "vendor_c_ironclad_power:storage",
+          "type": "storage",
+          "usd_p10": 0.0,
+          "usd_p50": 0.0,
+          "usd_p90": 62916.4,
+          "formula": "Bernoulli(p=0.30) × max(0, U[1, 4] mo − 14d/30) × 1.5%/mo × base",
+          "inputs": [
+            {
+              "name": "site_not_ready_probability",
+              "value": 0.3,
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "site_not_ready_months",
+              "value": [
+                1.0,
+                4.0
+              ],
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "free_days",
+              "value": 14,
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_c_ironclad_power.pdf",
+                "page": 3,
+                "line": 18,
+                "quote": "Buyer must arrange pickup within fourteen (14) calendar days of Vendor's Notice of Readiness for Dispatch. Thereafter, factory storage\nand insurance charges shall accrue at one point five percent (1.5%) of the total order value per month (or fraction thereof).",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "fee_pct_per_month",
+              "value": "1.5%",
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_c_ironclad_power.pdf",
+                "page": 3,
+                "line": 18,
+                "quote": "Buyer must arrange pickup within fourteen (14) calendar days of Vendor's Notice of Readiness for Dispatch. Thereafter, factory storage\nand insurance charges shall accrue at one point five percent (1.5%) of the total order value per month (or fraction thereof).",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "base_price",
+              "value": 1642000.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_c_ironclad_power.pdf",
+                "page": 1,
+                "line": 19,
+                "quote": "Total Base Equipment Price (Ex-Works / FOB Factory) $1,642,000",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            }
+          ],
+          "unpriced": false,
+          "note": "Storage fees apply after 14 free days if site is not ready."
+        },
+        {
+          "clause_id": "vendor_c_ironclad_power:payment_terms",
+          "type": "payment_terms",
+          "usd_p10": 46943.49,
+          "usd_p50": 51038.14,
+          "usd_p90": 55844.8,
+          "formula": "deposit_pct (30%) × base × cost_of_capital (9.0%/yr) × (months_award_to_ship / 12)",
+          "inputs": [
+            {
+              "name": "base_price",
+              "value": 1642000.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_c_ironclad_power.pdf",
+                "page": 1,
+                "line": 19,
+                "quote": "Total Base Equipment Price (Ex-Works / FOB Factory) $1,642,000",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "deposit_pct",
+              "value": "30%",
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_c_ironclad_power.pdf",
+                "page": 3,
+                "line": 8,
+                "quote": "Payment shall be by irrevocable wire transfer in USD: thirty percent (30%) advance deposit with Purchase Order; sixty percent (60%)\npayable prior to factory dispatch against proforma invoice; and ten percent (10%) payable net fifteen (15) days from bill of lading date.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "cost_of_capital_annual",
+              "value": 0.09,
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "lead_time_weeks_p10_p50_p90",
+              "value": [
+                51.4,
+                59.0,
+                70.4
+              ],
+              "origin": "forecast",
+              "source": null
+            }
+          ],
+          "unpriced": false,
+          "note": "Financing cost of 30% upfront deposit held until shipment."
+        },
+        {
+          "clause_id": "vendor_c_ironclad_power:cancellation",
+          "type": "cancellation",
+          "usd_p10": 17241.0,
+          "usd_p50": 17241.0,
+          "usd_p90": 17241.0,
+          "formula": "cancel_probability (3.0%) × fee_pct (35%) × base (expected cost)",
+          "inputs": [
+            {
+              "name": "base_price",
+              "value": 1642000.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_c_ironclad_power.pdf",
+                "page": 1,
+                "line": 19,
+                "quote": "Total Base Equipment Price (Ex-Works / FOB Factory) $1,642,000",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "fee_pct",
+              "value": "35%",
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_c_ironclad_power.pdf",
+                "page": 4,
+                "line": 11,
+                "quote": "Orders are non-cancellable once engineering commences. If Buyer nevertheless elects to cancel, a minimum cancellation fee of\nthirty-five percent (35%) of the contract price shall be immediately due.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "cancel_probability",
+              "value": 0.03,
+              "origin": "assumption",
+              "source": null
+            }
+          ],
+          "unpriced": false,
+          "note": "Expected cancellation fee exposure at 3.0% cancellation probability."
+        },
+        {
+          "clause_id": "vendor_c_ironclad_power:change_order_rates",
+          "type": "change_order_rates",
+          "usd_p10": 8202.99,
+          "usd_p50": 14243.95,
+          "usd_p90": 20445.42,
+          "formula": "U[120, 400] hrs × max(0, $245/hr − peer median $190/hr)",
+          "inputs": [
+            {
+              "name": "labor_rate_per_hour",
+              "value": 245.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_c_ironclad_power.pdf",
+                "page": 4,
+                "line": 14,
+                "quote": "Any technical modifications after Purchase Order acceptance shall be charged at $245 per hour for engineering/manufacturing labor plus\na twenty-five percent (25%) markup on materials.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "change_order_hours_expected",
+              "value": [
+                120.0,
+                400.0
+              ],
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "peer_median_labor_rate",
+              "value": 190.0,
+              "origin": "document",
+              "source": null
+            }
+          ],
+          "unpriced": false,
+          "note": "Labor rate is $55/hr above peer median."
+        },
+        {
+          "clause_id": "vendor_c_ironclad_power:tariff_passthrough",
+          "type": "tariff_passthrough",
+          "usd_p10": 0.0,
+          "usd_p50": 0.0,
+          "usd_p90": 70115.51,
+          "formula": "Bernoulli(p=0.25) × U[5.0%, 15.0%] × imported_share (40%) × base",
+          "inputs": [
+            {
+              "name": "base_price",
+              "value": 1642000.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_c_ironclad_power.pdf",
+                "page": 1,
+                "line": 19,
+                "quote": "Total Base Equipment Price (Ex-Works / FOB Factory) $1,642,000",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "tariff_passthrough_applies",
+              "value": true,
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_c_ironclad_power.pdf",
+                "page": 3,
+                "line": 15,
+                "quote": "All US import tariffs, Section 301/232 duties, anti-dumping levies, and customs brokerage fees—whether currently enacted or introduced\nafter quotation date—shall be passed through to and paid by Buyer.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "tariff_change_probability",
+              "value": 0.25,
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "tariff_change_pct",
+              "value": [
+                0.05,
+                0.15
+              ],
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "imported_share",
+              "value": 0.4,
+              "origin": "assumption",
+              "source": null
+            }
+          ],
+          "unpriced": false,
+          "note": "New or increased tariffs/duties passed through to buyer."
+        },
+        {
+          "clause_id": "vendor_c_ironclad_power:startup_commissioning",
+          "type": "startup_commissioning",
+          "usd_p10": 15297.82,
+          "usd_p50": 20968.95,
+          "usd_p90": 26543.85,
+          "formula": "U[5, 10] commissioning days × $2,800/day",
+          "inputs": [
+            {
+              "name": "startup_commissioning_included",
+              "value": false,
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_c_ironclad_power.pdf",
+                "page": 2,
+                "line": 14,
+                "quote": "Site erection, testing, startup, and commissioning are strictly excluded from the base equipment price. If requested by Buyer, Vendor can\ndepute a commissioning specialist on a per-diem basis at $2,800 per day plus round-trip business airfare, visa, lodging, and local\ntransport.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "rate_per_day",
+              "value": 2800.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_c_ironclad_power.pdf",
+                "page": 2,
+                "line": 14,
+                "quote": "Site erection, testing, startup, and commissioning are strictly excluded from the base equipment price. If requested by Buyer, Vendor can\ndepute a commissioning specialist on a per-diem basis at $2,800 per day plus round-trip business airfare, visa, lodging, and local\ntransport.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "commissioning_days",
+              "value": [
+                5.0,
+                10.0
+              ],
+              "origin": "assumption",
+              "source": null
+            }
+          ],
+          "unpriced": false,
+          "note": "Startup/commissioning excluded; priced at $2,800/day for 5–10 days."
+        },
+        {
+          "clause_id": "vendor_c_ironclad_power:lead_time",
+          "type": "lead_time",
+          "usd_p10": 0.0,
+          "usd_p50": 0.0,
+          "usd_p90": 0.0,
+          "formula": "Schedule risk priced indirectly via escalation, liquidated_damages, warranty, and payment_terms.",
+          "inputs": [
+            {
+              "name": "quoted_lead_time",
+              "value": {
+                "weeks_min": 44,
+                "weeks_max": 50,
+                "basis": "after_approved_drawings"
+              },
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_c_ironclad_power.pdf",
+                "page": 2,
+                "line": 7,
+                "quote": "Manufacturing and factory dispatch lead time is forty-four (44) to fifty (50) weeks after approved drawings (specifically, from the date of\nVendor's receipt of Buyer's unconditional written approval of final GA and schematic drawings, plus clearance of the advance deposit).",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "forecast_p10_p50_p90_weeks",
+              "value": [
+                51.4,
+                59.0,
+                70.4
+              ],
+              "origin": "forecast",
+              "source": null
+            }
+          ],
+          "unpriced": false,
+          "note": "Forecast lead time: 51.4–70.4 wks (P50 59.0 wks)."
+        }
+      ],
+      "total_p10": 314711.71,
+      "total_p50": 419549.51,
+      "total_p90": 688478.31,
+      "adjusted_p10": 1956711.71,
+      "adjusted_p50": 2061549.51,
+      "adjusted_p90": 2330478.31,
+      "lead_time": {
+        "equipment_class": "switchgear",
+        "quoted_weeks": [
+          44,
+          50
+        ],
+        "p10_weeks": 51.4,
+        "p50_weeks": 59.0,
+        "p90_weeks": 70.4,
+        "ship_date_p10": "2027-12-15",
+        "ship_date_p50": "2028-02-06",
+        "ship_date_p90": "2028-04-26",
+        "method": "split_conformal_ratio",
+        "coverage_heldout": 0.88,
+        "n_history": 84,
+        "drivers": [
+          "Historical switchgear median slip: 1.15x quoted (+15%) across 84 orders.",
+          "Vendor-tier median actual/quoted ratios: tier1: 1.09x, tier2: 1.17x, tier3: 1.20x.",
+          "Split-conformal calibration: fit on older 59 orders, calibrated on newer 25 orders (held-out P10–P90 empirical coverage: 88%).",
+          "Quote basis is 'after approved drawings': added 4–8 weeks (P10 +4w, P50 +6w, P90 +8w) for submittal approval."
+        ],
+        "sources": [
+          "lead_time_history.csv (84 historical switchgear orders)"
+        ]
+      },
+      "unpriced_risks": []
+    },
+    {
+      "bid_id": "vendor_d_solstice_grid",
+      "base_price": 1865000.0,
+      "items": [
+        {
+          "clause_id": "vendor_d_solstice_grid:escalation",
+          "type": "escalation",
+          "usd_p10": 0.0,
+          "usd_p50": 2665.15,
+          "usd_p90": 74600.0,
+          "formula": "base × share_pct (25.0%) × max(0, lognormal(drift=0.03t, vol=0.22√t) − 1 − trigger=2.0%) [min(..., base × 4.0% cap)]; t = quote→shipment",
+          "inputs": [
+            {
+              "name": "base_price",
+              "value": 1865000.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_d_solstice_grid.pdf",
+                "page": 1,
+                "line": 18,
+                "quote": "Total Base Price: $1,865,000 USD (One Million Eight Hundred Sixty-Five Thousand US Dollars).",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "index",
+              "value": "Copper and Steel producer price index",
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_d_solstice_grid.pdf",
+                "page": 2,
+                "line": 14,
+                "quote": "Price escalation tied to the Copper and Steel producer price index applies to twenty-five percent (25%) of the base contract\nprice through shipment, only for index increases exceeding a two percent (2%) trigger, and is capped at a maximum of four\npercent (4%) of the base contract price.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "share_pct",
+              "value": "25%",
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_d_solstice_grid.pdf",
+                "page": 2,
+                "line": 14,
+                "quote": "Price escalation tied to the Copper and Steel producer price index applies to twenty-five percent (25%) of the base contract\nprice through shipment, only for index increases exceeding a two percent (2%) trigger, and is capped at a maximum of four\npercent (4%) of the base contract price.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "trigger_pct",
+              "value": "2%",
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_d_solstice_grid.pdf",
+                "page": 2,
+                "line": 14,
+                "quote": "Price escalation tied to the Copper and Steel producer price index applies to twenty-five percent (25%) of the base contract\nprice through shipment, only for index increases exceeding a two percent (2%) trigger, and is capped at a maximum of four\npercent (4%) of the base contract price.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "cap_pct",
+              "value": "4%",
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_d_solstice_grid.pdf",
+                "page": 2,
+                "line": 14,
+                "quote": "Price escalation tied to the Copper and Steel producer price index applies to twenty-five percent (25%) of the base contract\nprice through shipment, only for index increases exceeding a two percent (2%) trigger, and is capped at a maximum of four\npercent (4%) of the base contract price.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "until",
+              "value": "shipment",
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_d_solstice_grid.pdf",
+                "page": 2,
+                "line": 14,
+                "quote": "Price escalation tied to the Copper and Steel producer price index applies to twenty-five percent (25%) of the base contract\nprice through shipment, only for index increases exceeding a two percent (2%) trigger, and is capped at a maximum of four\npercent (4%) of the base contract price.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "commodity_annual_drift[copper+steel]",
+              "value": 0.0329,
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "commodity_annual_vol[copper+steel]",
+              "value": 0.2188,
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "lead_time_weeks_p10_p50_p90",
+              "value": [
+                36.3,
+                40.6,
+                47.8
+              ],
+              "origin": "forecast",
+              "source": null
+            }
+          ],
+          "unpriced": false,
+          "note": "Escalation capped at 4.0% of base."
+        },
+        {
+          "clause_id": "vendor_d_solstice_grid:price_validity",
+          "type": "price_validity",
+          "usd_p10": 0.0,
+          "usd_p50": 0.0,
+          "usd_p90": 86295.7,
+          "formula": "I(award_date ~ U[2026-12-20, 2027-01-31] > expiry 2027-01-19) × base × U[2.0%, 6.0%] (P_expired=27%)",
+          "inputs": [
+            {
+              "name": "base_price",
+              "value": 1865000.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_d_solstice_grid.pdf",
+                "page": 1,
+                "line": 18,
+                "quote": "Total Base Price: $1,865,000 USD (One Million Eight Hundred Sixty-Five Thousand US Dollars).",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "quote_date",
+              "value": "2026-11-20",
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "expected_award_date",
+              "value": "2026-12-20",
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "award_date_latest",
+              "value": "2027-01-31",
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "expiry_date",
+              "value": "2027-01-19",
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_d_solstice_grid.pdf",
+                "page": 2,
+                "line": 5,
+                "quote": "This proposal remains valid for sixty (60) days from November 20, 2026 (through January 19, 2027).",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "requote_uplift_pct",
+              "value": [
+                0.02,
+                0.06
+              ],
+              "origin": "assumption",
+              "source": null
+            }
+          ],
+          "unpriced": false,
+          "note": "Quote expires 2027-01-19; 27% chance award occurs after expiry."
+        },
+        {
+          "clause_id": "vendor_d_solstice_grid:liquidated_damages",
+          "type": "liquidated_damages",
+          "usd_p10": 0.0,
+          "usd_p50": 0.0,
+          "usd_p90": 0.0,
+          "formula": "Silent critical clause — unpriced risk ($0 assumed; confirm LD rate and cap).",
+          "inputs": [],
+          "unpriced": true,
+          "note": "Document is silent on liquidated damages for late delivery."
+        },
+        {
+          "clause_id": "vendor_d_solstice_grid:warranty",
+          "type": "warranty",
+          "usd_p10": 6127.31,
+          "usd_p50": 8042.09,
+          "usd_p90": 9573.92,
+          "formula": "base × warranty_value_pct_per_year (1.50%/yr) × months_lost_before_energization / 12",
+          "inputs": [
+            {
+              "name": "base_price",
+              "value": 1865000.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_d_solstice_grid.pdf",
+                "page": 1,
+                "line": 18,
+                "quote": "Total Base Price: $1,865,000 USD (One Million Eight Hundred Sixty-Five Thousand US Dollars).",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "warranty_starts",
+              "value": "delivery",
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_d_solstice_grid.pdf",
+                "page": 3,
+                "line": 5,
+                "quote": "Solstice warrants the SG-480X equipment against defects in material and workmanship for eighteen (18) months from\ndelivery to the project site.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "energization_date",
+              "value": "2028-02-01",
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "warranty_value_pct_per_year",
+              "value": 0.015,
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "warranty_months",
+              "value": 18,
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_d_solstice_grid.pdf",
+                "page": 3,
+                "line": 5,
+                "quote": "Solstice warrants the SG-480X equipment against defects in material and workmanship for eighteen (18) months from\ndelivery to the project site.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "lead_time_weeks_p10_p50_p90",
+              "value": [
+                36.3,
+                40.6,
+                47.8
+              ],
+              "origin": "forecast",
+              "source": null
+            }
+          ],
+          "unpriced": false,
+          "note": "Warranty clock starts before energization, eroding in-service coverage."
+        },
+        {
+          "clause_id": "vendor_d_solstice_grid:delivery_terms",
+          "type": "delivery_terms",
+          "usd_p10": 0.0,
+          "usd_p50": 0.0,
+          "usd_p90": 0.0,
+          "formula": "Freight included or delivery terms silent — $0 freight adder.",
+          "inputs": [
+            {
+              "name": "delivery_terms",
+              "value": {
+                "incoterm_or_fob": "FOB Destination",
+                "freight_included": true
+              },
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_d_solstice_grid.pdf",
+                "page": 2,
+                "line": 9,
+                "quote": "Pricing is FOB Destination (Project Alpha site) with domestic overland freight included.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            }
+          ],
+          "unpriced": false,
+          "note": "Freight included in base price."
+        },
+        {
+          "clause_id": "vendor_d_solstice_grid:storage",
+          "type": "storage",
+          "usd_p10": 0.0,
+          "usd_p50": 0.0,
+          "usd_p90": 0.0,
+          "formula": "No quantified storage fee — $0 priced.",
+          "inputs": [],
+          "unpriced": false,
+          "note": "Storage fee not specified or silent."
+        },
+        {
+          "clause_id": "vendor_d_solstice_grid:payment_terms",
+          "type": "payment_terms",
+          "usd_p10": 24803.67,
+          "usd_p50": 26643.47,
+          "usd_p90": 28893.79,
+          "formula": "deposit_pct (20%) × base × cost_of_capital (9.0%/yr) × (months_award_to_ship / 12)",
+          "inputs": [
+            {
+              "name": "base_price",
+              "value": 1865000.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_d_solstice_grid.pdf",
+                "page": 1,
+                "line": 18,
+                "quote": "Total Base Price: $1,865,000 USD (One Million Eight Hundred Sixty-Five Thousand US Dollars).",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "deposit_pct",
+              "value": "20%",
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_d_solstice_grid.pdf",
+                "page": 2,
+                "line": 11,
+                "quote": "Terms of payment: twenty percent (20%) deposit upon Purchase Order; seventy percent (70%) upon factory shipment; and\nten percent (10%) net thirty (30) days after delivery.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "cost_of_capital_annual",
+              "value": 0.09,
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "lead_time_weeks_p10_p50_p90",
+              "value": [
+                36.3,
+                40.6,
+                47.8
+              ],
+              "origin": "forecast",
+              "source": null
+            }
+          ],
+          "unpriced": false,
+          "note": "Financing cost of 20% upfront deposit held until shipment."
+        },
+        {
+          "clause_id": "vendor_d_solstice_grid:cancellation",
+          "type": "cancellation",
+          "usd_p10": 8392.5,
+          "usd_p50": 8392.5,
+          "usd_p90": 8392.5,
+          "formula": "cancel_probability (3.0%) × fee_pct (15%) × base (expected cost)",
+          "inputs": [
+            {
+              "name": "base_price",
+              "value": 1865000.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_d_solstice_grid.pdf",
+                "page": 1,
+                "line": 18,
+                "quote": "Total Base Price: $1,865,000 USD (One Million Eight Hundred Sixty-Five Thousand US Dollars).",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "fee_pct",
+              "value": "15%",
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_d_solstice_grid.pdf",
+                "page": 3,
+                "line": 8,
+                "quote": "Buyer may cancel this Purchase Order upon written notice subject to a fifteen percent (15%) cancellation fee applied to the\ntotal order value.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "cancel_probability",
+              "value": 0.03,
+              "origin": "assumption",
+              "source": null
+            }
+          ],
+          "unpriced": false,
+          "note": "Expected cancellation fee exposure at 3.0% cancellation probability."
+        },
+        {
+          "clause_id": "vendor_d_solstice_grid:change_order_rates",
+          "type": "change_order_rates",
+          "usd_p10": 731.05,
+          "usd_p50": 1284.87,
+          "usd_p90": 1853.31,
+          "formula": "U[120, 400] hrs × max(0, $195/hr − peer median $190/hr)",
+          "inputs": [
+            {
+              "name": "labor_rate_per_hour",
+              "value": 195.0,
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_d_solstice_grid.pdf",
+                "page": 3,
+                "line": 11,
+                "quote": "Customer-requested changes after submittal approval are billed at $195 per hour for engineering and fabrication labor plus a\nfifteen percent (15%) material markup.",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "change_order_hours_expected",
+              "value": [
+                120.0,
+                400.0
+              ],
+              "origin": "assumption",
+              "source": null
+            },
+            {
+              "name": "peer_median_labor_rate",
+              "value": 190.0,
+              "origin": "document",
+              "source": null
+            }
+          ],
+          "unpriced": false,
+          "note": "Labor rate is $5/hr above peer median."
+        },
+        {
+          "clause_id": "vendor_d_solstice_grid:tariff_passthrough",
+          "type": "tariff_passthrough",
+          "usd_p10": 0.0,
+          "usd_p50": 0.0,
+          "usd_p90": 0.0,
+          "formula": "No tariff passthrough clause — $0 tariff exposure.",
+          "inputs": [],
+          "unpriced": false,
+          "note": "Tariffs included or clause silent."
+        },
+        {
+          "clause_id": "vendor_d_solstice_grid:startup_commissioning",
+          "type": "startup_commissioning",
+          "usd_p10": 0.0,
+          "usd_p50": 0.0,
+          "usd_p90": 0.0,
+          "formula": "Startup/commissioning included or silent — $0 adder.",
+          "inputs": [],
+          "unpriced": false,
+          "note": "Startup and commissioning included."
+        },
+        {
+          "clause_id": "vendor_d_solstice_grid:lead_time",
+          "type": "lead_time",
+          "usd_p10": 0.0,
+          "usd_p50": 0.0,
+          "usd_p90": 0.0,
+          "formula": "Schedule risk priced indirectly via escalation, liquidated_damages, warranty, and payment_terms.",
+          "inputs": [
+            {
+              "name": "quoted_lead_time",
+              "value": {
+                "weeks_min": 34,
+                "weeks_max": 38,
+                "basis": "ARO"
+              },
+              "origin": "document",
+              "source": {
+                "doc_id": "vendor_d_solstice_grid.pdf",
+                "page": 2,
+                "line": 7,
+                "quote": "Standard production lead time is thirty-four (34) to thirty-eight (38) weeks ARO (after receipt of Purchase Order).",
+                "match": "exact",
+                "match_score": 1.0
+              }
+            },
+            {
+              "name": "forecast_p10_p50_p90_weeks",
+              "value": [
+                36.3,
+                40.6,
+                47.8
+              ],
+              "origin": "forecast",
+              "source": null
+            }
+          ],
+          "unpriced": false,
+          "note": "Forecast lead time: 36.3–47.8 wks (P50 40.6 wks)."
+        }
+      ],
+      "total_p10": 44025.62,
+      "total_p50": 91990.9,
+      "total_p90": 157739.76,
+      "adjusted_p10": 1909025.62,
+      "adjusted_p50": 1956990.9,
+      "adjusted_p90": 2022739.76,
+      "lead_time": {
+        "equipment_class": "switchgear",
+        "quoted_weeks": [
+          34,
+          38
+        ],
+        "p10_weeks": 36.3,
+        "p50_weeks": 40.6,
+        "p90_weeks": 47.8,
+        "ship_date_p10": "2027-08-31",
+        "ship_date_p50": "2027-09-30",
+        "ship_date_p90": "2027-11-20",
+        "method": "split_conformal_ratio",
+        "coverage_heldout": 0.88,
+        "n_history": 84,
+        "drivers": [
+          "Historical switchgear median slip: 1.15x quoted (+15%) across 84 orders.",
+          "Vendor-tier median actual/quoted ratios: tier1: 1.09x, tier2: 1.17x, tier3: 1.20x.",
+          "Split-conformal calibration: fit on older 59 orders, calibrated on newer 25 orders (held-out P10–P90 empirical coverage: 88%)."
+        ],
+        "sources": [
+          "lead_time_history.csv (84 historical switchgear orders)"
+        ]
+      },
+      "unpriced_risks": [
+        "liquidated_damages: silent (no delay remedy stated)"
+      ]
+    }
+  ],
+  "level": {
+    "package_id": "SWGR-480V",
+    "ranking": [
+      {
+        "bid_id": "vendor_b_kestrel_electrics",
+        "rank": 1,
+        "base_price": 1680000.0,
+        "adjusted_p10": 1695256.77,
+        "adjusted_p50": 1697304.43,
+        "adjusted_p90": 1729716.2
+      },
+      {
+        "bid_id": "vendor_a_meridian_switchgear",
+        "rank": 2,
+        "base_price": 1785000.0,
+        "adjusted_p10": 1815873.15,
+        "adjusted_p50": 1890127.27,
+        "adjusted_p90": 2041486.11
+      },
+      {
+        "bid_id": "vendor_d_solstice_grid",
+        "rank": 3,
+        "base_price": 1865000.0,
+        "adjusted_p10": 1909025.62,
+        "adjusted_p50": 1956990.9,
+        "adjusted_p90": 2022739.76
+      },
+      {
+        "bid_id": "vendor_c_ironclad_power",
+        "rank": 4,
+        "base_price": 1642000.0,
+        "adjusted_p10": 1956711.71,
+        "adjusted_p50": 2061549.51,
+        "adjusted_p90": 2330478.31
+      }
+    ],
+    "recommendation": "award",
+    "recommended_bid": "vendor_b_kestrel_electrics",
+    "reasons": [
+      "Kestrel Electrics Corp. clears runner-up Meridian Power Assemblies LLC: best P90 ($1,729,716) < runner-up P50 ($1,890,127) by $160,411.",
+      "Kestrel Electrics Corp. has no critical clauses flagged for human review.",
+      "Ranking flipped vs cover-sheet price: Ironclad Switchgear Systems Pvt. Ltd. was lowest on paper, but Kestrel Electrics Corp. is lowest on a risk-adjusted basis."
+    ],
+    "paper_lowest_bid": "vendor_c_ironclad_power",
+    "flipped": true,
+    "clarifications": [
+      {
+        "bid_id": "vendor_a_meridian_switchgear",
+        "clause_type": "escalation",
+        "question": "Dear Meridian Power Assemblies LLC, your quotation contains unclear or conflicting language regarding Price Escalation (Ref: vendor_a_meridian_switchgear.pdf, p. 2, line 19 — \"Quoted pricing is based on COMEX Copper and CRU Steel benchmark indices as of the quotation date. Commodity escalation applies to thirty percent (30%) of the...\"). Please provide a single unambiguous written confirmation of this term before award.",
+        "why": "Critical clause 'escalation' is ambiguous and requires written clarification prior to award.",
+        "source": {
+          "doc_id": "vendor_a_meridian_switchgear.pdf",
+          "page": 2,
+          "line": 19,
+          "quote": "Quoted pricing is based on COMEX Copper and CRU Steel benchmark indices as of the quotation date. Commodity\nescalation applies to thirty percent (30%) of the base contract price through shipment, subject to a deadband trigger of three\npercent (3%) and a maximum price escalation cap of five percent (5%) of the base contract price.",
+          "match": "exact",
+          "match_score": 1.0
+        }
+      },
+      {
+        "bid_id": "vendor_c_ironclad_power",
+        "clause_type": "escalation",
+        "question": "Dear Ironclad Switchgear Systems Pvt. Ltd., your quotation includes an uncapped LME Copper and HRC Steel escalation clause (Ref: vendor_c_ironclad_power.pdf, p. 3, line 11 — \"Quoted prices are subject to uncapped commodity price escalation until shipment based on the LME Copper and HRC Steel benchmark indices. Price variation appl...\"). Please provide either (a) a firm-fixed price option with escalation removed, or (b) a hard maximum escalation cap (e.g., 3%–5% of base price) and explicit material share percentage.",
+        "why": "Uncapped escalation exposes buyer to open-ended commodity price risk through shipment.",
+        "source": {
+          "doc_id": "vendor_c_ironclad_power.pdf",
+          "page": 3,
+          "line": 11,
+          "quote": "Quoted prices are subject to uncapped commodity price escalation until shipment based on the LME Copper and HRC Steel benchmark\nindices. Price variation applies to forty-five percent (45%) of the total contract value with zero percent (0%) deadband trigger and no\nupper cap or ceiling whatsoever. Final escalation adjustment shall be invoiced prior to factory release.",
+          "match": "exact",
+          "match_score": 1.0
+        }
+      },
+      {
+        "bid_id": "vendor_c_ironclad_power",
+        "clause_type": "liquidated_damages",
+        "question": "Dear Ironclad Switchgear Systems Pvt. Ltd., your quotation explicitly excludes liquidated damages (Ref: vendor_c_ironclad_power.pdf, p. 4, line 5 — \"Delivery schedules are good-faith estimates only and time is not of the essence. Vendor expressly excludes all liquidated damages, delay penalties, back-char...\"). Given project schedule sensitivity, please confirm whether you will accept liquidated damages at 0.5% per week capped at 10% (or provide your best counterproposal and associated price impact).",
+        "why": "Liquidated damages are excluded, leaving the buyer uncompensated for delivery delays.",
+        "source": {
+          "doc_id": "vendor_c_ironclad_power.pdf",
+          "page": 4,
+          "line": 5,
+          "quote": "Delivery schedules are good-faith estimates only and time is not of the essence. Vendor expressly excludes all liquidated damages, delay\npenalties, back-charges, and consequential or indirect damages of any nature arising from late delivery.",
+          "match": "exact",
+          "match_score": 1.0
+        }
+      },
+      {
+        "bid_id": "vendor_d_solstice_grid",
+        "clause_type": "liquidated_damages",
+        "question": "Dear Solstice Grid Technologies Inc., your quotation is silent on liquidated damages for late delivery. Please confirm acceptance of standard schedule liquidated damages (0.5% per week, capped at 10% of order value).",
+        "why": "Critical clause 'liquidated_damages' is silent (unpriced commercial risk).",
+        "source": null
+      }
+    ],
+    "needs_human": [
+      "vendor_a_meridian_switchgear:escalation (ambiguous, conf=0.50)",
+      "vendor_d_solstice_grid:liquidated_damages (silent, conf=0.80)"
+    ]
+  },
+  "run": {
+    "model": "gpt-6.2-sol",
+    "cost_usd": 0.09375,
+    "latency_s": 25.058,
+    "llm_latency_s": 86.755,
+    "started_at": "2026-12-06T14:19:22.298016+00:00",
+    "finished_at": "2026-12-06T14:19:47.355533+00:00",
+    "bids_total": 4,
+    "bids_cached": 0,
+    "offline": false
+  }
+}

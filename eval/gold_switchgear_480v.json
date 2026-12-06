@@ -1,0 +1,425 @@
+{
+  "package_id": "SWGR-480V",
+  "bids": {
+    "vendor_a_meridian_switchgear": {
+      "base_price": {
+        "status": "present",
+        "params": {
+          "total": 1785000,
+          "currency": "USD"
+        },
+        "page": 1
+      },
+      "price_validity": {
+        "status": "present",
+        "params": {
+          "days": 60
+        },
+        "page": 2
+      },
+      "escalation": {
+        "status": "ambiguous",
+        "params": {
+          "share_pct": 30,
+          "until": "shipment",
+          "trigger_pct": 3
+        },
+        "page": 2
+      },
+      "tariff_passthrough": {
+        "status": "present",
+        "params": {
+          "applies": true
+        },
+        "page": 3
+      },
+      "payment_terms": {
+        "status": "present",
+        "params": {
+          "deposit_pct": 15,
+          "net_days": 30
+        },
+        "page": 2
+      },
+      "liquidated_damages": {
+        "status": "present",
+        "params": {
+          "rate_per_week_pct": 0.5,
+          "cap_pct": 7.5,
+          "excluded": false
+        },
+        "page": 2
+      },
+      "warranty": {
+        "status": "present",
+        "params": {
+          "months": 12,
+          "starts": "energization",
+          "alt_months_from_shipment": 18
+        },
+        "page": 3
+      },
+      "delivery_terms": {
+        "status": "present",
+        "params": {
+          "incoterm_or_fob": "FOB Destination",
+          "freight_included": true
+        },
+        "page": 2
+      },
+      "storage": {
+        "status": "present",
+        "params": {
+          "free_days": 30,
+          "fee_per_month": 4500
+        },
+        "page": 3
+      },
+      "cancellation": {
+        "status": "present",
+        "params": {
+          "fee_pct": 20
+        },
+        "page": 3
+      },
+      "change_order_rates": {
+        "status": "present",
+        "params": {
+          "labor_rate_per_hour": 185,
+          "markup_pct": 15
+        },
+        "page": 3
+      },
+      "lead_time": {
+        "status": "present",
+        "params": {
+          "weeks_min": 36,
+          "weeks_max": 40,
+          "basis": "ARO"
+        },
+        "page": 2
+      },
+      "startup_commissioning": {
+        "status": "present",
+        "params": {
+          "included": true
+        },
+        "page": 1
+      }
+    },
+    "vendor_b_kestrel_electrics": {
+      "base_price": {
+        "status": "present",
+        "params": {
+          "total": 1680000,
+          "currency": "USD"
+        },
+        "page": 1
+      },
+      "price_validity": {
+        "status": "present",
+        "params": {
+          "days": 90
+        },
+        "page": 2
+      },
+      "escalation": {
+        "status": "present",
+        "params": {
+          "share_pct": 15,
+          "cap_pct": 2,
+          "until": "delivery",
+          "trigger_pct": 5
+        },
+        "page": 2
+      },
+      "tariff_passthrough": {
+        "status": "present",
+        "params": {
+          "applies": false
+        },
+        "page": 2
+      },
+      "payment_terms": {
+        "status": "present",
+        "params": {
+          "deposit_pct": 10,
+          "net_days": 45
+        },
+        "page": 2
+      },
+      "liquidated_damages": {
+        "status": "present",
+        "params": {
+          "rate_per_week_pct": 0.5,
+          "cap_pct": 10,
+          "excluded": false
+        },
+        "page": 3
+      },
+      "warranty": {
+        "status": "present",
+        "params": {
+          "months": 24,
+          "starts": "energization"
+        },
+        "page": 3
+      },
+      "delivery_terms": {
+        "status": "present",
+        "params": {
+          "incoterm_or_fob": "DDP",
+          "freight_included": true
+        },
+        "page": 2
+      },
+      "storage": {
+        "status": "present",
+        "params": {
+          "free_days": 60,
+          "fee_per_month": 1500
+        },
+        "page": 3
+      },
+      "cancellation": {
+        "status": "present",
+        "params": {
+          "fee_pct": 10
+        },
+        "page": 3
+      },
+      "change_order_rates": {
+        "status": "present",
+        "params": {
+          "labor_rate_per_hour": 150,
+          "markup_pct": 10
+        },
+        "page": 3
+      },
+      "lead_time": {
+        "status": "present",
+        "params": {
+          "weeks_min": 30,
+          "weeks_max": 34,
+          "basis": "ARO"
+        },
+        "page": 2
+      },
+      "startup_commissioning": {
+        "status": "present",
+        "params": {
+          "included": true
+        },
+        "page": 1
+      }
+    },
+    "vendor_c_ironclad_power": {
+      "base_price": {
+        "status": "present",
+        "params": {
+          "total": 1642000,
+          "currency": "USD"
+        },
+        "page": 1
+      },
+      "price_validity": {
+        "status": "present",
+        "params": {
+          "days": 30
+        },
+        "page": 2
+      },
+      "escalation": {
+        "status": "present",
+        "params": {
+          "share_pct": 45,
+          "cap_pct": null,
+          "until": "shipment",
+          "trigger_pct": 0
+        },
+        "page": 3
+      },
+      "tariff_passthrough": {
+        "status": "present",
+        "params": {
+          "applies": true
+        },
+        "page": 3
+      },
+      "payment_terms": {
+        "status": "present",
+        "params": {
+          "deposit_pct": 30,
+          "net_days": 15
+        },
+        "page": 3
+      },
+      "liquidated_damages": {
+        "status": "present",
+        "params": {
+          "excluded": true
+        },
+        "page": 4
+      },
+      "warranty": {
+        "status": "present",
+        "params": {
+          "months": 12,
+          "starts": "shipment"
+        },
+        "page": 4
+      },
+      "delivery_terms": {
+        "status": "present",
+        "params": {
+          "incoterm_or_fob": "FOB Factory",
+          "freight_included": false
+        },
+        "page": 3
+      },
+      "storage": {
+        "status": "present",
+        "params": {
+          "free_days": 14,
+          "fee_pct_per_month": 1.5
+        },
+        "page": 3
+      },
+      "cancellation": {
+        "status": "present",
+        "params": {
+          "fee_pct": 35
+        },
+        "page": 4
+      },
+      "change_order_rates": {
+        "status": "present",
+        "params": {
+          "labor_rate_per_hour": 245,
+          "markup_pct": 25
+        },
+        "page": 4
+      },
+      "lead_time": {
+        "status": "present",
+        "params": {
+          "weeks_min": 44,
+          "weeks_max": 50,
+          "basis": "after_approved_drawings"
+        },
+        "page": 2
+      },
+      "startup_commissioning": {
+        "status": "present",
+        "params": {
+          "included": false,
+          "rate_per_day": 2800
+        },
+        "page": 2
+      }
+    },
+    "vendor_d_solstice_grid": {
+      "base_price": {
+        "status": "present",
+        "params": {
+          "total": 1865000,
+          "currency": "USD"
+        },
+        "page": 1
+      },
+      "price_validity": {
+        "status": "present",
+        "params": {
+          "days": 60
+        },
+        "page": 2
+      },
+      "escalation": {
+        "status": "present",
+        "params": {
+          "share_pct": 25,
+          "cap_pct": 4,
+          "until": "shipment",
+          "trigger_pct": 2
+        },
+        "page": 2
+      },
+      "tariff_passthrough": {
+        "status": "present",
+        "params": {
+          "applies": false
+        },
+        "page": 2
+      },
+      "payment_terms": {
+        "status": "present",
+        "params": {
+          "deposit_pct": 20,
+          "net_days": 30
+        },
+        "page": 2
+      },
+      "liquidated_damages": {
+        "status": "silent",
+        "params": {},
+        "page": null
+      },
+      "warranty": {
+        "status": "present",
+        "params": {
+          "months": 18,
+          "starts": "delivery"
+        },
+        "page": 3
+      },
+      "delivery_terms": {
+        "status": "present",
+        "params": {
+          "incoterm_or_fob": "FOB Destination",
+          "freight_included": true
+        },
+        "page": 2
+      },
+      "storage": {
+        "status": "silent",
+        "params": {},
+        "page": null
+      },
+      "cancellation": {
+        "status": "present",
+        "params": {
+          "fee_pct": 15
+        },
+        "page": 3
+      },
+      "change_order_rates": {
+        "status": "present",
+        "params": {
+          "labor_rate_per_hour": 195,
+          "markup_pct": 15
+        },
+        "page": 3
+      },
+      "lead_time": {
+        "status": "present",
+        "params": {
+          "weeks_min": 34,
+          "weeks_max": 38,
+          "basis": "ARO"
+        },
+        "page": 2
+      },
+      "startup_commissioning": {
+        "status": "present",
+        "params": {
+          "included": true
+        },
+        "page": 1
+      }
+    }
+  },
+  "expected_paper_lowest": "vendor_c_ironclad_power",
+  "expected_best_bid": "vendor_b_kestrel_electrics",
+  "expected_flip": true,
+  "expected_recommendation": "award"
+}

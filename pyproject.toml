@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fineprint"
+version = "0.1.0"
+description = "Procurement commercial-terms risk analysis and bid leveling suite over MCP"
+requires-python = ">=3.12"
+dependencies = [
+    "mcp[cli]",
+    "openai",
+    "pydantic>=2.0",
+    "pypdf",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "reportlab",
+]
+
+[tool.setuptools.packages.find]
+include = ["fineprint*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

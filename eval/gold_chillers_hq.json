@@ -1,0 +1,318 @@
+{
+  "package_id": "CHLR-HQ-01",
+  "bids": {
+    "chiller_1_borealis_thermal": {
+      "base_price": {
+        "status": "present",
+        "params": {
+          "total": 2210000,
+          "currency": "USD"
+        },
+        "page": 1
+      },
+      "price_validity": {
+        "status": "present",
+        "params": {
+          "days": 90
+        },
+        "page": 2
+      },
+      "escalation": {
+        "status": "present",
+        "params": {
+          "share_pct": 20,
+          "cap_pct": 2.5,
+          "until": "delivery",
+          "trigger_pct": 4
+        },
+        "page": 2
+      },
+      "tariff_passthrough": {
+        "status": "present",
+        "params": {
+          "applies": false
+        },
+        "page": 2
+      },
+      "payment_terms": {
+        "status": "present",
+        "params": {
+          "deposit_pct": 10,
+          "net_days": 45
+        },
+        "page": 2
+      },
+      "liquidated_damages": {
+        "status": "present",
+        "params": {
+          "rate_per_week_pct": 0.5,
+          "cap_pct": 10,
+          "excluded": false
+        },
+        "page": 2
+      },
+      "warranty": {
+        "status": "present",
+        "params": {
+          "months": 24,
+          "starts": "substantial_completion"
+        },
+        "page": 2
+      },
+      "delivery_terms": {
+        "status": "present",
+        "params": {
+          "incoterm_or_fob": "DDP",
+          "freight_included": true
+        },
+        "page": 2
+      },
+      "storage": {
+        "status": "present",
+        "params": {
+          "free_days": 45,
+          "fee_per_month": 2200
+        },
+        "page": 3
+      },
+      "cancellation": {
+        "status": "present",
+        "params": {
+          "fee_pct": 12
+        },
+        "page": 2
+      },
+      "change_order_rates": {
+        "status": "present",
+        "params": {
+          "labor_rate_per_hour": 165,
+          "markup_pct": 10
+        },
+        "page": 2
+      },
+      "lead_time": {
+        "status": "present",
+        "params": {
+          "weeks_min": 26,
+          "weeks_max": 30,
+          "basis": "ARO"
+        },
+        "page": 2
+      },
+      "startup_commissioning": {
+        "status": "present",
+        "params": {
+          "included": true
+        },
+        "page": 2
+      }
+    },
+    "chiller_2_veridian_cooling": {
+      "base_price": {
+        "status": "present",
+        "params": {
+          "total": 2145000,
+          "currency": "USD"
+        },
+        "page": 1
+      },
+      "price_validity": {
+        "status": "present",
+        "params": {
+          "days": 21
+        },
+        "page": 1
+      },
+      "escalation": {
+        "status": "present",
+        "params": {
+          "share_pct": 40,
+          "cap_pct": null,
+          "until": "shipment",
+          "trigger_pct": 0
+        },
+        "page": 2
+      },
+      "tariff_passthrough": {
+        "status": "present",
+        "params": {
+          "applies": true
+        },
+        "page": 2
+      },
+      "payment_terms": {
+        "status": "present",
+        "params": {
+          "deposit_pct": 30,
+          "net_days": 15
+        },
+        "page": 2
+      },
+      "liquidated_damages": {
+        "status": "present",
+        "params": {
+          "excluded": true
+        },
+        "page": 2
+      },
+      "warranty": {
+        "status": "present",
+        "params": {
+          "months": 12,
+          "starts": "shipment"
+        },
+        "page": 2
+      },
+      "delivery_terms": {
+        "status": "present",
+        "params": {
+          "incoterm_or_fob": "EXW Factory",
+          "freight_included": false
+        },
+        "page": 1
+      },
+      "storage": {
+        "status": "present",
+        "params": {
+          "free_days": 10,
+          "fee_per_month": 7500
+        },
+        "page": 2
+      },
+      "cancellation": {
+        "status": "present",
+        "params": {
+          "fee_pct": 30
+        },
+        "page": 2
+      },
+      "change_order_rates": {
+        "status": "present",
+        "params": {
+          "labor_rate_per_hour": 235,
+          "markup_pct": 22
+        },
+        "page": 2
+      },
+      "lead_time": {
+        "status": "present",
+        "params": {
+          "weeks_min": 38,
+          "weeks_max": 44,
+          "basis": "after_approved_drawings"
+        },
+        "page": 1
+      },
+      "startup_commissioning": {
+        "status": "present",
+        "params": {
+          "included": false,
+          "rate_per_day": 3200
+        },
+        "page": 1
+      }
+    },
+    "chiller_3_alpenglow_hvac": {
+      "base_price": {
+        "status": "present",
+        "params": {
+          "total": 2340000,
+          "currency": "USD"
+        },
+        "page": 1
+      },
+      "price_validity": {
+        "status": "present",
+        "params": {
+          "days": 60
+        },
+        "page": 2
+      },
+      "escalation": {
+        "status": "present",
+        "params": {
+          "share_pct": 25,
+          "cap_pct": 5,
+          "until": "shipment",
+          "trigger_pct": 2
+        },
+        "page": 2
+      },
+      "tariff_passthrough": {
+        "status": "present",
+        "params": {
+          "applies": true
+        },
+        "page": 2
+      },
+      "payment_terms": {
+        "status": "present",
+        "params": {
+          "deposit_pct": 20,
+          "net_days": 30
+        },
+        "page": 2
+      },
+      "liquidated_damages": {
+        "status": "present",
+        "params": {
+          "rate_per_week_pct": 0.25,
+          "cap_pct": 5,
+          "excluded": false
+        },
+        "page": 2
+      },
+      "warranty": {
+        "status": "ambiguous",
+        "params": {},
+        "page": 2
+      },
+      "delivery_terms": {
+        "status": "present",
+        "params": {
+          "incoterm_or_fob": "FOB Destination",
+          "freight_included": true
+        },
+        "page": 2
+      },
+      "storage": {
+        "status": "silent",
+        "params": {},
+        "page": null
+      },
+      "cancellation": {
+        "status": "silent",
+        "params": {},
+        "page": null
+      },
+      "change_order_rates": {
+        "status": "present",
+        "params": {
+          "labor_rate_per_hour": 190,
+          "markup_pct": 15
+        },
+        "page": 2
+      },
+      "lead_time": {
+        "status": "present",
+        "params": {
+          "weeks_min": 30,
+          "weeks_max": 34,
+          "basis": "ARO"
+        },
+        "page": 2
+      },
+      "startup_commissioning": {
+        "status": "present",
+        "params": {
+          "included": true
+        },
+        "page": 1
+      }
+    }
+  },
+  "expected_paper_lowest": "chiller_2_veridian_cooling",
+  "expected_best_bid": "chiller_1_borealis_thermal",
+  "expected_flip": true,
+  "expected_recommendation": "award"
+}
