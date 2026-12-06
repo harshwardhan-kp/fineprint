@@ -17,8 +17,8 @@ assumption."
 **0:50 – 1:20 · Run it**
 `python -m fineprint review data/switchgear_480v --out out/switchgear_480v`
 (live, about 25 s; or add `--offline` to replay instantly)
-"Five specialists in a chain: extract the terms, forecast lead time, price the exposure, level the bids, write
-the report. Four quotes, every call in parallel, 25 seconds, eighteen cents."
+"Seven specialists in a chain: read the terms and the scope, forecast lead time, price the exposure, level the
+bids, write the report. Four quotes, every call in parallel, 25 seconds, eighteen cents."
 
 **1:20 – 2:20 · The verdict** (`open out/switchgear_480v/report.html`)
 "Ironclad is the cheapest on paper, $1.642 million, $38k under Kestrel. Once its terms are priced, it ranks
@@ -38,11 +38,13 @@ That's why it says AWARD and not HOLD."
   invent a number. It's flagged, and it becomes a clarification question." Scroll to the clarification drafts.
 
 **3:15 – 3:35 · Scope leveling** (scroll to "Scope leveling")
-"The same bids, lined up on one common scope: 21 categories. Ironclad excludes NETA testing, spare parts and
-seismic anchor kits; others include them. A gap is priced only when another bid itemizes that item. None did here,
-so instead of guessing, Fine Print drafted the questions to send." Click one excluded cell to show its quote.
+"The same bids, lined up on one common scope: 21 categories. Ironclad excludes startup and commissioning and
+leaves freight to the buyer, while the others include them; those are already priced in its terms, so they aren't
+counted twice. Ironclad also excludes seismic anchor kits, which Meridian includes. A gap is priced only when
+another bid itemizes that item. None did here, so instead of guessing, Fine Print drafted the question to send."
+Click Ironclad's seismic cell to show its quote.
 
-**3:30 – 4:00 · The specialists feed each other** (lead-time panel)
+**3:35 – 4:00 · The specialists feed each other** (lead-time panel)
 "Ironclad quoted 44 to 50 weeks after approved drawings. Our forecast is 51 to 70 weeks, P10 to P90, with 88%
 coverage on held-out order history. That ship date sets how long escalation runs and how late the gear lands,
 so it drives the escalation and LD dollars."
