@@ -11,6 +11,8 @@ confidence score. When a specialist isn't sure, it hands the decision to a perso
 Kaya AI Grand Challenge, Edition 2 · **Track 03: Vertical Agents (Amber sub-agents)** · Students division ·
 Team **Spark**
 
+**Live demo, nothing to install:** https://harshwardhan-kp.github.io/fineprint/ (open either generated report and click any cell).
+
 ![Fine Print report: the paper-lowest switchgear bid ranks last once its terms are priced](docs/report.png)
 
 *On the synthetic Project Alpha switchgear package, Ironclad is $38k cheapest on paper. Its quote carries
