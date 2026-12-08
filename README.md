@@ -58,13 +58,13 @@ from. One run takes about 25 seconds and costs about $0.18.
 <table>
   <tr>
     <td width="50%" valign="top">
-      <img src="docs/media/01-cli-run.png" alt="Fine Print CLI run flipping the switchgear winner in 25 seconds" />
+      <a href="docs/media/01-cli-run.png"><img src="docs/media/01-cli-run.png" alt="Fine Print CLI run flipping the switchgear winner in 25 seconds" /></a>
       <br />
       <strong>1 · Parallel CLI run (25 s, ~$0.18)</strong><br />
       <sub>Reads all four PDFs in parallel, verifies every citation verbatim, and flips the paper-lowest bid to last place.</sub>
     </td>
     <td width="50%" valign="top">
-      <img src="docs/media/02-ranking-report.png" alt="Risk-adjusted true cost ranking chart showing Ironclad jumping from $1.64M to $2.06M" />
+      <a href="docs/media/02-ranking-report.png"><img src="docs/media/02-ranking-report.png" alt="Award to Kestrel Electrics Corp. and risk-adjusted true cost ranking chart showing Ironclad jumping from $1.64M to $2.06M" /></a>
       <br />
       <strong>2 · Risk-adjusted true-cost ranking</strong><br />
       <sub>Cover-sheet price (square), P10–P90 Monte Carlo range (bar), and most likely cost (red mark). Kestrel clears the runner-up even in its P90 case.</sub>
@@ -72,16 +72,30 @@ from. One run takes about 25 seconds and costs about $0.18.
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <img src="docs/media/03-evidence-math.png" alt="Clickable evidence drawer showing verbatim quote, deterministic Python formula, and labelled inputs" />
+      <a href="docs/media/03-evidence-math.png"><img src="docs/media/03-evidence-math.png" alt="Clickable evidence drawer showing verbatim quote, deterministic Python formula, and labelled inputs" /></a>
       <br />
       <strong>3 · Clickable proof &amp; zero-LLM math</strong><br />
       <sub>Every dollar cell opens the exact verbatim sentence alongside plain Python math with every input tagged <code>Document</code>, <code>Forecast</code>, or <code>Assumption</code>.</sub>
     </td>
     <td width="50%" valign="top">
-      <img src="docs/media/04-pdf-citation.png" alt="Verbatim PDF Page 3 highlight on section 3.3 uncapped copper and steel escalation" />
+      <a href="docs/media/04-pdf-citation.png"><img src="docs/media/04-pdf-citation.png" alt="Verbatim PDF Page 3 highlight on section 3.3 uncapped copper and steel escalation" /></a>
       <br />
       <strong>4 · Verbatim PDF citation (§3.3, Page 3)</strong><br />
       <sub>Every extracted clause is re-located in the source PDF by code; unverified quotes are dropped (0 invented sources across 91 evaluated terms).</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="docs/media/06-lead-time-clarifications.png"><img src="docs/media/06-lead-time-clarifications.png" alt="Split-conformal lead-time forecast and copyable supplier clarification email drafts" /></a>
+      <br />
+      <strong>5 · Lead-time forecast &amp; email drafts</strong><br />
+      <sub>Split-conformal ship dates feed pricing; silent or risky clauses generate copyable supplier emails (never auto-sent).</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="docs/media/05-mcp-attach.png"><img src="docs/media/05-mcp-attach.png" alt="One-command MCP server connection for Amber, Claude Code, Claude Desktop, and Cursor" /></a>
+      <br />
+      <strong>6 · Plug into Amber or any MCP host</strong><br />
+      <sub>Attach all 8 specialist tools to Amber, Claude Code, Claude Desktop, or Cursor over stdio in one command.</sub>
     </td>
   </tr>
 </table>
