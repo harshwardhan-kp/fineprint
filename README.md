@@ -1,22 +1,39 @@
+<div align="center">
+
 # Fine Print
 
 **The cheapest quote isn't always the cheapest.**
 
-Fine Print is a set of procurement specialists, built as sub-agents for **Amber, Kaya's procurement agent**, that
-read the fine print in supplier quotes, turn each risky term into a dollar range, and rank the bids by what
-they're likely to really cost. Every finding shows the exact sentence and page it came from. When it isn't
-sure, it hands the decision to a person instead of guessing. It runs as an MCP server, so Amber or any other
-agent can call it.
+[![Watch Demo](https://img.shields.io/badge/Watch_Demo-2%3A50_%C2%B7_60fps-e10909?style=flat-square&logo=youtube&logoColor=white)](https://youtu.be/7I63mX2biBo)
+[![Live Site](https://img.shields.io/badge/Live_Demo-GitHub_Pages-0d0d0d?style=flat-square)](https://harshwardhan-kp.github.io/fineprint/)
+[![MCP Server](https://img.shields.io/badge/MCP-8_Tools-0d0d0d?style=flat-square)](#the-suite)
+[![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-0d0d0d?style=flat-square&logo=python&logoColor=white)](#run-it)
+[![Zero Invented Sources](https://img.shields.io/badge/Invented_Sources-0%2F91-1f7a3d?style=flat-square)](#results)
 
 **Kaya AI Grand Challenge · Track 03: Vertical Agents (Amber sub-agents) · Students division · Team Spark**
 
+[**Watch walkthrough (2:50)**](https://youtu.be/7I63mX2biBo) ·
 [**Live demo**](https://harshwardhan-kp.github.io/fineprint/) ·
 [Sample report](https://harshwardhan-kp.github.io/fineprint/demo/switchgear.html) ·
 [Held-out report](https://harshwardhan-kp.github.io/fineprint/demo/chillers.html) ·
 [Evaluation](docs/EVAL.md) ·
 [Pitch deck (PDF)](docs/FinePrint_Spark_Deck.pdf)
 
-![Fine Print report: the cheapest switchgear quote ranks last once its terms are priced](docs/report.png)
+<br />
+
+[![Watch the Fine Print 2:50 walkthrough on YouTube](docs/media/demo-video.png)](https://youtu.be/7I63mX2biBo)
+
+<sub>Click to watch the full 2:50 60fps walkthrough on YouTube — parallel PDF reading, flipped ranking, verbatim Page 3 proof, zero-LLM math, and one-command MCP attach.</sub>
+
+</div>
+
+<br />
+
+Fine Print is a set of procurement specialists, built as sub-agents for **Amber, Kaya's procurement agent**, that
+read the fine print in supplier quotes, turn each risky term into a dollar range, and rank the bids by what
+they're likely to really cost. Every finding shows the exact sentence and page it came from. When it isn't
+sure, it hands the decision to a person instead of guessing. It runs as an MCP server, so Amber or any other
+agent can call it.
 
 ## The 30-second version
 
@@ -29,6 +46,45 @@ Fine Print prices all of that. Ironclad's most likely cost becomes **$2.06M**, a
 **last**. The recommendation is to **award Kestrel** (most likely $1.70M): even Kestrel's bad case ($1.73M)
 is below the runner-up's most likely cost. Every number in the report links back to the sentence it came
 from. One run takes about 25 seconds and costs about $0.18.
+
+## Product tour
+
+<p align="center">
+  <img src="docs/media/walkthrough.gif" alt="Fine Print end-to-end walkthrough: CLI run, flipped ranking, clickable evidence drawer, verbatim PDF Page 3 highlight, and MCP attach" width="100%" />
+  <br />
+  <sub><b>12-second preview</b> — parallel CLI run → flipped ranking → clickable evidence &amp; Python formula → verbatim Page 3 §3.3 proof → one-command MCP attach.</sub>
+</p>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/media/01-cli-run.png" alt="Fine Print CLI run flipping the switchgear winner in 25 seconds" />
+      <br />
+      <strong>1 · Parallel CLI run (25 s, ~$0.18)</strong><br />
+      <sub>Reads all four PDFs in parallel, verifies every citation verbatim, and flips the paper-lowest bid to last place.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/media/02-ranking-report.png" alt="Risk-adjusted true cost ranking chart showing Ironclad jumping from $1.64M to $2.06M" />
+      <br />
+      <strong>2 · Risk-adjusted true-cost ranking</strong><br />
+      <sub>Cover-sheet price (square), P10–P90 Monte Carlo range (bar), and most likely cost (red mark). Kestrel clears the runner-up even in its P90 case.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/media/03-evidence-math.png" alt="Clickable evidence drawer showing verbatim quote, deterministic Python formula, and labelled inputs" />
+      <br />
+      <strong>3 · Clickable proof &amp; zero-LLM math</strong><br />
+      <sub>Every dollar cell opens the exact verbatim sentence alongside plain Python math with every input tagged <code>Document</code>, <code>Forecast</code>, or <code>Assumption</code>.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/media/04-pdf-citation.png" alt="Verbatim PDF Page 3 highlight on section 3.3 uncapped copper and steel escalation" />
+      <br />
+      <strong>4 · Verbatim PDF citation (§3.3, Page 3)</strong><br />
+      <sub>Every extracted clause is re-located in the source PDF by code; unverified quotes are dropped (0 invented sources across 91 evaluated terms).</sub>
+    </td>
+  </tr>
+</table>
 
 ## Try it in two minutes (no API key needed)
 
@@ -194,6 +250,8 @@ python -m fineprint review data/my_package --out out/my_package
 
 ### Connect Amber (or any MCP client)
 
+![Attach Fine Print to Amber, Claude Code, Claude Desktop, Cursor, or any MCP client](docs/media/05-mcp-attach.png)
+
 ```bash
 python -m fineprint.server                  # MCP over stdio
 python scripts/mcp_demo_client.py --package data/switchgear_480v --out out/mcp_demo --offline
@@ -252,7 +310,7 @@ eval/             hand-written answer keys + scorer
 out/              the included review.json + report.html for both packages
 cache/            recorded model responses for offline replay
 tests/            34 offline tests
-docs/             landing page, hosted reports, EVAL.md, SCOPE_EVAL.md, deck, video script
+docs/             landing page, hosted reports, media/, EVAL.md, SCOPE_EVAL.md, deck, video script
 PRODUCT.md        product definition; SPEC.md: the shared contract
 ```
 
