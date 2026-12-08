@@ -7,3 +7,6 @@ prompts/
 .pytest_cache/
 .DS_Store
 fineprint.egg-info/
+.vercel
+.ruff_cache/
+.env*

@@ -5,7 +5,7 @@
 **The cheapest quote isn't always the cheapest.**
 
 [![Watch Demo](https://img.shields.io/badge/Watch_Demo-2%3A50_%C2%B7_60fps-e10909?style=flat-square&logo=youtube&logoColor=white)](https://youtu.be/7I63mX2biBo)
-[![Live Site](https://img.shields.io/badge/Live_Demo-GitHub_Pages-0d0d0d?style=flat-square)](https://harshwardhan-kp.github.io/fineprint/)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel-0d0d0d?style=flat-square&logo=vercel&logoColor=white)](https://fineprint-rho.vercel.app)
 [![MCP Server](https://img.shields.io/badge/MCP-8_Tools-0d0d0d?style=flat-square)](#the-suite)
 [![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-0d0d0d?style=flat-square&logo=python&logoColor=white)](#run-it)
 [![Zero Invented Sources](https://img.shields.io/badge/Invented_Sources-0%2F91-1f7a3d?style=flat-square)](#results)
@@ -13,9 +13,10 @@
 **Kaya AI Grand Challenge · Track 03: Vertical Agents (Amber sub-agents) · Students division · Team Spark**
 
 [**Watch walkthrough (2:50)**](https://youtu.be/7I63mX2biBo) ·
-[**Live demo**](https://harshwardhan-kp.github.io/fineprint/) ·
-[Sample report](https://harshwardhan-kp.github.io/fineprint/demo/switchgear.html) ·
-[Held-out report](https://harshwardhan-kp.github.io/fineprint/demo/chillers.html) ·
+[**Live demo (Vercel)**](https://fineprint-rho.vercel.app) ·
+[Sample report](https://fineprint-rho.vercel.app/switchgear) ·
+[Held-out report](https://fineprint-rho.vercel.app/chillers) ·
+[GitHub Pages](https://harshwardhan-kp.github.io/fineprint/) ·
 [Evaluation](docs/EVAL.md) ·
 [Pitch deck (PDF)](docs/FinePrint_Spark_Deck.pdf)
 
